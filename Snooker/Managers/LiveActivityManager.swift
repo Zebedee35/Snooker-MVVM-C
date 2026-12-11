@@ -16,7 +16,7 @@
 //
 
 import Foundation
-import ActivityKit
+@preconcurrency import ActivityKit
 import Supabase
 
 @available(iOS 16.2, *)   // ActivityContent + request(attributes:content:pushType:) are 16.2+

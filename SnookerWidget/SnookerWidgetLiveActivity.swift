@@ -40,7 +40,7 @@ struct SnookerWidgetLiveActivity: Widget {
                     )
                 }
                 DynamicIslandExpandedRegion(.center) {
-                    Text("\(context.state.homeScore) - \(context.state.awayScore)")
+                    Text(verbatim: "\(context.state.homeScore) - \(context.state.awayScore)")
                         .font(.headline.weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(.white)
@@ -65,12 +65,12 @@ struct SnookerWidgetLiveActivity: Widget {
                 Text(context.attributes.homeFlag)
             } compactTrailing: {
                 // Tiny — right of the island: the live score
-                Text("\(context.state.homeScore)-\(context.state.awayScore)")
+                Text(verbatim: "\(context.state.homeScore)-\(context.state.awayScore)")
                     .font(.caption2.weight(.bold))
                     .monospacedDigit()
             } minimal: {
                 // When multiple activities are active
-                Text("\(context.state.homeScore)-\(context.state.awayScore)")
+                Text(verbatim: "\(context.state.homeScore)-\(context.state.awayScore)")
                     .font(.caption2.weight(.bold))
                     .monospacedDigit()
             }
@@ -109,7 +109,7 @@ private struct LockScreenLiveActivityView: View {
                     score: context.state.homeScore,
                     isAtTable: context.state.atTable == "home"
                 )
-                Text("\(context.state.homeScore) - \(context.state.awayScore)")
+                Text(verbatim: "\(context.state.homeScore) - \(context.state.awayScore)")
                     .font(.system(size: 30, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(.white)

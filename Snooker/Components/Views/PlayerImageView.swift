@@ -250,7 +250,7 @@ struct PlayerImageView_Previews: PreviewProvider {
     ScrollView {
       VStack(spacing: 24) {
         // Title
-        Text("PlayerImageView Sizes")
+        Text(verbatim: "PlayerImageView Sizes")
           .font(.title2)
           .bold()
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -340,7 +340,7 @@ private struct PreviewRow: View {
             .foregroundColor(.secondary)
             .lineLimit(1)
         } else {
-          Text("No image URL")
+          Text(verbatim: "No image URL")
             .font(.caption)
             .foregroundColor(.secondary)
         }

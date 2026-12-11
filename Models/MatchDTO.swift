@@ -5,7 +5,7 @@
 //  Created by Tayfun Susamcioglu on 22.05.2025.
 //
 
-struct LiveMatchFrameDTO: Decodable, Identifiable {
+nonisolated struct LiveMatchFrameDTO: Decodable, Identifiable {
   let id: String
   let frameNumber: Int
   let homePlayerPoints: Int?
@@ -25,7 +25,7 @@ struct LiveMatchFrameDTO: Decodable, Identifiable {
 
 // MARK: - MatchDTO
 
-struct MatchDTO: Decodable, Identifiable {
+nonisolated struct MatchDTO: Decodable, Identifiable {
   let id: String
   let round: String
   let status: String
@@ -110,7 +110,7 @@ extension MatchDTO {
     }
 }
 
-struct TournamentWithMatchesDTO: Decodable, Identifiable {
+nonisolated struct TournamentWithMatchesDTO: Decodable, Identifiable {
   let id: String
   let name: String
   let season: Int

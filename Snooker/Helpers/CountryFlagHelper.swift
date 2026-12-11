@@ -8,7 +8,10 @@
 import Foundation
 
 /// Ülke kodlarından bayrak emoji'si üreten yardımcı sınıf
-enum CountryFlagHelper {
+///
+/// A pure lookup with no state, called while DTOs decode off the main
+/// thread, so it stays off the main actor the project defaults types to.
+nonisolated enum CountryFlagHelper {
     
     // UK alt bölge kodları için mapping (3 harfli ve 2 harfli alternatifler)
     private static let ukSubRegions: [String: String] = [

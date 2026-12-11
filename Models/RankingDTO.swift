@@ -5,7 +5,7 @@
 //  Created by Tayfun Susamcioglu on 15.04.2025.
 //
 
-struct RankingDTO: Decodable, Identifiable {
+nonisolated struct RankingDTO: Decodable, Identifiable {
   let id: String
   let position: Int
   let prizeMoney: Double?

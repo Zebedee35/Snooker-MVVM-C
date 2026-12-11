@@ -76,6 +76,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		AA10CA1E2FE1000000000001 /* Localization */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Localization;
+			sourceTree = "<group>";
+		};
 		AA74DA552FD3329800C71C6C /* SnookerWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -83,11 +88,6 @@
 				AA74DA652FD3329A00C71C6C /* Exceptions for "SnookerWidget" folder in "SnookerWidgetExtension" target */,
 			);
 			path = SnookerWidget;
-			sourceTree = "<group>";
-		};
-		AA10CA1E2FE1000000000001 /* Localization */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Localization;
 			sourceTree = "<group>";
 		};
 		AABD5E762EB919C300B0045D /* Models */ = {
@@ -246,6 +246,7 @@
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				zh-Hans,
 				tr,
 				en,
 				Base,
@@ -387,6 +388,7 @@
 				INFOPLIST_FILE = Snooker/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snooker;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -397,7 +399,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2026.08;
+				MARKETING_VERSION = 2026.12;
 				PRODUCT_BUNDLE_IDENTIFIER = coders35.Snooker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -428,6 +430,7 @@
 				INFOPLIST_FILE = Snooker/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snooker;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -438,7 +441,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2026.08;
+				MARKETING_VERSION = 2026.12;
 				PRODUCT_BUNDLE_IDENTIFIER = coders35.Snooker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

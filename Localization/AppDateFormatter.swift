@@ -50,6 +50,23 @@ nonisolated enum AppDateFormatter {
         }
     }
 
+    /// Formatter for a date *range* shown to the user.
+    ///
+    /// Foundation knows how each language joins two dates, which is not a
+    /// pattern you can build by hand: English elides to "9–12 Dec 2026",
+    /// Chinese to "2026年12月9日至12日". Composing the two ends separately
+    /// produces readable English and awkward everything-else.
+    static func dateInterval() -> DateIntervalFormatter {
+        let locale = LanguageManager.shared.locale
+        let formatter = DateIntervalFormatter()
+        formatter.locale = locale
+        // A template rather than a style: it asks for day/month/year and lets
+        // the locale choose the shape, so Chinese elides to 2026年12月9日至12日
+        // instead of falling back to a numeric 2026/12/9 – 2026/12/12.
+        formatter.dateTemplate = "dMMMy"
+        return formatter
+    }
+
     /// Common templates, named so call sites read as intent rather than as
     /// cryptic skeleton strings.
     enum Template {

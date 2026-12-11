@@ -59,10 +59,34 @@ function framesToWin(round: string): number {
   return 4;
 }
 
+// The first app release whose bundle contains the notif.* strings. Devices on
+// anything older cannot resolve a loc-key and would show the raw key.
+//
+// ⚠️ Keep in step with LOCALIZED_PUSH_MIN_VERSION in send-match-notification.
+const LOCALIZED_PUSH_MIN_VERSION = "2026.12";
+
+/// True when the install can localize a push itself. Unknown or unparseable
+/// versions are treated as old, which at worst shows English to a device that
+/// could have done better.
+function supportsLocalizedPush(appVersion: string | null | undefined): boolean {
+  if (!appVersion) return false;
+
+  const parse = (v: string) => {
+    const [year, month] = v.split(".");
+    const y = Number(year), m = Number(month);
+    return Number.isFinite(y) && Number.isFinite(m) ? y * 100 + m : null;
+  };
+
+  const device = parse(appVersion);
+  const minimum = parse(LOCALIZED_PUSH_MIN_VERSION);
+  if (device === null || minimum === null) return false;
+  return device >= minimum;
+}
+
 // Build the push-to-start body. `attributes` are the static fields the Widget
 // declares; `content-state` is the dynamic part. Keys MUST match the Swift
 // MatchLiveActivityAttributes / ContentState property names exactly.
-function buildStartPayload(p: StartPayload) {
+function buildStartPayload(p: StartPayload, localized: boolean) {
   const nowSeconds = Math.floor(Date.now() / 1000);
 
   return {
@@ -87,10 +111,18 @@ function buildStartPayload(p: StartPayload) {
         awayFlag: "",
         framesToWin: framesToWin(p.round),
       },
-      alert: {
-        title: "Match starting",
-        body: `${p.home_name} vs ${p.away_name} — ${p.round}`,
-      },
+      // Builds carrying the notif.* strings localize this on the device;
+      // older ones would display the raw key, so they get English text.
+      alert: localized
+        ? {
+            "title-loc-key": "notif.live_activity.title",
+            "loc-key": "notif.live_activity.body",
+            "loc-args": [p.home_name, p.away_name, p.round],
+          }
+        : {
+            title: "Match starting",
+            body: `${p.home_name} vs ${p.away_name} — ${p.round}`,
+          },
       "stale-date": nowSeconds + 30 * 60,
     },
   };
@@ -152,13 +184,14 @@ serve(async (req) => {
     // .range() (ordered by the unique `token` for stable paging) so EVERY
     // opted-in device is push-started, no matter how many there are.
     const PAGE_SIZE = 1000;
-    const devices: { pts_token: string }[] = [];
+    // app_version decides which alert shape this device can display.
+    const devices: { pts_token: string; app_version: string | null }[] = [];
     let from = 0;
 
     while (true) {
       const { data: page, error } = await supabase
         .from("device_tokens")
-        .select("pts_token")
+        .select("pts_token, app_version")
         .not("pts_token", "is", null)
         .contains("la_auto_rounds", [payload.round_category])
         .order("token", { ascending: true })
@@ -178,11 +211,13 @@ serve(async (req) => {
     }
 
     const apnsToken = await generateAPNsToken();
-    const body = buildStartPayload(payload);
+    const localizedBody = buildStartPayload(payload, true);
+    const legacyBody = buildStartPayload(payload, false);
 
     let started = 0, failed = 0;
     await Promise.all(
-      devices.map(async (d: { pts_token: string }) => {
+      devices.map(async (d: { pts_token: string; app_version: string | null }) => {
+        const body = supportsLocalizedPush(d.app_version) ? localizedBody : legacyBody;
         const r = await sendToAPNs(d.pts_token, body, apnsToken);
         if (r.success) {
           started++;

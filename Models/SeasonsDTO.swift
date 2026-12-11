@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct SeasonsDTO: Decodable, Identifiable, Sendable {
+nonisolated struct SeasonsDTO: Decodable, Identifiable, Sendable {
     let id: Int
     let name: String
     let current: Bool

@@ -9,7 +9,7 @@
 // PlayerDTO içinde country string olarak tutuluyor.
 // Eğer gelecekte ülke detayları gerekirse aktif edilebilir.
 
-struct CountryDTO: Decodable, Identifiable {
+nonisolated struct CountryDTO: Decodable, Identifiable {
   let id: Int
   let iso: String
   let name: String

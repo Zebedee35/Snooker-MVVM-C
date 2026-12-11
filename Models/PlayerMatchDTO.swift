@@ -9,7 +9,7 @@ import Foundation
 
 /// Oyuncunun son maçları için DTO
 /// get_latest_matches RPC fonksiyonundan dönen veri yapısı
-struct PlayerMatchDTO: Decodable {
+nonisolated struct PlayerMatchDTO: Decodable {
     let tournamentId: String
     let tournamentName: String
     let tournamentSeason: Int

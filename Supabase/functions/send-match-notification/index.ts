@@ -31,13 +31,25 @@ interface MatchNotificationPayload {
   away_score: number | null;
 }
 
+// Builds that carry the notif.* strings get keys and let iOS localize on the
+// device; older builds get the finished English text they have always had.
+// Anything that cannot resolve a key would otherwise display the key itself.
+type LocalizedAlert = {
+  "title-loc-key": string;
+  "loc-key": string;
+  "loc-args": string[];
+  subtitle?: string;
+};
+
+type LegacyAlert = {
+  title: string;
+  body: string;
+  subtitle?: string;
+};
+
 interface APNsPayload {
   aps: {
-    alert: {
-      title: string;
-      subtitle?: string;
-      body: string;
-    };
+    alert: LocalizedAlert | LegacyAlert;
     sound: string;
     badge?: number;
     "mutable-content"?: number;
@@ -144,53 +156,108 @@ async function sendToAPNsEndpoint(
     }
   } catch (error) {
     console.error(`Failed to send to APNs (${host}): ${error}`);
-    return { success: false, error: error.message };
+    return { success: false, error: error instanceof Error ? error.message : String(error) };
   }
 }
 
-// Build notification content based on match status
-function buildNotificationPayload(
-  match: MatchNotificationPayload,
-): APNsPayload {
-  let title: string;
-  let body: string;
-  let subtitle: string | undefined;
+// The first app release whose bundle contains the notif.* strings. Devices
+// on anything older cannot resolve a loc-key and would show the raw key, so
+// they keep getting pre-translated English.
+//
+// ⚠️ This MUST be less than or equal to the MARKETING_VERSION of the build
+// that ships localization. Versions are "YYYY.MM".
+const LOCALIZED_PUSH_MIN_VERSION = "2026.12";
 
+/// True when the install can localize a push itself.
+/// Unknown or unparseable versions are treated as old: showing English to a
+/// device that could have localized is a cosmetic miss, while showing a raw
+/// key to one that cannot is a visible bug.
+function supportsLocalizedPush(appVersion: string | null | undefined): boolean {
+  if (!appVersion) return false;
+
+  const parse = (v: string) => {
+    const [year, month] = v.split(".");
+    const y = Number(year), m = Number(month);
+    return Number.isFinite(y) && Number.isFinite(m) ? y * 100 + m : null;
+  };
+
+  const device = parse(appVersion);
+  const minimum = parse(LOCALIZED_PUSH_MIN_VERSION);
+  if (device === null || minimum === null) return false;
+  return device >= minimum;
+}
+
+/// The pieces each notification is built from, independent of how they are
+/// then delivered — as keys for the device to localize, or as English text.
+function notificationParts(match: MatchNotificationPayload) {
   const scoreText = `${match.home_score ?? 0} - ${match.away_score ?? 0}`;
+  // The round arrives as the feed's English ("Semi-Finals"). The app
+  // translates it on screen via RoundName, but loc-args are substituted
+  // verbatim, so inside a notification it stays as sent.
+  const round = match.round;
 
   switch (match.new_status) {
     case "Break":
-      title = "🔴 Match on Break";
-      subtitle = match.tournament_name;
-      body = `${match.home_player} ${scoreText} ${match.away_player}\n${match.round}`;
-      break;
+      return {
+        titleKey: "notif.break.title",
+        bodyKey: "notif.break.body",
+        args: [match.home_player, scoreText, match.away_player, round],
+        title: "🔴 Match on Break",
+        body: `${match.home_player} ${scoreText} ${match.away_player}\n${round}`,
+      };
 
     case "Completed":
-    case "Finished":
-      // Determine winner
+    case "Finished": {
       const homeScore = match.home_score ?? 0;
       const awayScore = match.away_score ?? 0;
       const winner =
         homeScore > awayScore ? match.home_player : match.away_player;
 
-      title = "🏆 Match Completed";
-      subtitle = match.tournament_name;
-      body = `${winner} wins!\n${match.home_player} ${scoreText} ${match.away_player}\n${match.round}`;
-      break;
+      return {
+        titleKey: "notif.completed.title",
+        bodyKey: "notif.completed.body",
+        args: [winner, match.home_player, scoreText, match.away_player, round],
+        title: "🏆 Match Completed",
+        body:
+          `${winner} wins!\n${match.home_player} ${scoreText} ` +
+          `${match.away_player}\n${round}`,
+      };
+    }
 
     default:
-      title = "Match Update";
-      subtitle = match.tournament_name;
-      body = `${match.home_player} ${scoreText} ${match.away_player}`;
+      return {
+        titleKey: "notif.update.title",
+        bodyKey: "notif.update.body",
+        args: [match.home_player, scoreText, match.away_player],
+        title: "Match Update",
+        body: `${match.home_player} ${scoreText} ${match.away_player}`,
+      };
   }
+}
+
+function buildNotificationPayload(
+  match: MatchNotificationPayload,
+  localized: boolean,
+): APNsPayload {
+  const parts = notificationParts(match);
+
+  // The tournament name is data either way, so it is sent as-is.
+  const alert: LocalizedAlert | LegacyAlert = localized
+    ? {
+        "title-loc-key": parts.titleKey,
+        "loc-key": parts.bodyKey,
+        "loc-args": parts.args,
+        subtitle: match.tournament_name,
+      }
+    : {
+        title: parts.title,
+        body: parts.body,
+        subtitle: match.tournament_name,
+      };
 
   return {
     aps: {
-      alert: {
-        title,
-        subtitle,
-        body,
-      },
+      alert,
       sound: "pool.wav",
       "mutable-content": 1,
     },
@@ -224,7 +291,8 @@ serve(async (req) => {
     // many there are. (get_notification_targets ORDERs BY token so paging is
     // stable across requests.)
     const PAGE_SIZE = 1000;
-    const tokens: { token: string }[] = [];
+    // app_version decides whether this device can localize the push itself.
+    const tokens: { token: string; app_version: string | null }[] = [];
     let from = 0;
 
     while (true) {
@@ -262,8 +330,10 @@ serve(async (req) => {
     // Generate APNs JWT token
     const apnsToken = await generateAPNsToken();
 
-    // Build notification payload
-    const notificationPayload = buildNotificationPayload(matchData);
+    // Two payloads, picked per device: one for installs that can localize a
+    // push themselves, one for older installs that still need English text.
+    const localizedPayload = buildNotificationPayload(matchData, true);
+    const legacyPayload = buildNotificationPayload(matchData, false);
 
     // Send notifications in parallel (batch of 100)
     let tokensSent = 0;
@@ -274,8 +344,12 @@ serve(async (req) => {
       const batch = tokens.slice(i, i + batchSize);
 
       const results = await Promise.all(
-        batch.map((t: { token: string }) =>
-          sendToAPNs(t.token, notificationPayload, apnsToken),
+        batch.map((t: { token: string; app_version: string | null }) =>
+          sendToAPNs(
+            t.token,
+            supportsLocalizedPush(t.app_version) ? localizedPayload : legacyPayload,
+            apnsToken,
+          ),
         ),
       );
 
@@ -313,7 +387,8 @@ serve(async (req) => {
     );
   } catch (error) {
     console.error("Edge function error:", error);
-    return new Response(JSON.stringify({ error: error.message }), {
+    const message = error instanceof Error ? error.message : String(error);
+    return new Response(JSON.stringify({ error: message }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });

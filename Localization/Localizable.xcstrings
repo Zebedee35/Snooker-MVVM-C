@@ -1,2440 +1,3413 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "%@ - %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ - %2$@"
+  "sourceLanguage": "en",
+  "strings": {
+    "alert.change_app_icon.message": {
+      "comment": "Alert message for a feature that is not built yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App icon selection coming soon!"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simge seçimi çok yakında!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标选择功能即将推出！"
+          }
+        }
+      }
+    },
+    "alert.change_app_icon.title": {
+      "comment": "Alert title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change App Icon"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama Simgesini Değiştir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换应用图标"
+          }
+        }
+      }
+    },
+    "alert.delete_account.failed": {
+      "comment": "Shown when account deletion fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not delete your account. Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız silinemedi. Lütfen tekrar deneyin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账户删除失败，请重试。"
+          }
+        }
+      }
+    },
+    "alert.delete_account.message": {
+      "comment": "Message warning the user before deleting their account. Keep the finality of the wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This permanently deletes your account and all associated data. This action cannot be undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem hesabınızı ve ona bağlı tüm verileri kalıcı olarak siler. Bu işlem geri alınamaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此操作将永久删除你的账户及全部相关数据，且无法撤销。"
+          }
+        }
+      }
+    },
+    "alert.delete_account.progress": {
+      "comment": "Shown while the account deletion is in progress.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting your account…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız siliniyor…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在删除账户…"
+          }
+        }
+      }
+    },
+    "alert.delete_account.title": {
+      "comment": "Title of the alert confirming account deletion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabı Sil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除账户"
+          }
         }
       }
     },
-    "%@-%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@-%2$@"
+    "alert.sign_in_failed": {
+      "comment": "Shown when signing in fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in failed. Please try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş yapılamadı. Lütfen tekrar deneyin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录失败，请重试。"
+          }
         }
       }
     },
-    "alert.change_app_icon.message" : {
-      "comment" : "Alert message for a feature that is not built yet.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App icon selection coming soon!"
+    "alert.sign_out.message": {
+      "comment": "Message of the alert confirming sign-out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to sign out?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış yapmak istediğinize emin misiniz?"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simge seçimi çok yakında!"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定要退出登录吗？"
           }
         }
       }
     },
-    "alert.change_app_icon.title" : {
-      "comment" : "Alert title.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change App Icon"
+    "alert.sign_out.title": {
+      "comment": "Title of the alert confirming sign-out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign Out"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış Yap"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulama Simgesini Değiştir"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出登录"
           }
         }
       }
     },
-    "alert.delete_account.failed" : {
-      "comment" : "Shown when account deletion fails.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not delete your account. Please try again."
+    "alert.test_notification.message": {
+      "comment": "Alert message after sending a debug notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A test notification was sent to this device. It can take a few seconds to arrive."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihaza bir test bildirimi gönderildi. Ulaşması birkaç saniye sürebilir."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesabınız silinemedi. Lütfen tekrar deneyin."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已向此设备发送一条测试通知，可能需要几秒钟才会送达。"
           }
         }
       }
     },
-    "alert.delete_account.message" : {
-      "comment" : "Message warning the user before deleting their account. Keep the finality of the wording.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This permanently deletes your account and all associated data. This action cannot be undone."
+    "alert.test_notification.title": {
+      "comment": "Alert title after sending a debug notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Sent"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu işlem hesabınızı ve ona bağlı tüm verileri kalıcı olarak siler. Bu işlem geri alınamaz."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Gönderildi"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试已发送"
+          }
         }
       }
     },
-    "alert.delete_account.progress" : {
-      "comment" : "Shown while the account deletion is in progress.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deleting your account…"
+    "announcements.empty": {
+      "comment": "Shown when the user has not dismissed any announcements.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No dismissed announcements yet."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesabınız siliniyor…"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kapatılmış duyuru yok."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有已关闭的公告。"
+          }
         }
       }
     },
-    "alert.delete_account.title" : {
-      "comment" : "Title of the alert confirming account deletion.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Account"
+    "announcements.kind.error": {
+      "comment": "Severity label on an announcement banner reporting a problem.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hata"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesabı Sil"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
           }
         }
       }
     },
-    "alert.sign_in_failed" : {
-      "comment" : "Shown when signing in fails.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in failed. Please try again."
+    "announcements.kind.info": {
+      "comment": "Severity label on an informational announcement banner. Keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgi"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giriş yapılamadı. Lütfen tekrar deneyin."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
           }
         }
       }
     },
-    "alert.sign_out.message" : {
-      "comment" : "Message of the alert confirming sign-out.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Are you sure you want to sign out?"
+    "announcements.kind.success": {
+      "comment": "Severity label on a positive announcement banner.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Success"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarılı"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çıkış yapmak istediğinize emin misiniz?"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成功"
           }
         }
       }
     },
-    "alert.sign_out.title" : {
-      "comment" : "Title of the alert confirming sign-out.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign Out"
+    "announcements.kind.warning": {
+      "comment": "Severity label on a cautionary announcement banner.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çıkış Yap"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarı"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告"
+          }
         }
       }
     },
-    "alert.test_notification.message" : {
-      "comment" : "Alert message after sending a debug notification.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A test notification was sent to this device. It can take a few seconds to arrive."
+    "announcements.title": {
+      "comment": "Navigation bar title of the announcement history screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announcements"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu cihaza bir test bildirimi gönderildi. Ulaşması birkaç saniye sürebilir."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公告"
+          }
         }
       }
     },
-    "alert.test_notification.title" : {
-      "comment" : "Alert title after sending a debug notification.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test Sent"
+    "auth.nickname_taken": {
+      "comment": "Error shown when the chosen nickname belongs to someone else.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This nickname is already taken. Please choose another."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kullanıcı adı alınmış. Lütfen başka bir tane seçin."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test Gönderildi"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该昵称已被占用，请换一个。"
           }
         }
       }
     },
-    "announcements.empty" : {
-      "comment" : "Shown when the user has not dismissed any announcements.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No dismissed announcements yet."
+    "auth.not_signed_in": {
+      "comment": "Error shown when an action needs an account and there isn't one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are not signed in."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş yapmadınız."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Henüz kapatılmış duyuru yok."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你尚未登录。"
           }
         }
       }
     },
-    "announcements.kind.error" : {
-      "comment" : "Severity label on an announcement banner reporting a problem.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error"
+    "common.cancel": {
+      "comment": "Button that dismisses an alert without acting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hata"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
     },
-    "announcements.kind.info" : {
-      "comment" : "Severity label on an informational announcement banner. Keep it short.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Info"
+    "common.error": {
+      "comment": "Title of an alert reporting a failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilgi"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hata"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
         }
       }
     },
-    "announcements.kind.success" : {
-      "comment" : "Severity label on a positive announcement banner.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Success"
+    "common.error_with_reason": {
+      "comment": "Shown in place of a list when loading failed. %@ is the underlying reason, which comes from the system and may itself be in English.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: %@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Başarılı"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hata: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：%@"
+          }
         }
       }
     },
-    "announcements.kind.warning" : {
-      "comment" : "Severity label on a cautionary announcement banner.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Warning"
+    "common.generic_error": {
+      "comment": "Fallback message when a failure carries no specific reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong. Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uyarı"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出了点问题，请重试。"
           }
         }
       }
     },
-    "announcements.title" : {
-      "comment" : "Navigation bar title of the announcement history screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Announcements"
+    "common.ok": {
+      "comment": "Button that dismisses an alert.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duyurular"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
           }
         }
       }
     },
-    "auth.nickname_taken" : {
-      "comment" : "Error shown when the chosen nickname belongs to someone else.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This nickname is already taken. Please choose another."
+    "common.tbd": {
+      "comment": "Abbreviation of 'To Be Determined'. Stands in for a player who is not decided yet. Appears inside narrow score cells, so keep it to about 4 characters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TBD"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TBD"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu kullanıcı adı alınmış. Lütfen başka bir tane seçin."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待定"
           }
         }
       }
     },
-    "auth.not_signed_in" : {
-      "comment" : "Error shown when an action needs an account and there isn't one.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You are not signed in."
+    "common.versus": {
+      "comment": "Separator shown between two players' names on the head-to-head screen. Keep to 2-3 characters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VS"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giriş yapmadınız."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VS"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VS"
+          }
         }
       }
     },
-    "common.cancel" : {
-      "comment" : "Button that dismisses an alert without acting.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "edit_profile.invalid_nickname": {
+      "comment": "Alert title when the entered nickname is not allowed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid Nickname"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vazgeç"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçersiz Kullanıcı Adı"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昵称无效"
+          }
         }
       }
     },
-    "common.error" : {
-      "comment" : "Title of an alert reporting a failure.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error"
+    "edit_profile.name_placeholder": {
+      "comment": "Placeholder inside the display-name field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adınız"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hata"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的姓名"
           }
         }
       }
     },
-    "common.error_with_reason" : {
-      "comment" : "Shown in place of a list when loading failed. %@ is the underlying reason, which comes from the system and may itself be in English.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error: %@"
+    "edit_profile.name_section": {
+      "comment": "Heading above the display-name field. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hata: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "姓名"
           }
         }
       }
     },
-    "common.generic_error" : {
-      "comment" : "Fallback message when a failure carries no specific reason.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Something went wrong. Please try again."
+    "edit_profile.nickname_characters": {
+      "comment": "Validation error when the nickname contains a disallowed character.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nickname can only contain letters, numbers and underscore."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıcı adı yalnızca harf, rakam ve alt çizgi içerebilir."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昵称只能包含字母、数字和下划线。"
           }
         }
       }
     },
-    "common.ok" : {
-      "comment" : "Button that dismisses an alert.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
+    "edit_profile.nickname_hint": {
+      "comment": "Hint under the nickname field. %1$d and %2$d are the minimum and maximum length.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$d–%2$d characters. Letters, numbers and underscore only. Used to find you in chat."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tamam"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$d–%2$d karakter. Yalnızca harf, rakam ve alt çizgi. Sohbette sizi bulmak için kullanılır."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$d–%2$d 个字符，仅限字母、数字和下划线。其他人可用它在聊天中找到你。"
+          }
         }
       }
     },
-    "common.tbd" : {
-      "comment" : "Abbreviation of 'To Be Determined'. Stands in for a player who is not decided yet. Appears inside narrow score cells, so keep it to about 4 characters.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TBD"
+    "edit_profile.nickname_length": {
+      "comment": "Validation error. %1$d = minimum length, %2$d = maximum length.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nickname must be %1$d–%2$d characters long."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TBD"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıcı adı %1$d–%2$d karakter olmalıdır."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昵称长度须为 %1$d–%2$d 个字符。"
+          }
         }
       }
     },
-    "common.versus" : {
-      "comment" : "Separator shown between two players' names on the head-to-head screen. Keep to 2-3 characters.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VS"
+    "edit_profile.nickname_placeholder": {
+      "comment": "Placeholder inside the nickname field. Lowercase on purpose, because nicknames themselves are lowercase.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nickname"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kullanıcı adı"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VS"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昵称"
           }
         }
       }
     },
-    "edit_profile.invalid_nickname" : {
-      "comment" : "Alert title when the entered nickname is not allowed.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invalid Nickname"
+    "edit_profile.nickname_section": {
+      "comment": "Heading above the nickname field. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nickname"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıcı Adı"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geçersiz Kullanıcı Adı"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昵称"
           }
         }
       }
     },
-    "edit_profile.name_placeholder" : {
-      "comment" : "Placeholder inside the display-name field.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your name"
+    "edit_profile.save": {
+      "comment": "Button that saves profile changes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adınız"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储"
           }
         }
       }
     },
-    "edit_profile.name_section" : {
-      "comment" : "Heading above the display-name field. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
+    "edit_profile.save_failed": {
+      "comment": "Shown when saving the profile fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save your profile. Please try again."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ad"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profiliniz kaydedilemedi. Lütfen tekrar deneyin."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "资料保存失败，请重试。"
+          }
         }
       }
     },
-    "edit_profile.nickname_characters" : {
-      "comment" : "Validation error when the nickname contains a disallowed character.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nickname can only contain letters, numbers and underscore."
+    "edit_profile.title": {
+      "comment": "Navigation bar title of the profile editing screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Profile"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kullanıcı adı yalnızca harf, rakam ve alt çizgi içerebilir."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profili Düzenle"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑资料"
+          }
         }
       }
     },
-    "edit_profile.nickname_hint" : {
-      "comment" : "Hint under the nickname field. %1$d and %2$d are the minimum and maximum length.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$d–%2$d characters. Letters, numbers and underscore only. Used to find you in chat."
+    "head_to_head.all_matches": {
+      "comment": "Heading above the full list of meetings between two players.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Matches"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Maçlar"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$d–%2$d karakter. Yalnızca harf, rakam ve alt çizgi. Sohbette sizi bulmak için kullanılır."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部交手"
           }
         }
       }
     },
-    "edit_profile.nickname_length" : {
-      "comment" : "Validation error. %1$d = minimum length, %2$d = maximum length.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nickname must be %1$d–%2$d characters long."
+    "head_to_head.empty": {
+      "comment": "Shown when two players have never met.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matches found between these players"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oyuncular arasında maç bulunamadı"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kullanıcı adı %1$d–%2$d karakter olmalıdır."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这两位球员之间没有交手记录"
           }
         }
       }
     },
-    "edit_profile.nickname_placeholder" : {
-      "comment" : "Placeholder inside the nickname field. Lowercase on purpose, because nicknames themselves are lowercase.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nickname"
+    "home.empty": {
+      "comment": "Shown on Home when no tournament is currently running.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No active tournament"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif turnuva yok"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "kullanıcı adı"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前没有进行中的赛事"
           }
         }
       }
     },
-    "edit_profile.nickname_section" : {
-      "comment" : "Heading above the nickname field. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nickname"
+    "home.title": {
+      "comment": "Navigation bar title of the Home screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kullanıcı Adı"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana Sayfa"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主页"
+          }
         }
       }
     },
-    "edit_profile.save" : {
-      "comment" : "Button that saves profile changes.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save"
+    "language.help_translate": {
+      "comment": "Footer inviting users to report translation problems.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotted a translation that reads badly? Tell us through Settings → Give Feedback — these translations are reviewed by players like you."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaydet"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulağa kötü gelen bir çeviri mi gördünüz? Ayarlar → Geri Bildirim Gönder üzerinden bize yazın — bu çeviriler sizin gibi oyuncular tarafından gözden geçiriliyor."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发现哪句翻译读起来别扭？请通过「设置 → 反馈意见」告诉我们——这些译文由和你一样的球迷校对。"
+          }
         }
       }
     },
-    "edit_profile.save_failed" : {
-      "comment" : "Shown when saving the profile fails.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not save your profile. Please try again."
+    "language.relaunch_note": {
+      "comment": "Explanatory footer under the language list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app switches language right away. A few system elements, like the keyboard and share sheet, update the next time you open the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama dili hemen değişir. Klavye ve paylaşım menüsü gibi birkaç sistem öğesi, uygulamayı bir sonraki açışınızda güncellenir."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profiliniz kaydedilemedi. Lütfen tekrar deneyin."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用会立即切换语言。键盘、分享菜单等少数系统组件会在你下次打开应用时更新。"
           }
         }
       }
     },
-    "edit_profile.title" : {
-      "comment" : "Navigation bar title of the profile editing screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit Profile"
+    "language.system": {
+      "comment": "Language option meaning 'use whatever language the device is set to'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profili Düzenle"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
           }
         }
       }
     },
-    "head_to_head.all_matches" : {
-      "comment" : "Heading above the full list of meetings between two players.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Matches"
+    "language.system_resolves_to": {
+      "comment": "Subtitle under the 'System' language option, naming the language it currently resolves to. %@ is a language name such as 'English'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currently: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an: %@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tüm Maçlar"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前：%@"
           }
         }
       }
     },
-    "head_to_head.empty" : {
-      "comment" : "Shown when two players have never met.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No matches found between these players"
+    "language.title": {
+      "comment": "Navigation bar title of the language picker screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu oyuncular arasında maç bulunamadı"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
+          }
         }
       }
     },
-    "home.empty" : {
-      "comment" : "Shown on Home when no tournament is currently running.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No active tournament"
+    "live.badge": {
+      "comment": "Small badge on a match in progress. Very tight space -- keep to about 4 characters. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LIVE"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktif turnuva yok"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CANLI"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播"
+          }
         }
       }
     },
-    "home.title" : {
-      "comment" : "Navigation bar title of the Home screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home"
+    "live.current_break": {
+      "comment": "Points scored so far in the player's current visit to the table, shown on the Lock Screen live score, e.g. 'Break: 47'. IMPORTANT: in snooker a 'break' is a scoring run — it does NOT mean the players are resting. That other sense is the separate 'match_status.on_break' string. %d = the points scored.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break: %d"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break: %d"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ana Sayfa"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单杆：%d"
           }
         }
       }
     },
-    "language.help_translate" : {
-      "comment" : "Footer inviting users to report translation problems.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spotted a translation that reads badly? Tell us through Settings → Give Feedback — these translations are reviewed by players like you."
+    "live.current_frame": {
+      "comment": "Two-line label on a live match. First line is the frame number (a frame is one game within a match), second line is the points scored in that frame. %1$d = frame number, %2$d = home points, %3$d = away points. Keep the line break.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame %1$d\n%2$d - %3$d"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$d. Frame\n%2$d - %3$d"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kulağa kötü gelen bir çeviri mi gördünüz? Ayarlar → Geri Bildirim Gönder üzerinden bize yazın — bu çeviriler sizin gibi oyuncular tarafından gözden geçiriliyor."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$d 局\n%2$d - %3$d"
           }
         }
       }
     },
-    "language.relaunch_note" : {
-      "comment" : "Explanatory footer under the language list.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app switches language right away. A few system elements, like the keyboard and share sheet, update the next time you open the app."
+    "live.empty": {
+      "comment": "Shown when no match is being played right now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No live matches at the moment"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda canlı maç yok"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulama dili hemen değişir. Klavye ve paylaşım menüsü gibi birkaç sistem öğesi, uygulamayı bir sonraki açışınızda güncellenir."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前没有正在进行的比赛"
           }
         }
       }
     },
-    "language.system" : {
-      "comment" : "Language option meaning 'use whatever language the device is set to'.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "System"
+    "live.title": {
+      "comment": "Navigation bar title of the live matches screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Scores"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sistem"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı Skorlar"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实时比分"
+          }
         }
       }
     },
-    "language.system_resolves_to" : {
-      "comment" : "Subtitle under the 'System' language option, naming the language it currently resolves to. %@ is a language name such as 'English'.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Currently: %@"
+    "match_detail.best_of": {
+      "comment": "Match length. 'Best of 19' means the first player to win 10 frames wins the match. %d = total number of frames.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best of %d"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şu an: %@"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d frame üzerinden"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 局制"
+          }
         }
       }
     },
-    "language.title" : {
-      "comment" : "Navigation bar title of the language picker screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
+    "match_detail.frames": {
+      "comment": "Caption above the frame score. In snooker a 'frame' is one individual game within a match; a match is won by taking the most frames.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dil"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "局分"
           }
         }
       }
     },
-    "live.badge" : {
-      "comment" : "Small badge on a match in progress. Very tight space -- keep to about 4 characters. Shown in capitals.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LIVE"
+    "match_detail.frames_empty": {
+      "comment": "Placeholder on a match that has not started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame details will appear here once play begins."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maç başladığında frame detayları burada görünecek."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CANLI"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比赛开始后，这里会显示每一局的详情。"
           }
         }
       }
     },
-    "live.current_break" : {
-      "comment" : "Points scored so far in the player's current visit to the table, shown on the Lock Screen live score, e.g. 'Break: 47'. IMPORTANT: in snooker a 'break' is a scoring run — it does NOT mean the players are resting. That other sense is the separate 'match_status.on_break' string. %d = the points scored.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Break: %d"
+    "match_detail.head_to_head": {
+      "comment": "Button opening the record of past meetings between the two players.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head-to-Head"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karşılaşmalar"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Break: %d"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交手记录"
           }
         }
       }
     },
-    "live.current_frame" : {
-      "comment" : "Two-line label on a live match. First line is the frame number (a frame is one game within a match), second line is the points scored in that frame. %1$d = frame number, %2$d = home points, %3$d = away points. Keep the line break.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frame %1$d\n%2$d - %3$d"
+    "match_status.complete": {
+      "comment": "Status of a finished match. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MATCH COMPLETE"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$d. Frame\n%2$d - %3$d"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAÇ BİTTİ"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比赛结束"
+          }
         }
       }
     },
-    "live.empty" : {
-      "comment" : "Shown when no match is being played right now.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No live matches at the moment"
+    "match_status.completed": {
+      "comment": "Status label on a finished match in a list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şu anda canlı maç yok"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlandı"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已结束"
+          }
         }
       }
     },
-    "live.title" : {
-      "comment" : "Navigation bar title of the live matches screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Scores"
+    "match_status.live": {
+      "comment": "Status of a match being played right now. Shown in capitals in a small badge.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LIVE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CANLI"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Canlı Skorlar"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中"
           }
         }
       }
     },
-    "match_detail.best_of" : {
-      "comment" : "Match length. 'Best of 19' means the first player to win 10 frames wins the match. %d = total number of frames.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Best of %d"
+    "match_status.on_break": {
+      "comment": "Status of a match paused for the mid-session interval -- play will resume shortly. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ON BREAK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ARADA"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d frame üzerinden"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中场休息"
           }
         }
       }
     },
-    "match_detail.frames" : {
-      "comment" : "Caption above the frame score. In snooker a 'frame' is one individual game within a match; a match is won by taking the most frames.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frames"
+    "match_status.scheduled": {
+      "comment": "Status of a match that has not started yet. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SCHEDULED"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PLANLANDI"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frame"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未开始"
           }
         }
       }
     },
-    "match_detail.frames_empty" : {
-      "comment" : "Placeholder on a match that has not started.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frame details will appear here once play begins."
+    "match_status.suspended": {
+      "comment": "Status of a match halted and due to resume on another day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspended"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maç başladığında frame detayları burada görünecek."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ertelendi"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已中断"
+          }
         }
       }
     },
-    "match_detail.head_to_head" : {
-      "comment" : "Button opening the record of past meetings between the two players.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Head-to-Head"
+    "notif.break.body": {
+      "comment": "Push notification body for a match on break. %1$@ home player, %2$@ the score like '5 - 3', %3$@ away player, %4$@ the round. Only the order and punctuation are translatable — every placeholder is data. Keep the line break.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ %3$@\n%4$@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karşılaşmalar"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ %3$@\n%4$@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ %3$@\n%4$@"
+          }
         }
       }
     },
-    "match_status.complete" : {
-      "comment" : "Status of a finished match. Shown in capitals.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MATCH COMPLETE"
+    "notif.break.title": {
+      "comment": "Push notification title: play has paused for the mid-session interval and will resume. Keep the emoji. Push titles are cut off after roughly 35 characters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔴 Match on Break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔴 Maç Arada"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MAÇ BİTTİ"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔴 比赛中场休息"
           }
         }
       }
     },
-    "match_status.completed" : {
-      "comment" : "Status label on a finished match in a list.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Completed"
+    "notif.completed.body": {
+      "comment": "Push notification body for a finished match. %1$@ the winner's name, %2$@ home player, %3$@ the score like '10 - 7', %4$@ away player, %5$@ the round. '%1$@ wins!' is the part that needs real translation. Keep both line breaks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ wins!\n%2$@ %3$@ %4$@\n%5$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kazandı!\n%2$@ %3$@ %4$@\n%5$@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tamamlandı"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 获胜！\n%2$@ %3$@ %4$@\n%5$@"
           }
         }
       }
     },
-    "match_status.live" : {
-      "comment" : "Status of a match being played right now. Shown in capitals in a small badge.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LIVE"
+    "notif.completed.title": {
+      "comment": "Push notification title for a finished match. Keep the emoji. Cut off after roughly 35 characters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 Match Completed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 Maç Bitti"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CANLI"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 比赛结束"
           }
         }
       }
     },
-    "match_status.on_break" : {
-      "comment" : "Status of a match paused for the mid-session interval -- play will resume shortly. Shown in capitals.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ON BREAK"
+    "notif.live_activity.body": {
+      "comment": "Body of the match-starting notification. %1$@ home player, %2$@ away player, %3$@ the round. 'vs' may be replaced with whatever your language uses between two opponents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vs %2$@ — %3$@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ARADA"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ - %2$@ — %3$@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vs %2$@ — %3$@"
+          }
         }
       }
     },
-    "match_status.scheduled" : {
-      "comment" : "Status of a match that has not started yet. Shown in capitals.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SCHEDULED"
+    "notif.live_activity.title": {
+      "comment": "Notification shown when a match begins and its live score panel appears on the Lock Screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match starting"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PLANLANDI"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maç başlıyor"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比赛即将开始"
+          }
         }
       }
     },
-    "match_status.suspended" : {
-      "comment" : "Status of a match halted and due to resume on another day.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suspended"
+    "notif.update.body": {
+      "comment": "Push notification body for a score change. %1$@ home player, %2$@ the score, %3$@ away player.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ %3$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ %3$@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ertelendi"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ %3$@"
           }
         }
       }
     },
-    "No image URL" : {
-
+    "notif.update.title": {
+      "comment": "Push notification title for any other score change. Cut off after roughly 35 characters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match Update"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maç Güncellemesi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比赛动态"
+          }
+        }
+      }
     },
-    "notification_preference.all_results" : {
-      "comment" : "Notification option: notify about every finished match.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Results"
+    "notification_preference.all_results": {
+      "comment": "Notification option: notify about every finished match.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Results"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Sonuçlar"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tüm Sonuçlar"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部结果"
           }
         }
       }
     },
-    "notification_preference.finals_only" : {
-      "comment" : "Notification option: only the final match of each major tournament.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only Finals Results for Main Events"
+    "notification_preference.finals_only": {
+      "comment": "Notification option: only the final match of each major tournament.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only Finals Results for Main Events"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sadece Büyük Turnuva Finalleri"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sadece Büyük Turnuva Finalleri"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅重要赛事的决赛结果"
+          }
         }
       }
     },
-    "notification_preference.main_events" : {
-      "comment" : "Notification option. 'Main events' are the major ranking tournaments -- World Championship, UK Championship, the Masters and similar -- as opposed to smaller or qualifying events.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Results For Main Events"
+    "notification_preference.main_events": {
+      "comment": "Notification option. 'Main events' are the major ranking tournaments -- World Championship, UK Championship, the Masters and similar -- as opposed to smaller or qualifying events.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Results For Main Events"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Büyük Turnuvaların Tüm Sonuçları"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyük Turnuvaların Tüm Sonuçları"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要赛事的全部结果"
+          }
         }
       }
     },
-    "notification_preference.none" : {
-      "comment" : "Notification option: turn notifications off entirely.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None (Never send Notifications)"
+    "notification_preference.none": {
+      "comment": "Notification option: turn notifications off entirely.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None (Never send Notifications)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbiri (Hiç bildirim gönderme)"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hiçbiri (Hiç bildirim gönderme)"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭（不发送任何通知）"
           }
         }
       }
     },
-    "player.biography" : {
-      "comment" : "Section heading above a player's personal details.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biography"
+    "player.biography": {
+      "comment": "Section heading above a player's personal details.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biography"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biyografi"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biyografi"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "球员资料"
           }
         }
       }
     },
-    "player.born" : {
-      "comment" : "Row label before a player's date of birth.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Born"
+    "player.born": {
+      "comment": "Row label before a player's date of birth.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Born"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğum"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Doğum"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出生"
           }
         }
       }
     },
-    "player.no_biography" : {
-      "comment" : "Shown when no personal details are known for a player.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No biography available"
+    "player.no_biography": {
+      "comment": "Shown when no personal details are known for a player.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No biography available"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biyografi bilgisi yok"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biyografi bilgisi yok"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无球员资料"
+          }
         }
       }
     },
-    "player.no_recent_matches" : {
-      "comment" : "Shown when a player has no recent results.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No recent matches"
+    "player.no_recent_matches": {
+      "comment": "Shown when a player has no recent results.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recent matches"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Son maç yok"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son maç yok"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无近期比赛"
+          }
         }
       }
     },
-    "player.recent_matches" : {
-      "comment" : "Section heading above a player's latest results.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recent Matches"
+    "player.recent_matches": {
+      "comment": "Section heading above a player's latest results.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent Matches"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Maçlar"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Son Maçlar"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近期比赛"
           }
         }
       }
     },
-    "player.turned_pro" : {
-      "comment" : "Row label before the year the player became a professional.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turned Pro"
+    "player.turned_pro": {
+      "comment": "Row label before the year the player became a professional.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turned Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profesyonel Oldu"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profesyonel Oldu"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转职业"
           }
         }
       }
     },
-    "ranking.empty" : {
-      "comment" : "Shown when the ranking list could not be loaded or is empty.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No rankings available"
+    "ranking.empty": {
+      "comment": "Shown when the ranking list could not be loaded or is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rankings available"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıralama bilgisi yok"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sıralama bilgisi yok"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无排名数据"
           }
         }
       }
     },
-    "ranking.search_placeholder" : {
-      "comment" : "Placeholder inside the search field on the rankings screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search players…"
+    "ranking.search_placeholder": {
+      "comment": "Placeholder inside the search field on the rankings screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search players…"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oyuncu ara…"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyuncu ara…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索球员…"
+          }
         }
       }
     },
-    "ranking.title" : {
-      "comment" : "Navigation bar title of the world ranking screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rankings"
+    "ranking.title": {
+      "comment": "Navigation bar title of the world ranking screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rankings"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sıralama"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıralama"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "世界排名"
+          }
         }
       }
     },
-    "round.final" : {
-      "comment" : "The last match of a tournament, deciding the winner.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Final"
+    "round.final": {
+      "comment": "The last match of a tournament, deciding the winner.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Final"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "决赛"
           }
         }
       }
     },
-    "round.group_final" : {
-      "comment" : "The deciding match within a group, in tournaments played as groups.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Group Final"
+    "round.group_final": {
+      "comment": "The deciding match within a group, in tournaments played as groups.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group Final"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grup Finali"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grup Finali"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小组决赛"
           }
         }
       }
     },
-    "round.group_semi_final" : {
-      "comment" : "The semi-final stage within a group.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Group Semi Final"
+    "round.group_semi_final": {
+      "comment": "The semi-final stage within a group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group Semi Final"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grup Yarı Finali"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grup Yarı Finali"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小组半决赛"
           }
         }
       }
     },
-    "round.group_stage" : {
-      "comment" : "The part of a tournament played in groups, before the knockout rounds.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Group Stage"
+    "round.group_stage": {
+      "comment": "The part of a tournament played in groups, before the knockout rounds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group Stage"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grup Aşaması"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grup Aşaması"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小组赛"
+          }
         }
       }
     },
-    "round.held_over" : {
-      "comment" : "A match postponed from its original round and played later. %@ is the round name, e.g. 'Round 1'.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ (Held Over)"
+    "round.held_over": {
+      "comment": "A match postponed from its original round and played later. %@ is the round name, e.g. 'Round 1'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (Held Over)"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ (Ertelenmiş)"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (Ertelenmiş)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（延期补赛）"
+          }
         }
       }
     },
-    "round.last_n" : {
-      "comment" : "A knockout stage named by how many players remain, e.g. 'Last 16'. %d = number of players left.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last %d"
+    "round.last_n": {
+      "comment": "A knockout stage named by how many players remain, e.g. 'Last 16'. %d = number of players left.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %d"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %d"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Son %d"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 强"
           }
         }
       }
     },
-    "round.league_phase" : {
-      "comment" : "The league-format part of a tournament, before the knockout rounds.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "League Phase"
+    "round.league_phase": {
+      "comment": "The league-format part of a tournament, before the knockout rounds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "League Phase"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lig Aşaması"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lig Aşaması"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "联赛阶段"
           }
         }
       }
     },
-    "round.pre_qualifier" : {
-      "comment" : "An early qualifying match, before the main qualifying rounds.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pre-Qualifier"
+    "round.pre_qualifier": {
+      "comment": "An early qualifying match, before the main qualifying rounds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-Qualifier"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ön Eleme"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ön Eleme"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "资格预选赛"
           }
         }
       }
     },
-    "round.qualifier_n" : {
-      "comment" : "A numbered qualifying round, e.g. 'Qualifier 2'. %d = round number.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qualifier %d"
+    "round.qualifier_n": {
+      "comment": "A numbered qualifying round, e.g. 'Qualifier 2'. %d = round number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualifier %d"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d. Eleme"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d. Eleme"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "资格赛第 %d 轮"
+          }
         }
       }
     },
-    "round.quarter_final" : {
-      "comment" : "The round before the semi-finals -- 8 players remain.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quarter Final"
+    "round.quarter_final": {
+      "comment": "The round before the semi-finals -- 8 players remain.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarter Final"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çeyrek Final"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeyrek Final"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四分之一决赛"
+          }
         }
       }
     },
-    "round.round_n" : {
-      "comment" : "A numbered early round, e.g. 'Round 1'. %d = round number.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Round %d"
+    "round.round_n": {
+      "comment": "A numbered early round, e.g. 'Round 1'. %d = round number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round %d"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d. Tur"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d. Tur"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 轮"
           }
         }
       }
     },
-    "round.round_robin" : {
-      "comment" : "A format where every player in a group plays every other player.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Round Robin"
+    "round.round_robin": {
+      "comment": "A format where every player in a group plays every other player.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round Robin"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lig Usulü"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lig Usulü"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "循环赛"
           }
         }
       }
     },
-    "round.semi_final" : {
-      "comment" : "The round before the final -- 4 players remain.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Semi Final"
+    "round.semi_final": {
+      "comment": "The round before the final -- 4 players remain.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semi Final"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarı Final"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yarı Final"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "半决赛"
           }
         }
       }
     },
-    "round.stage_n" : {
-      "comment" : "A numbered stage of a tournament, e.g. 'Stage 2'. %d = stage number.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stage %d"
+    "round.stage_n": {
+      "comment": "A numbered stage of a tournament, e.g. 'Stage 2'. %d = stage number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage %d"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d. Aşama"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d. Aşama"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 阶段"
+          }
         }
       }
     },
-    "round.week_n" : {
-      "comment" : "A numbered week within a league phase, e.g. 'Week 3'. %d = week number.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Week %d"
+    "round.week_n": {
+      "comment": "A numbered week within a league phase, e.g. 'Week 3'. %d = week number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week %d"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d. Hafta"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d. Hafta"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 周"
+          }
         }
       }
     },
-    "seasons.date_unknown" : {
-      "comment" : "Shown on a tournament's date badge when the dates are not announced yet. Abbreviation of 'To Be Determined'. Maximum about 4 characters.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TBD"
+    "seasons.date_unknown": {
+      "comment": "Shown on a tournament's date badge when the dates are not announced yet. Abbreviation of 'To Be Determined'. Maximum about 4 characters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TBD"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TBD"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TBD"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待定"
           }
         }
       }
     },
-    "seasons.title" : {
-      "comment" : "Navigation bar title of the season list screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seasons"
+    "seasons.title": {
+      "comment": "Navigation bar title of the season list screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seasons"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sezonlar"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sezonlar"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赛季"
           }
         }
       }
     },
-    "settings.announcements" : {
-      "comment" : "Settings row opening previously shown in-app announcements.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Announcements"
+    "settings.announcements": {
+      "comment": "Settings row opening previously shown in-app announcements.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announcements"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duyurular"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公告"
           }
         }
       }
     },
-    "settings.by_author" : {
-      "comment" : "Credit line in the settings footer, e.g. 'by Tayfun Susamcioglu'. %@ is a person's name and must not be translated.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "by %@"
+    "settings.by_author": {
+      "comment": "Credit line in the settings footer, e.g. 'by Tayfun Susamcioglu'. %@ is a person's name and must not be translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "by %@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tarafından"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tarafından"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作者：%@"
+          }
         }
       }
     },
-    "settings.change_app_icon" : {
-      "comment" : "Settings row for choosing an alternative app icon.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change App Icon"
+    "settings.change_app_icon": {
+      "comment": "Settings row for choosing an alternative app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change App Icon"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulama Simgesini Değiştir"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama Simgesini Değiştir"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换应用图标"
+          }
         }
       }
     },
-    "settings.dark_mode" : {
-      "comment" : "Settings toggle for the dark colour theme. Use Apple's term for your language.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dark Mode"
+    "settings.dark_mode": {
+      "comment": "Settings toggle for the dark colour theme. Use Apple's term for your language.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark Mode"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koyu Mod"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koyu Mod"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色模式"
           }
         }
       }
     },
-    "settings.delete_account" : {
-      "comment" : "Settings row that permanently deletes the user's account.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Account"
+    "settings.delete_account": {
+      "comment": "Settings row that permanently deletes the user's account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabı Sil"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesabı Sil"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除账户"
           }
         }
       }
     },
-    "settings.give_feedback" : {
-      "comment" : "Settings row for sending the developer feedback.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Give Feedback"
+    "settings.give_feedback": {
+      "comment": "Settings row for sending the developer feedback.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give Feedback"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri Bildirim Gönder"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geri Bildirim Gönder"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反馈意见"
           }
         }
       }
     },
-    "settings.hide_tbd_matches" : {
-      "comment" : "Settings toggle that hides fixtures whose players are not decided yet. 'TBD' = To Be Determined.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hide TBD Matches"
+    "settings.hide_tbd_matches": {
+      "comment": "Settings toggle that hides fixtures whose players are not decided yet. 'TBD' = To Be Determined.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide TBD Matches"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Belirsiz Maçları Gizle"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirsiz Maçları Gizle"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏待定比赛"
+          }
         }
       }
     },
-    "settings.language" : {
-      "comment" : "Settings row opening the language picker.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
+    "settings.language": {
+      "comment": "Settings row opening the language picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dil"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
+          }
         }
       }
     },
-    "settings.our_apps.contactname_subtitle" : {
-      "comment" : "One-line description of ContactName, another app by the same developer. 'ContactName' is a brand name and stays untranslated.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update Your Contacts"
+    "settings.our_apps.contactname_subtitle": {
+      "comment": "One-line description of ContactName, another app by the same developer. 'ContactName' is a brand name and stays untranslated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Your Contacts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişilerinizi Güncelleyin"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kişilerinizi Güncelleyin"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新你的通讯录"
           }
         }
       }
     },
-    "settings.our_apps.filmbox_subtitle" : {
-      "comment" : "One-line description of FilmBox, another app by the same developer. 'FilmBox' is a brand name and stays untranslated.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Smart Movie Manager"
+    "settings.our_apps.filmbox_subtitle": {
+      "comment": "One-line description of FilmBox, another app by the same developer. 'FilmBox' is a brand name and stays untranslated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart Movie Manager"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akıllı Film Yöneticisi"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Akıllı Film Yöneticisi"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能影片管理器"
           }
         }
       }
     },
-    "settings.rate_us" : {
-      "comment" : "Settings row that opens the App Store review prompt.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rate Us"
+    "settings.rate_us": {
+      "comment": "Settings row that opens the App Store review prompt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate Us"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bizi Değerlendir"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bizi Değerlendir"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "给我们评分"
           }
         }
       }
     },
-    "settings.section.about" : {
-      "comment" : "Settings section heading. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About Us"
+    "settings.section.about": {
+      "comment": "Settings section heading. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Us"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hakkımızda"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakkımızda"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于我们"
+          }
         }
       }
     },
-    "settings.section.account" : {
-      "comment" : "Settings section heading. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Account"
+    "settings.section.account": {
+      "comment": "Settings section heading. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesap"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账户"
+          }
         }
       }
     },
-    "settings.section.developer" : {
-      "comment" : "Settings section heading for debug tools. Only visible in test builds. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Developer"
+    "settings.section.developer": {
+      "comment": "Settings section heading for debug tools. Only visible in test builds. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Developer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirici"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geliştirici"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发者"
           }
         }
       }
     },
-    "settings.section.language" : {
-      "comment" : "Settings section heading above the language picker. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
+    "settings.section.language": {
+      "comment": "Settings section heading above the language picker. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dil"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
           }
         }
       }
     },
-    "settings.section.live_activity" : {
-      "comment" : "Settings section heading. 'Live Activity' is Apple's feature name for the live score panel on the iPhone Lock Screen -- use Apple's own term for it in your language. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auto Lock Screen (Live Activity)"
+    "settings.section.live_activity": {
+      "comment": "Settings section heading. 'Live Activity' is Apple's feature name for the live score panel on the iPhone Lock Screen -- use Apple's own term for it in your language. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto Lock Screen (Live Activity)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik Kilit Ekranı (Canlı Etkinlik)"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otomatik Kilit Ekranı (Canlı Etkinlik)"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动锁屏显示（实时活动）"
           }
         }
       }
     },
-    "settings.section.notification" : {
-      "comment" : "Settings section heading. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notification"
+    "settings.section.notification": {
+      "comment": "Settings section heading. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bildirim"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
         }
       }
     },
-    "settings.section.other" : {
-      "comment" : "Settings section heading for miscellaneous options. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other"
+    "settings.section.other": {
+      "comment": "Settings section heading for miscellaneous options. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diğer"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他"
+          }
         }
       }
     },
-    "settings.section.our_apps" : {
-      "comment" : "Settings section heading above the developer's other apps. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Our Apps"
+    "settings.section.our_apps": {
+      "comment": "Settings section heading above the developer's other apps. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our Apps"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer Uygulamalarımız"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diğer Uygulamalarımız"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们的其他应用"
           }
         }
       }
     },
-    "settings.section.support" : {
-      "comment" : "Settings section heading above the optional tipping option. 'Support' here means financially supporting the developer, not customer support. Displayed in capitals by the app -- write it in normal case here.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support"
+    "settings.section.support": {
+      "comment": "Settings section heading above the optional tipping option. 'Support' here means financially supporting the developer, not customer support. Displayed in capitals by the app -- write it in normal case here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destek Ol"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destek Ol"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持作者"
           }
         }
       }
     },
-    "settings.send_test_notification" : {
-      "comment" : "Debug-only settings row. Only visible in test builds.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send Test Notification"
+    "settings.send_test_notification": {
+      "comment": "Debug-only settings row. Only visible in test builds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Test Notification"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Bildirimi Gönder"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test Bildirimi Gönder"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送测试通知"
           }
         }
       }
     },
-    "settings.share_app" : {
-      "comment" : "Settings row that opens the share sheet.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share App"
+    "settings.share_app": {
+      "comment": "Settings row that opens the share sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share App"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulamayı Paylaş"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı Paylaş"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享应用"
+          }
         }
       }
     },
-    "settings.sign_in_with_apple" : {
-      "comment" : "Apple requires this exact wording. Please use Apple's own official translation for your language rather than translating it yourself.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in with Apple"
+    "settings.sign_in_with_apple": {
+      "comment": "Apple requires this exact wording. Please use Apple's own official translation for your language rather than translating it yourself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Apple"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple ile Giriş Yap"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile Giriş Yap"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 Apple 登录"
+          }
         }
       }
     },
-    "settings.sign_out" : {
-      "comment" : "Settings row that signs the user out of their account.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign Out"
+    "settings.sign_out": {
+      "comment": "Settings row that signs the user out of their account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign Out"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış Yap"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çıkış Yap"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出登录"
           }
         }
       }
     },
-    "settings.signed_in" : {
-      "comment" : "Shown in place of a name when a signed-in user has not set one.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signed in"
+    "settings.signed_in": {
+      "comment": "Shown in place of a name when a signed-in user has not set one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş yapıldı"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giriş yapıldı"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已登录"
           }
         }
       }
     },
-    "settings.support_the_app" : {
-      "comment" : "Settings row opening the optional tipping screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support the App"
+    "settings.support_the_app": {
+      "comment": "Settings row opening the optional tipping screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support the App"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamaya Destek Ol"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulamaya Destek Ol"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持这款应用"
           }
         }
       }
     },
-    "settings.title" : {
-      "comment" : "Navigation bar title of the Settings screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
+    "settings.title": {
+      "comment": "Navigation bar title of the Settings screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ayarlar"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
         }
       }
     },
-    "settings.version" : {
-      "comment" : "App version line in the settings footer. %@ is a version number such as 1.4.2.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %@"
+    "settings.version": {
+      "comment": "App version line in the settings footer. %@ is a version number such as 1.4.2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sürüm %@"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
+          }
         }
       }
     },
-    "tab.home" : {
-      "comment" : "Tab bar item: the current tournament's matches. Aim for 10 characters or fewer.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home"
+    "tab.home": {
+      "comment": "Tab bar item: the current tournament's matches. Aim for 10 characters or fewer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana Sayfa"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ana Sayfa"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主页"
           }
         }
       }
     },
-    "tab.live" : {
-      "comment" : "Tab bar item: matches happening right now. Aim for 10 characters or fewer.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live"
+    "tab.live": {
+      "comment": "Tab bar item: matches happening right now. Aim for 10 characters or fewer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Canlı"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播"
           }
         }
       }
     },
-    "tab.ranking" : {
-      "comment" : "Tab bar item: the world ranking list. Aim for 10 characters or fewer.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ranking"
+    "tab.ranking": {
+      "comment": "Tab bar item: the world ranking list. Aim for 10 characters or fewer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranking"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıralama"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sıralama"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排名"
           }
         }
       }
     },
-    "tab.season" : {
-      "comment" : "Tab bar item: the season's tournament calendar. Tab labels are very tight -- aim for 10 characters or fewer.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Season"
+    "tab.season": {
+      "comment": "Tab bar item: the season's tournament calendar. Tab labels are very tight -- aim for 10 characters or fewer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sezon"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sezon"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赛季"
+          }
         }
       }
     },
-    "tab.settings" : {
-      "comment" : "Tab bar item. Aim for 10 characters or fewer.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
+    "tab.settings": {
+      "comment": "Tab bar item. Aim for 10 characters or fewer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ayarlar"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
         }
       }
     },
-    "tip_jar.active" : {
-      "comment" : "Shown in place of a price on a subscription the user already has.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active"
+    "tip_jar.active": {
+      "comment": "Shown in place of a price on a subscription the user already has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Etkin"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已订阅"
           }
         }
       }
     },
-    "tip_jar.body" : {
-      "comment" : "Main text on the tipping screen, written by the developer in the first person. Keep it warm and personal rather than formal. Keep the emoji.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hundreds of hours of work, heart and passion went into this app — built to make following snooker simpler and more enjoyable. There are no paid features: everything stays free. If it brought you a little joy, a small optional tip helps me keep improving it. Thank you! 🙏"
+    "tip_jar.body": {
+      "comment": "Main text on the tipping screen, written by the developer in the first person. Keep it warm and personal rather than formal. Keep the emoji.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hundreds of hours of work, heart and passion went into this app — built to make following snooker simpler and more enjoyable. There are no paid features: everything stays free. If it brought you a little joy, a small optional tip helps me keep improving it. Thank you! 🙏"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulamaya yüzlerce saatlik emek, sevgi ve tutku girdi — snooker takip etmeyi daha basit ve keyifli hale getirmek için. Ücretli özellik yok: her şey ücretsiz kalıyor. Size küçük bir mutluluk kattıysa, isteğe bağlı ufak bir destek onu geliştirmeye devam etmemi sağlar. Teşekkürler! 🙏"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu uygulamaya yüzlerce saatlik emek, sevgi ve tutku girdi — snooker takip etmeyi daha basit ve keyifli hale getirmek için. Ücretli özellik yok: her şey ücretsiz kalıyor. Size küçük bir mutluluk kattıysa, isteğe bağlı ufak bir destek onu geliştirmeye devam etmemi sağlar. Teşekkürler! 🙏"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这款应用倾注了数百小时的心血与热情，只为让追斯诺克这件事更简单、更愉快。这里没有付费功能，一切始终免费。如果它给你带来了一点快乐，一份小小的、完全自愿的打赏能帮我把它做得更好。谢谢！🙏"
           }
         }
       }
     },
-    "tip_jar.empty" : {
-      "comment" : "Shown when no tipping options could be loaded.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No options available right now."
+    "tip_jar.empty": {
+      "comment": "Shown when no tipping options could be loaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No options available right now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda seçenek yok."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şu anda seçenek yok."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前没有可选项。"
           }
         }
       }
     },
-    "tip_jar.error_title" : {
-      "comment" : "Alert title when a purchase fails.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Something went wrong"
+    "tip_jar.error_title": {
+      "comment": "Alert title when a purchase fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir şeyler ters gitti"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir şeyler ters gitti"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出了点问题"
+          }
         }
       }
     },
-    "tip_jar.footer_monthly" : {
-      "comment" : "Legally required subscription disclosure. Apple reviews this text, so keep every fact: auto-renewal, the 1 month term, charging to the Apple Account, and how to cancel.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monthly Support is an auto-renewable subscription. Each plan lasts 1 month and renews automatically at the price shown until cancelled. Payment is charged to your Apple Account; you can cancel anytime in your App Store subscription settings. No features are unlocked — this is purely optional support."
+    "tip_jar.footer_monthly": {
+      "comment": "Legally required subscription disclosure. Apple reviews this text, so keep every fact: auto-renewal, the 1 month term, charging to the Apple Account, and how to cancel.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly Support is an auto-renewable subscription. Each plan lasts 1 month and renews automatically at the price shown until cancelled. Payment is charged to your Apple Account; you can cancel anytime in your App Store subscription settings. No features are unlocked — this is purely optional support."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aylık Destek, otomatik yenilenen bir aboneliktir. Her plan 1 ay sürer ve iptal edilene kadar gösterilen fiyattan otomatik olarak yenilenir. Ödeme Apple Hesabınızdan tahsil edilir; App Store abonelik ayarlarınızdan istediğiniz zaman iptal edebilirsiniz. Hiçbir özellik açılmaz — bu tamamen isteğe bağlı bir destektir."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık Destek, otomatik yenilenen bir aboneliktir. Her plan 1 ay sürer ve iptal edilene kadar gösterilen fiyattan otomatik olarak yenilenir. Ödeme Apple Hesabınızdan tahsil edilir; App Store abonelik ayarlarınızdan istediğiniz zaman iptal edebilirsiniz. Hiçbir özellik açılmaz — bu tamamen isteğe bağlı bir destektir."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「每月支持」是一项自动续期订阅。每期为 1 个月，在你取消之前将按所示价格自动续期。费用将从你的 Apple 账户扣除；你可以随时在 App Store 的订阅设置中取消。它不会解锁任何功能——这纯粹是自愿的支持。"
+          }
         }
       }
     },
-    "tip_jar.footer_one_time" : {
-      "comment" : "Disclosure under the one-time tip options.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A one-time tip. No subscription, no features unlocked — just a thank-you."
+    "tip_jar.footer_one_time": {
+      "comment": "Disclosure under the one-time tip options.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A one-time tip. No subscription, no features unlocked — just a thank-you."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek seferlik bir destek. Abonelik yok, açılan özellik yok — sadece bir teşekkür."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tek seferlik bir destek. Abonelik yok, açılan özellik yok — sadece bir teşekkür."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性打赏。没有订阅，不解锁任何功能——只是一份谢意。"
           }
         }
       }
     },
-    "tip_jar.heading" : {
-      "comment" : "Heading on the tipping screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enjoying the app?"
+    "tip_jar.heading": {
+      "comment": "Heading on the tipping screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enjoying the app?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı beğendiniz mi?"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulamayı beğendiniz mi?"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喜欢这款应用吗？"
           }
         }
       }
     },
-    "tip_jar.load_failed" : {
-      "comment" : "Shown when the tipping options fail to load.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not load options. Please check your connection and try again."
+    "tip_jar.load_failed": {
+      "comment": "Shown when the tipping options fail to load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not load options. Please check your connection and try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçenekler yüklenemedi. Lütfen bağlantınızı kontrol edip tekrar deneyin."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seçenekler yüklenemedi. Lütfen bağlantınızı kontrol edip tekrar deneyin."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载选项，请检查网络连接后重试。"
           }
         }
       }
     },
-    "tip_jar.per_day" : {
-      "comment" : "Billing period beside a subscription price, e.g. '£4.99 per day'. %d = number of days.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per day"
+    "tip_jar.per_day": {
+      "comment": "Billing period beside a subscription price, e.g. '£4.99 per day'. %d = number of days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per day"
                 }
               },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per %d days"
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per %d days"
                 }
               }
             }
           }
         },
-        "tr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "günlük"
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "günlük"
                 }
               },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%d günde bir"
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%d günde bir"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "每 %d 天"
                 }
               }
             }
@@ -2442,83 +3415,53 @@
         }
       }
     },
-    "tip_jar.per_month" : {
-      "comment" : "Billing period beside a subscription price. %d = number of months.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per month"
+    "tip_jar.per_month": {
+      "comment": "Billing period beside a subscription price. %d = number of months.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per month"
                 }
               },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per %d months"
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per %d months"
                 }
               }
             }
           }
         },
-        "tr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "aylık"
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "aylık"
                 }
               },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%d ayda bir"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "tip_jar.per_week" : {
-      "comment" : "Billing period beside a subscription price. %d = number of weeks.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per week"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per %d weeks"
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%d ayda bir"
                 }
               }
             }
           }
         },
-        "tr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "haftalık"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%d haftada bir"
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "每 %d 个月"
                 }
               }
             }
@@ -2526,41 +3469,53 @@
         }
       }
     },
-    "tip_jar.per_year" : {
-      "comment" : "Billing period beside a subscription price. %d = number of years.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per year"
+    "tip_jar.per_week": {
+      "comment": "Billing period beside a subscription price. %d = number of weeks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per week"
                 }
               },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "per %d years"
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per %d weeks"
                 }
               }
             }
           }
         },
-        "tr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "yıllık"
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "haftalık"
                 }
               },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%d yılda bir"
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%d haftada bir"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "每 %d 周"
                 }
               }
             }
@@ -2568,240 +3523,372 @@
         }
       }
     },
-    "tip_jar.privacy_link" : {
-      "comment" : "Link to the app's privacy policy.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy Policy"
+    "tip_jar.per_year": {
+      "comment": "Billing period beside a subscription price. %d = number of years.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per year"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "per %d years"
+                }
+              }
+            }
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gizlilik Politikası"
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "yıllık"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%d yılda bir"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "每 %d 年"
+                }
+              }
+            }
           }
         }
       }
     },
-    "tip_jar.purchase_pending" : {
-      "comment" : "Shown when a purchase needs someone else's approval, e.g. a parent's.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your purchase is pending approval."
+    "tip_jar.privacy_link": {
+      "comment": "Link to the app's privacy policy.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Satın alımınız onay bekliyor."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik Politikası"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
           }
         }
       }
     },
-    "tip_jar.restore" : {
-      "comment" : "Standard App Store action that re-applies previous purchases. Please use Apple's own official wording for your language.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore Purchases"
+    "tip_jar.purchase_pending": {
+      "comment": "Shown when a purchase needs someone else's approval, e.g. a parent's.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your purchase is pending approval."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Satın Alımları Geri Yükle"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alımınız onay bekliyor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的购买正在等待批准。"
           }
         }
       }
     },
-    "tip_jar.segment_monthly" : {
-      "comment" : "Tab selecting a recurring monthly subscription. Very tight space -- keep it short.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monthly"
+    "tip_jar.restore": {
+      "comment": "Standard App Store action that re-applies previous purchases. Please use Apple's own official wording for your language.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchases"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aylık"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın Alımları Geri Yükle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复购买"
           }
         }
       }
     },
-    "tip_jar.segment_one_time" : {
-      "comment" : "Tab selecting single tips rather than a recurring subscription. Very tight space -- keep it short.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-time"
+    "tip_jar.segment_monthly": {
+      "comment": "Tab selecting a recurring monthly subscription. Very tight space -- keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tek Seferlik"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月"
           }
         }
       }
     },
-    "tip_jar.terms_link" : {
-      "comment" : "Link to Apple's standard licence agreement. 'EULA' = End User Licence Agreement.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terms of Use (EULA)"
+    "tip_jar.segment_one_time": {
+      "comment": "Tab selecting single tips rather than a recurring subscription. Very tight space -- keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kullanım Koşulları (EULA)"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek Seferlik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性"
           }
         }
       }
     },
-    "tip_jar.thanks.dismiss" : {
-      "comment" : "Button dismissing the thank-you alert. Deliberately playful -- it is the user replying to the developer's thanks.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You're welcome"
+    "tip_jar.terms_link": {
+      "comment": "Link to Apple's standard licence agreement. 'EULA' = End User Licence Agreement.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of Use (EULA)"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rica ederim"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanım Koşulları (EULA)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用条款（EULA）"
           }
         }
       }
     },
-    "tip_jar.thanks.message" : {
-      "comment" : "Alert message after a successful tip.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your support genuinely means a lot and helps keep the app growing."
+    "tip_jar.thanks.dismiss": {
+      "comment": "Button dismissing the thank-you alert. Deliberately playful -- it is the user replying to the developer's thanks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're welcome"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desteğiniz gerçekten çok değerli ve uygulamanın büyümesine yardımcı oluyor."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rica ederim"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不客气"
           }
         }
       }
     },
-    "tip_jar.thanks.title" : {
-      "comment" : "Alert title after a successful tip. Keep the emoji.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thank you! ❤️"
+    "tip_jar.thanks.message": {
+      "comment": "Alert message after a successful tip.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your support genuinely means a lot and helps keep the app growing."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teşekkürler! ❤️"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desteğiniz gerçekten çok değerli ve uygulamanın büyümesine yardımcı oluyor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的支持对我意义重大，也让这款应用得以不断成长。"
           }
         }
       }
     },
-    "tip_jar.title" : {
-      "comment" : "Navigation bar title of the optional tipping screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support the App"
+    "tip_jar.thanks.title": {
+      "comment": "Alert title after a successful tip. Keep the emoji.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you! ❤️"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulamaya Destek Ol"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler! ❤️"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢！❤️"
           }
         }
       }
     },
-    "tournament.bracket_empty" : {
-      "comment" : "Shown when a tournament has no knockout draw to display.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bracket data isn't available for this tournament."
+    "tip_jar.title": {
+      "comment": "Navigation bar title of the optional tipping screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support the App"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu turnuva için fikstür bilgisi yok."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamaya Destek Ol"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持这款应用"
           }
         }
       }
     },
-    "tournament.new_badge" : {
-      "comment" : "Badge marking a recently added tournament. Very short -- about 3 characters. Shown in capitals.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NEW"
+    "tournament.bracket_empty": {
+      "comment": "Shown when a tournament has no knockout draw to display.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bracket data isn't available for this tournament."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YENİ"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu turnuva için fikstür bilgisi yok."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该赛事暂无赛程图数据。"
           }
         }
       }
     },
-    "tournament.view_bracket" : {
-      "comment" : "Button opening the knockout draw. A 'bracket' is the tree showing who plays whom through to the final.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View Tournament Bracket"
+    "tournament.new_badge": {
+      "comment": "Badge marking a recently added tournament. Very short -- about 3 characters. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NEW"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turnuva Fikstürünü Gör"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YENİ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新"
+          }
+        }
+      }
+    },
+    "tournament.view_bracket": {
+      "comment": "Button opening the knockout draw. A 'bracket' is the tree showing who plays whom through to the final.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Tournament Bracket"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turnuva Fikstürünü Gör"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看赛程图"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

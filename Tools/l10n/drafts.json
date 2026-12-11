@@ -16,7 +16,8 @@
     },
     "zh-Hans": {
       "tip_jar.per_day": "Chinese has no plural distinction, so a period of 1 renders as '每 1 个月' rather than the more natural '每月'. Applies to all four per_* keys. Only 1-month plans are sold today, so this is the case that actually shows.",
-      "tab.settings": "Check the tab labels render well at the small tab-bar size."
+      "tab.settings": "Check the tab labels render well at the small tab-bar size.",
+      "notif.live_activity.body": "Keeps the English 'vs'. Chinese snooker coverage often writes 对阵 instead — reviewer's call."
     }
   },
   "translations": {
@@ -181,7 +182,15 @@
       "round.qualifier_n": "%d. Eleme",
       "round.stage_n": "%d. Aşama",
       "round.week_n": "%d. Hafta",
-      "round.held_over": "%@ (Ertelenmiş)"
+      "round.held_over": "%@ (Ertelenmiş)",
+      "notif.break.title": "🔴 Maç Arada",
+      "notif.break.body": "%1$@ %2$@ %3$@\n%4$@",
+      "notif.completed.title": "🏆 Maç Bitti",
+      "notif.completed.body": "%1$@ kazandı!\n%2$@ %3$@ %4$@\n%5$@",
+      "notif.update.title": "Maç Güncellemesi",
+      "notif.update.body": "%1$@ %2$@ %3$@",
+      "notif.live_activity.title": "Maç başlıyor",
+      "notif.live_activity.body": "%1$@ - %2$@ — %3$@"
     },
     "de": {
       "common.ok": "OK",
@@ -344,7 +353,15 @@
       "round.qualifier_n": "Qualifikation %d",
       "round.stage_n": "Stufe %d",
       "round.week_n": "Woche %d",
-      "round.held_over": "%@ (nachgeholt)"
+      "round.held_over": "%@ (nachgeholt)",
+      "notif.break.title": "🔴 Spielpause",
+      "notif.break.body": "%1$@ %2$@ %3$@\n%4$@",
+      "notif.completed.title": "🏆 Spiel beendet",
+      "notif.completed.body": "%1$@ gewinnt!\n%2$@ %3$@ %4$@\n%5$@",
+      "notif.update.title": "Spiel-Update",
+      "notif.update.body": "%1$@ %2$@ %3$@",
+      "notif.live_activity.title": "Spiel beginnt",
+      "notif.live_activity.body": "%1$@ vs. %2$@ — %3$@"
     },
     "zh-Hans": {
       "common.ok": "好",
@@ -503,7 +520,15 @@
       "round.qualifier_n": "资格赛第 %d 轮",
       "round.stage_n": "第 %d 阶段",
       "round.week_n": "第 %d 周",
-      "round.held_over": "%@（延期补赛）"
+      "round.held_over": "%@（延期补赛）",
+      "notif.break.title": "🔴 比赛中场休息",
+      "notif.break.body": "%1$@ %2$@ %3$@\n%4$@",
+      "notif.completed.title": "🏆 比赛结束",
+      "notif.completed.body": "%1$@ 获胜！\n%2$@ %3$@ %4$@\n%5$@",
+      "notif.update.title": "比赛动态",
+      "notif.update.body": "%1$@ %2$@ %3$@",
+      "notif.live_activity.title": "比赛即将开始",
+      "notif.live_activity.body": "%1$@ vs %2$@ — %3$@"
     }
   }
 }

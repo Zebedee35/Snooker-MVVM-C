@@ -17,10 +17,12 @@
 import Foundation
 import ActivityKit
 
-struct MatchLiveActivityAttributes: ActivityAttributes {
+// ActivityKit calls into this from its own concurrent contexts, so it must
+// stay off the main actor the project otherwise defaults types to.
+nonisolated struct MatchLiveActivityAttributes: ActivityAttributes, Sendable {
 
     // MARK: Dynamic data (pushed on every update)
-    public struct ContentState: Codable, Hashable {
+    public struct ContentState: Codable, Hashable, Sendable {
         /// Frames won by the home player (the big number on the left).
         var homeScore: Int
         /// Frames won by the away player.

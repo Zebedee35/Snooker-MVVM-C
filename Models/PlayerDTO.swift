@@ -5,7 +5,7 @@
 //  Created by Tayfun Susamcioglu on 3.11.2025.
 //
 
-struct PlayerDTO: Decodable {
+nonisolated struct PlayerDTO: Decodable {
   let firstName: String?
   let surname: String?
   let country: String?

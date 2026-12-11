@@ -58,7 +58,7 @@ enum AnnouncementPlacement: String, Decodable, Sendable {
     }
 }
 
-struct AppAnnouncementDTO: Decodable, Identifiable, Sendable {
+nonisolated struct AppAnnouncementDTO: Decodable, Identifiable, Sendable {
     let id: String
     let announcementKind: AnnouncementType
     let content: String
@@ -101,13 +101,17 @@ struct AppAnnouncementDTO: Decodable, Identifiable, Sendable {
         return isoWithoutFractionalSeconds.date(from: value)
     }
 
-    private static let isoWithFractionalSeconds: ISO8601DateFormatter = {
+    /// `nonisolated(unsafe)`: ISO8601DateFormatter is safe to share once its
+    /// formatOptions are set, which happens here and never again.
+    private nonisolated(unsafe) static let isoWithFractionalSeconds: ISO8601DateFormatter = {
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         return formatter
     }()
 
-    private static let isoWithoutFractionalSeconds: ISO8601DateFormatter = {
+    /// `nonisolated(unsafe)`: ISO8601DateFormatter is safe to share once its
+    /// formatOptions are set, which happens here and never again.
+    private nonisolated(unsafe) static let isoWithoutFractionalSeconds: ISO8601DateFormatter = {
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime]
         return formatter

@@ -145,9 +145,19 @@ def validate(catalog, language, incoming):
 L10N_SWIFT = ROOT / "Localization" / "L10n.swift"
 
 
+# Keys nothing in Swift ever asks for, because iOS resolves them itself:
+# APNs looks up `loc-key` / `title-loc-key` from a push payload directly in the
+# app's compiled Localizable.strings. They are sent by the Edge Functions in
+# Supabase/functions/, so grep there before touching one.
+EXTERNAL_KEY_PREFIXES = ("notif.",)
+
+
 def referenced_keys():
-    """Keys L10n actually asks for."""
-    return set(re.findall(r'tr\("([^"]+)"', L10N_SWIFT.read_text(encoding="utf-8")))
+    """Keys L10n asks for, plus those iOS resolves on its own."""
+    direct = set(re.findall(r'tr\("([^"]+)"', L10N_SWIFT.read_text(encoding="utf-8")))
+    external = {k for k in load_catalog()["strings"]
+                if k.startswith(EXTERNAL_KEY_PREFIXES)}
+    return direct | external
 
 
 def cmd_check(_args):

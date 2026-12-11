@@ -405,26 +405,9 @@ final class TournamentHeaderView: UICollectionReusableView {
             return "\(start) - \(end)"
         }
         
-        let fullFormatter = AppDateFormatter.display(AppDateFormatter.Template.dayShortMonthYear)
-
-        let calendar = Calendar.current
-        let startMonth = calendar.component(.month, from: startDate)
-        let endMonth = calendar.component(.month, from: endDate)
-        let endFormatted = fullFormatter.string(from: endDate)
-
-        if startMonth == endMonth {
-            // Aynı ay: "20 - 06 May 2024"
-            let startDay = AppDateFormatter
-                .display(AppDateFormatter.Template.dayOfMonth)
-                .string(from: startDate)
-            return "\(startDay) - \(endFormatted)"
-        } else {
-            // Farklı ay: "20 Apr - 06 May 2024"
-            let startFormatted = AppDateFormatter
-                .display(AppDateFormatter.Template.dayShortMonth)
-                .string(from: startDate)
-            return "\(startFormatted) - \(endFormatted)"
-        }
+        // Foundation joins the two ends the way each language does, instead of
+        // the English-shaped "9 - Dec 12, 2026" a hand-built range produces.
+        return AppDateFormatter.dateInterval().string(from: startDate, to: endDate)
     }
 }
 
