@@ -63,6 +63,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				MatchLiveActivityAttributes.swift,
+				Shared/SharedStore.swift,
 			);
 			target = AAC264A32E93031A0062804E /* Snooker */;
 		};
@@ -72,6 +73,26 @@
 				Info.plist,
 			);
 			target = AAC264A32E93031A0062804E /* Snooker */;
+		};
+		AA10CA1E2FE1000000000011 /* Exceptions for "Snooker" folder in "SnookerWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Helpers/CountryFlagHelper.swift,
+				Helpers/PlayerNameHelper.swift,
+				NewUI/Design/EventName.swift,
+				NewUI/Design/PlayerStyle.swift,
+				NewUI/Draw/Draw.swift,
+				NewUI/Tournament/MatchDay.swift,
+			);
+			target = AA74DA4F2FD3329700C71C6C /* SnookerWidgetExtension */;
+		};
+		AA10CA1E2FE1000000000012 /* Exceptions for "Models" folder in "SnookerWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				MatchDTO.swift,
+				PlayerDTO.swift,
+			);
+			target = AA74DA4F2FD3329700C71C6C /* SnookerWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -92,6 +113,9 @@
 		};
 		AABD5E762EB919C300B0045D /* Models */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AA10CA1E2FE1000000000012 /* Exceptions for "Models" folder in "SnookerWidgetExtension" target */,
+			);
 			path = Models;
 			sourceTree = "<group>";
 		};
@@ -104,6 +128,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				AAC264B62E93031C0062804E /* Exceptions for "Snooker" folder in "Snooker" target */,
+				AA10CA1E2FE1000000000011 /* Exceptions for "Snooker" folder in "SnookerWidgetExtension" target */,
 			);
 			path = Snooker;
 			sourceTree = "<group>";
@@ -317,6 +342,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = SnookerWidget/SnookerWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 45RXZSPTHZ;
@@ -348,6 +374,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = SnookerWidget/SnookerWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 45RXZSPTHZ;

@@ -11,6 +11,7 @@ import SwiftUI
 @main
 struct SnookerWidgetBundle: WidgetBundle {
     var body: some Widget {
+        MatchWidget()
         SnookerWidgetLiveActivity()
     }
 }

@@ -52,11 +52,17 @@ struct PlayerStyle {
     }
 
     static func style(playerId: String, familyName: String, givenName: String) -> PlayerStyle {
-        let key = "\(familyName) \(givenName.prefix(1))".lowercased().replacingOccurrences(of: "’", with: "'")
-        if let hex = known[key] { return PlayerStyle(hex: hex) }
+        if let hex = known[key(familyName, givenName)] { return PlayerStyle(hex: hex) }
         // Not hashValue: that is seeded per launch, and a player must keep their colour.
         let seed = playerId.utf8.reduce(UInt32(5381)) { ($0 &* 33) ^ UInt32($1) }
         return PlayerStyle(hex: fallback[Int(seed % UInt32(fallback.count))])
+    }
+
+    /// Whether this split of a name belongs to a player with a colour of their own.
+    static func isKnown(familyName: String, givenName: String) -> Bool { known[key(familyName, givenName)] != nil }
+
+    private static func key(_ familyName: String, _ givenName: String) -> String {
+        "\(familyName) \(givenName.prefix(1))".lowercased().replacingOccurrences(of: "’", with: "'")
     }
 
     private static let known: [String: UInt32] = [

@@ -5664,6 +5664,102 @@
           }
         }
       }
+    },
+    "widget.as_of": {
+      "comment": "On the widget next to a running score: the time it was read. Very short. %@ is a time, e.g. 21:45.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live, %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı, %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播，%@"
+          }
+        }
+      }
+    },
+    "widget.match.description": {
+      "comment": "Under the widget's name in the widget gallery. One sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The match being played, or the next one to start."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynanan maç ya da sıradaki maç."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在进行或即将开始的比赛。"
+          }
+        }
+      }
+    },
+    "widget.match.name": {
+      "comment": "Name of the widget in the system's widget gallery.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比赛"
+          }
+        }
+      }
+    },
+    "widget.open_app": {
+      "comment": "On the widget while there is nothing to show yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Snooker to load matches"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maçları yüklemek için Snooker'ı aç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Snooker 以加载比赛"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

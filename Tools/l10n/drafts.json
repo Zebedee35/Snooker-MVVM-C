@@ -264,7 +264,11 @@
       "player_stage.form": "Son %2$d maçta %1$d galibiyet",
       "player_stage.years_title": "Hayatının yüzde %d kadarı profesyonel geçti",
       "player_stage.years_note": "Her top bir yaş. Dolu olanlar profesyonel geçen yıllar.",
-      "ranking_stage.no_match": "Bu adda oyuncu yok"
+      "ranking_stage.no_match": "Bu adda oyuncu yok",
+      "widget.match.name": "Maç",
+      "widget.match.description": "Oynanan maç ya da sıradaki maç.",
+      "widget.as_of": "Canlı, %@",
+      "widget.open_app": "Maçları yüklemek için Snooker'ı aç"
     },
     "de": {
       "common.ok": "OK",
@@ -509,7 +513,11 @@
       "player_stage.form": "%1$d der letzten %2$d Spiele gewonnen",
       "player_stage.years_title": "%d %% des Lebens als Profi",
       "player_stage.years_note": "Jede Kugel ist ein Lebensjahr. Die gefüllten sind Profijahre.",
-      "ranking_stage.no_match": "Kein Spieler mit diesem Namen"
+      "ranking_stage.no_match": "Kein Spieler mit diesem Namen",
+      "widget.match.name": "Match",
+      "widget.match.description": "Das laufende oder das nächste Match.",
+      "widget.as_of": "Live, %@",
+      "widget.open_app": "Öffne Snooker, um Matches zu laden"
     },
     "zh-Hans": {
       "common.ok": "好",
@@ -750,7 +758,11 @@
       "player_stage.form": "近 %2$d 场赢下 %1$d 场",
       "player_stage.years_title": "职业生涯占人生的 %d%%",
       "player_stage.years_note": "每颗球代表一岁，实心球为职业年份。",
-      "ranking_stage.no_match": "没有找到该球员"
+      "ranking_stage.no_match": "没有找到该球员",
+      "widget.match.name": "比赛",
+      "widget.match.description": "正在进行或即将开始的比赛。",
+      "widget.as_of": "直播，%@",
+      "widget.open_app": "打开 Snooker 以加载比赛"
     }
   }
 }

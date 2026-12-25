@@ -100,6 +100,15 @@ nonisolated enum L10n {
         static func framesLabel(_ home: String, _ away: String) -> String { tr("live_stage.frames_label", home, away) }
     }
 
+    // MARK: Home Screen widget
+
+    enum Widget {
+        /// Beside a running score: when it was read.
+        static func asOf(_ time: String) -> String { tr("widget.as_of", time) }
+        static var openApp: String { tr("widget.open_app") }
+        // widget.match.name and widget.match.description are read by the system.
+    }
+
     // MARK: Match story (new interface)
 
     /// One sentence per frame. Players are family names; scores read "5–3".

@@ -16,67 +16,126 @@ struct SnookerWidgetLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: MatchLiveActivityAttributes.self) { context in
             // MARK: Lock Screen / Banner (expanded, full-width)
-            LockScreenLiveActivityView(context: context)
-                .activityBackgroundTint(Color.black.opacity(0.85))
-                .activitySystemActionForegroundColor(.white)
+            let _ = adoptAppLanguage()
+            if SharedStore.usesClassic {
+                LockScreenLiveActivityView(context: context)
+                    .activityBackgroundTint(Color.black.opacity(0.85))
+                    .activitySystemActionForegroundColor(.white)
+            } else {
+                MatchActivityLockScreen(duel: ActivityDuel(context.attributes, context.state),
+                                        tournament: EventName.names(for: context.attributes.tournamentName).full)
+                    .activityBackgroundTint(.stageStrip)
+                    .activitySystemActionForegroundColor(.white)
+                    .widgetURL(MatchLink.url(for: context.attributes.matchId))
+            }
 
         } dynamicIsland: { context in
-            DynamicIsland {
-                // MARK: Expanded (long-press) presentation
-                DynamicIslandExpandedRegion(.leading) {
-                    PlayerColumn(
-                        flag: context.attributes.homeFlag,
-                        name: context.attributes.homeName,
-                        score: context.state.homeScore,
-                        isAtTable: context.state.atTable == "home"
-                    )
-                }
-                DynamicIslandExpandedRegion(.trailing) {
-                    PlayerColumn(
-                        flag: context.attributes.awayFlag,
-                        name: context.attributes.awayName,
-                        score: context.state.awayScore,
-                        isAtTable: context.state.atTable == "away"
-                    )
-                }
-                DynamicIslandExpandedRegion(.center) {
-                    Text(verbatim: "\(context.state.homeScore) - \(context.state.awayScore)")
-                        .font(.headline.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(.white)
-                }
-                DynamicIslandExpandedRegion(.bottom) {
+            let _ = adoptAppLanguage()
+            return SharedStore.usesClassic ? classicIsland(context) : island(context)
+        }
+    }
+
+    // MARK: New design
+
+    private func island(_ context: ActivityViewContext<MatchLiveActivityAttributes>) -> DynamicIsland {
+        let duel = ActivityDuel(context.attributes, context.state)
+        return DynamicIsland {
+            DynamicIslandExpandedRegion(.leading) {
+                IslandSide(player: duel.home, score: duel.homeScore, isHome: true, ballSide: 56, scoreSize: 38)
+                    .padding(.leading, 4)
+            }
+            DynamicIslandExpandedRegion(.trailing) {
+                IslandSide(player: duel.away, score: duel.awayScore, isHome: false, ballSide: 56, scoreSize: 38)
+                    .padding(.trailing, 4)
+            }
+            DynamicIslandExpandedRegion(.bottom) {
+                VStack(spacing: 9) {
                     HStack {
-                        StatusPill(status: context.state.status)
-                        Spacer()
-                        if !context.attributes.tournamentName.isEmpty {
-                            Text(context.attributes.tournamentName)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                            Spacer()
-                        }
-                        Text(RoundName.localized(context.state.round))
-                            .font(.caption2.weight(.semibold))
+                        Text(verbatim: duel.headline).font(.system(size: 15, weight: .heavy))
+                        Spacer(minLength: 12)
+                        Text(verbatim: duel.round).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.75))
+                    }
+                    .lineLimit(1)
+                    if let target = duel.target {
+                        RaceRow(home: duel.homeScore, away: duel.awayScore, target: target,
+                                homeColor: duel.home.onBlack, awayColor: duel.away.onBlack)
                     }
                 }
-            } compactLeading: {
-                // Tiny — left of the island
-                Text(context.attributes.homeFlag)
-            } compactTrailing: {
-                // Tiny — right of the island: the live score
-                Text(verbatim: "\(context.state.homeScore)-\(context.state.awayScore)")
-                    .font(.caption2.weight(.bold))
-                    .monospacedDigit()
-            } minimal: {
-                // When multiple activities are active
-                Text(verbatim: "\(context.state.homeScore)-\(context.state.awayScore)")
-                    .font(.caption2.weight(.bold))
-                    .monospacedDigit()
+                .padding(.horizontal, 6)
+                .padding(.top, 4)
             }
-            .widgetURL(URL(string: "snooker://match/\(context.attributes.matchId)"))
-            .keylineTint(.green)
+        } compactLeading: {
+            IslandSide(player: duel.home, score: duel.homeScore, isHome: true, ballSide: 24, scoreSize: 15)
+        } compactTrailing: {
+            IslandSide(player: duel.away, score: duel.awayScore, isHome: false, ballSide: 24, scoreSize: 15)
+        } minimal: {
+            Text(verbatim: "\(duel.homeScore)–\(duel.awayScore)")
+                .font(.system(size: 12, weight: .heavy))
+                .monospacedDigit()
+                .minimumScaleFactor(0.6)
         }
+        .widgetURL(MatchLink.url(for: context.attributes.matchId))
+        .keylineTint(duel.homeScore == duel.awayScore ? .white : (duel.homeScore > duel.awayScore ? duel.home : duel.away).onBlack)
+    }
+
+    // MARK: Classic design
+
+    private func classicIsland(_ context: ActivityViewContext<MatchLiveActivityAttributes>) -> DynamicIsland {
+        DynamicIsland {
+            // MARK: Expanded (long-press) presentation
+            DynamicIslandExpandedRegion(.leading) {
+                PlayerColumn(
+                    flag: context.attributes.homeFlag,
+                    name: context.attributes.homeName,
+                    score: context.state.homeScore,
+                    isAtTable: context.state.atTable == "home"
+                )
+            }
+            DynamicIslandExpandedRegion(.trailing) {
+                PlayerColumn(
+                    flag: context.attributes.awayFlag,
+                    name: context.attributes.awayName,
+                    score: context.state.awayScore,
+                    isAtTable: context.state.atTable == "away"
+                )
+            }
+            DynamicIslandExpandedRegion(.center) {
+                Text(verbatim: "\(context.state.homeScore) - \(context.state.awayScore)")
+                    .font(.headline.weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(.white)
+            }
+            DynamicIslandExpandedRegion(.bottom) {
+                HStack {
+                    StatusPill(status: context.state.status)
+                    Spacer()
+                    if !context.attributes.tournamentName.isEmpty {
+                        Text(context.attributes.tournamentName)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                        Spacer()
+                    }
+                    Text(RoundName.localized(context.state.round))
+                        .font(.caption2.weight(.semibold))
+                }
+            }
+        } compactLeading: {
+            // Tiny — left of the island
+            Text(context.attributes.homeFlag)
+        } compactTrailing: {
+            // Tiny — right of the island: the live score
+            Text(verbatim: "\(context.state.homeScore)-\(context.state.awayScore)")
+                .font(.caption2.weight(.bold))
+                .monospacedDigit()
+        } minimal: {
+            // When multiple activities are active
+            Text(verbatim: "\(context.state.homeScore)-\(context.state.awayScore)")
+                .font(.caption2.weight(.bold))
+                .monospacedDigit()
+        }
+        .widgetURL(URL(string: "snooker://match/\(context.attributes.matchId)"))
+        .keylineTint(.green)
     }
 }
 

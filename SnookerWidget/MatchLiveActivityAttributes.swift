@@ -49,4 +49,17 @@ nonisolated struct MatchLiveActivityAttributes: ActivityAttributes, Sendable {
 
     /// Frames needed to win the match (best-of). Used for "first to N".
     var framesToWin: Int
+
+    // Known only when the app starts the activity; a push-to-start leaves them
+    // out. Optional, so activities started by older builds still decode.
+    var home: Person?
+    var away: Person?
+    /// Frames the match can last, as the backend has it.
+    var bestOf: Int?
+
+    struct Person: Codable, Hashable, Sendable {
+        let id: String
+        let first: String
+        let last: String
+    }
 }

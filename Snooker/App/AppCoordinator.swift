@@ -15,6 +15,9 @@ final class AppCoordinator: Coordinator {
   
   let window: UIWindow
   private var childCoordinators: [AppChildCoordinators: Coordinator] = [:]
+  /// Shows a match opened from a widget; kept because its screens call back into it.
+  private var linkCoordinator: LiveScoreCoordinator?
+  private var linkLoad: Task<Void, Never>?
   let navigationController: UINavigationController
   
   init(window: UIWindow) {
@@ -60,6 +63,32 @@ final class AppCoordinator: Coordinator {
     mainTabBarCoordinator.initialTabIndex = selectedTabIndex
     childCoordinators[.tabBar] = mainTabBarCoordinator
     mainTabBarCoordinator.start()
+  }
+
+  /// Opens a match from a widget or a Live Activity, on Live while it is being
+  /// played and on Home otherwise. Without a connection the app just opens.
+  func openMatch(_ id: String) {
+    linkLoad?.cancel()
+    linkLoad = Task {
+      var match = try? await SupabaseAPI.fetchLiveMatches().first { $0.id == id }
+      let isLive = match != nil
+      var tournamentName: String?
+      if match == nil, let tournament = try? await SupabaseAPI.fetchTournamentWithMatches() {
+        match = tournament.matches.first { $0.id == id }
+        tournamentName = tournament.name
+      }
+      guard let match, !Task.isCancelled,
+            let tabs = navigationController.viewControllers.first as? UITabBarController else { return }
+      tabs.dismiss(animated: false)
+      tabs.selectedIndex = isLive ? 1 : 2
+      guard let tab = tabs.selectedViewController as? UINavigationController else { return }
+      tab.popToRootViewController(animated: false)
+      var presentation = LiveScoreCellPresentation(match: match)
+      presentation.tournamentName = presentation.tournamentName ?? tournamentName
+      let coordinator = LiveScoreCoordinator(navigationController: tab)
+      linkCoordinator = coordinator
+      coordinator.handle(route: .matchDetail(presentation: presentation))
+    }
   }
 
   /// Rebuilds the tab bar in the new language, landing the user back on the

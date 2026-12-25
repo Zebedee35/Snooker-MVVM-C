@@ -30,6 +30,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     appCoordinator = AppCoordinator(window: window)
     appCoordinator?.start()
+
+    // Opened from a widget or a Live Activity
+    open(connectionOptions.urlContexts)
+  }
+
+  func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+    open(URLContexts)
+  }
+
+  private func open(_ contexts: Set<UIOpenURLContext>) {
+    guard let id = contexts.lazy.compactMap({ MatchLink.matchID(from: $0.url) }).first else { return }
+    appCoordinator?.openMatch(id)
   }
   
   private func applyDarkModePreference(to window: UIWindow) {
@@ -121,6 +133,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // Called as the scene transitions from the foreground to the background.
     // Use this method to save data, release shared resources, and store enough scene-specific state information
     // to restore the scene back to its current state.
+    WidgetBridge.reload()
   }
 
 

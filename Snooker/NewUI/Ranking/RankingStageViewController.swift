@@ -85,6 +85,8 @@ final class RankingStageViewController: UIViewController {
             label.adjustsFontSizeToFitWidth = true
             label.minimumScaleFactor = 0.6
             label.maximumContentSizeCategory = .extraExtraLarge
+            // The header keeps its own height; the list takes whatever is left.
+            label.setContentHuggingPriority(.required, for: .vertical)
         }
         searchButton.configuration?.image = UIImage(systemName: "magnifyingglass", withConfiguration: UIImage.SymbolConfiguration(pointSize: 19, weight: .bold))
         searchButton.tintColor = .label
@@ -102,6 +104,9 @@ final class RankingStageViewController: UIViewController {
         titles.axis = .vertical
         titles.spacing = 4
         messageView.isHidden = true
+        // Even hidden it takes part in the layout, and must not pull the list down to its own size.
+        messageView.setContentHuggingPriority(.fittingSizeLevel, for: .vertical)
+        messageView.setContentCompressionResistancePriority(.fittingSizeLevel, for: .vertical)
         for item in [titles, searchButton, searchBar, list, messageView] as [UIView] {
             item.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(item)

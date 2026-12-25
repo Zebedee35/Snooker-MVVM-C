@@ -105,7 +105,10 @@ final class LiveActivityManager {
             homeFlag: match.homePlayerFlag ?? "",
             awayName: match.awayPlayerShortName,
             awayFlag: match.awayPlayerFlag ?? "",
-            framesToWin: framesToWin
+            framesToWin: framesToWin,
+            home: .init(id: match.homePlayerId, first: match.homePlayerName, last: match.homePlayerSurname),
+            away: .init(id: match.awayPlayerId, first: match.awayPlayerName, last: match.awayPlayerSurname),
+            bestOf: match.numberOfFrames
         )
 
         let initialState = MatchLiveActivityAttributes.ContentState(
@@ -128,6 +131,10 @@ final class LiveActivityManager {
 
             observePushToken(for: activity, matchId: match.matchId)
             observeState(for: activity, matchId: match.matchId)
+            Task {
+                await addFaces([(match.homePlayerPhotoUrl, "\(match.homePlayerName) \(match.homePlayerSurname)"),
+                                (match.awayPlayerPhotoUrl, "\(match.awayPlayerName) \(match.awayPlayerSurname)")], to: activity)
+            }
             return true
         } catch {
             print("[LiveActivity] Failed to start: \(error)")
@@ -195,8 +202,28 @@ final class LiveActivityManager {
                 observePushToken(for: activity, matchId: matchId)
                 observeState(for: activity, matchId: matchId)
                 print("[LiveActivity] Observed new activity \(activity.id) for match \(matchId)")
+                // Started by the backend, which sends names but no portraits.
+                Task {
+                    guard let match = try? await SupabaseAPI.fetchLiveMatches().first(where: { $0.id == matchId }) else { return }
+                    await addFaces([match.homePlayer, match.awayPlayer].map { ($0.photoUrl, $0.fullName) }, to: activity)
+                }
             }
         }
+    }
+
+    /// Draws the cards on screen again, after the language or the interface changed.
+    func redrawAll() {
+        for activity in Activity<MatchLiveActivityAttributes>.activities where activity.activityState == .active {
+            Task { await activity.update(activity.content) }
+        }
+    }
+
+    /// The card cannot use the network, so the portraits are put where it can
+    /// read them; the same content sent again makes it draw them.
+    private func addFaces(_ faces: [(address: String?, name: String)], to activity: Activity<MatchLiveActivityAttributes>) async {
+        var hasNew = false
+        for face in faces where await FaceStore.save(face.address, of: face.name.trimmingCharacters(in: .whitespaces)) { hasNew = true }
+        if hasNew, activity.activityState == .active { await activity.update(activity.content) }
     }
 
     // MARK: - Token observation
