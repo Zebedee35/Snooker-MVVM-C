@@ -218,7 +218,17 @@
       "draw.quarter_short": "Çeyrek",
       "draw.semi_short": "Yarı final",
       "tournament_days.draw": "Ağaç",
-      "tournament_days.empty": "Kura henüz açıklanmadı"
+      "tournament_days.empty": "Kura henüz açıklanmadı",
+      "live_stage.frame": "%d. frame",
+      "live_stage.first_to": "%d alan kazanır",
+      "live_stage.match_point": "Son 1 frame",
+      "live_stage.decider": "Karar frame'i",
+      "live_stage.follow": "Takip et",
+      "live_stage.following": "Takipte",
+      "live_stage.follow_hint": "Skoru kilit ekranında gösterir",
+      "live_stage.other_matches": "Diğer maçlar",
+      "live_stage.last_final": "Son final: %@",
+      "live_stage.frames_label": "Frame'ler, %1$@ - %2$@"
     },
     "de": {
       "common.ok": "OK",
@@ -417,7 +427,17 @@
       "draw.quarter_short": "Viertel",
       "draw.semi_short": "Halb",
       "tournament_days.draw": "Baum",
-      "tournament_days.empty": "Die Auslosung steht noch aus"
+      "tournament_days.empty": "Die Auslosung steht noch aus",
+      "live_stage.frame": "Frame %d",
+      "live_stage.first_to": "Bis %d Frames",
+      "live_stage.match_point": "Noch 1 Frame",
+      "live_stage.decider": "Entscheidungsframe",
+      "live_stage.follow": "Folgen",
+      "live_stage.following": "Gefolgt",
+      "live_stage.follow_hint": "Zeigt den Spielstand auf dem Sperrbildschirm",
+      "live_stage.other_matches": "Weitere Spiele",
+      "live_stage.last_final": "Letztes Finale: %@",
+      "live_stage.frames_label": "Frames, %1$@ gegen %2$@"
     },
     "zh-Hans": {
       "common.ok": "好",
@@ -612,7 +632,17 @@
       "draw.quarter_short": "1/4决赛",
       "draw.semi_short": "半决赛",
       "tournament_days.draw": "签表",
-      "tournament_days.empty": "签表尚未公布"
+      "tournament_days.empty": "签表尚未公布",
+      "live_stage.frame": "第 %d 局",
+      "live_stage.first_to": "先得 %d 局",
+      "live_stage.match_point": "还差 1 局",
+      "live_stage.decider": "决胜局",
+      "live_stage.follow": "关注",
+      "live_stage.following": "已关注",
+      "live_stage.follow_hint": "在锁定屏幕上显示比分",
+      "live_stage.other_matches": "其他比赛",
+      "live_stage.last_final": "最近决赛：%@",
+      "live_stage.frames_label": "各局比分，%1$@ 对 %2$@"
     }
   }
 }

@@ -138,8 +138,8 @@ extension MatchDay {
     }
 }
 
-private extension Duel {
-    init(match: MatchDTO, draw: Draw?) {
+extension Duel {
+    init(match: MatchDTO, draw: Draw? = nil) {
         let contenders = draw?.contenders(for: match.id)
         func side(_ id: String?, _ dto: PlayerDTO, _ score: Int?, _ open: [StagePlayer]?) -> DuelSide {
             let known = StagePlayer(id: id, player: dto)
@@ -153,7 +153,7 @@ private extension Duel {
         home = side(match.homePlayerId, match.homePlayer, match.homePlayerScore, contenders?.home)
         away = side(match.awayPlayerId, match.awayPlayer, match.awayPlayerScore, contenders?.away)
 
-        let needed = match.numberOfFrames.map { $0 / 2 + 1 } ?? max(home.score, away.score)
+        let needed = match.numberOfFrames.map { $0 / 2 + 1 } ?? max(4, home.score, away.score)
         lean = needed > 0 && phase != .upcoming ? min(1, max(-1, Double(home.score - away.score) / Double(needed))) : 0
     }
 }

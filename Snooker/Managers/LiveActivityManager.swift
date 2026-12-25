@@ -28,6 +28,10 @@ final class LiveActivityManager {
     /// Keep references so we can update/end them locally if the app is in front.
     private var activities: [String: Activity<MatchLiveActivityAttributes>] = [:]  // keyed by matchId
 
+    /// Activities being ended. The system still lists them, and keeps their card
+    /// on the Lock Screen for a while, but the match is no longer followed.
+    private var endingIDs: Set<String> = []
+
     /// Matches the user explicitly stopped following (bell off). We honor this so
     /// auto-follow doesn't immediately re-start them. Persisted so it survives a
     /// relaunch; pruned when a match is no longer live (see `pruneOptOuts`).
@@ -71,7 +75,10 @@ final class LiveActivityManager {
     func isActive(matchId: String) -> Bool {
         if activities[matchId] != nil { return true }
         return Activity<MatchLiveActivityAttributes>.activities
-            .contains { $0.attributes.matchId == matchId }
+            .contains {
+                $0.attributes.matchId == matchId && !endingIDs.contains($0.id)
+                    && $0.activityState != .ended && $0.activityState != .dismissed
+            }
     }
 
     /// Start a Live Activity for a match the user wants to follow.
@@ -84,6 +91,11 @@ final class LiveActivityManager {
         guard !isActive(matchId: match.matchId) else {
             print("[LiveActivity] Already active for \(match.matchId)")
             return false
+        }
+
+        // Following again: take away the card left over from last time.
+        for leftover in Activity<MatchLiveActivityAttributes>.activities where leftover.attributes.matchId == match.matchId {
+            Task { await leftover.end(nil, dismissalPolicy: .immediate) }
         }
 
         let attributes = MatchLiveActivityAttributes(
@@ -135,7 +147,8 @@ final class LiveActivityManager {
     /// End the activity for a match (call when the user un-follows; the backend
     /// will end it automatically when the match completes).
     func end(matchId: String, finalState: MatchLiveActivityAttributes.ContentState? = nil) {
-        guard let activity = activities[matchId] else { return }
+        guard let activity = activities.removeValue(forKey: matchId) else { return }
+        endingIDs.insert(activity.id)
         Task {
             let content: ActivityContent<MatchLiveActivityAttributes.ContentState>?
             if let finalState {
@@ -144,7 +157,6 @@ final class LiveActivityManager {
                 content = nil
             }
             await activity.end(content, dismissalPolicy: .after(.now + 60 * 60))  // auto-dismiss after 1h
-            activities[matchId] = nil
             await deactivateOnServer(activityId: activity.id)
             print("[LiveActivity] Ended \(activity.id)")
         }
@@ -215,7 +227,8 @@ final class LiveActivityManager {
         Task {
             for await state in activity.activityStateUpdates {
                 if state == .ended || state == .dismissed {
-                    activities[matchId] = nil
+                    // The match may already be followed again by a newer activity.
+                    if activities[matchId]?.id == activity.id { activities[matchId] = nil }
                     await deactivateOnServer(activityId: activity.id)
                 }
             }

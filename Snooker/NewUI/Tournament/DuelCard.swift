@@ -17,6 +17,8 @@ struct DuelCard: View {
     /// Nil when there is nothing behind the card yet.
     let onOpen: (() -> Void)?
     let onPlayer: (StagePlayer) -> Void
+    /// Under the score of a match in play, in place of "Live".
+    var note: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var hasSettled = false
@@ -89,7 +91,7 @@ struct DuelCard: View {
 
     private var plateCenter: CGPoint {
         if isStacked { return CGPoint(x: size.width / 2, y: size.height / 2 + lean * size.height * 0.12) }
-        return CGPoint(x: size.width / 2 + lean * size.width * 0.13, y: isCompact ? size.height * 0.64 : min(size.height * 0.41, 112))
+        return CGPoint(x: size.width / 2 + lean * size.width * 0.13, y: isCompact ? size.height * 0.64 : min(size.height * 0.6, 116))
     }
 
     private var plate: some View {
@@ -108,7 +110,11 @@ struct DuelCard: View {
             }
             switch duel.phase {
             case .live:
-                Text(L10n.MatchStatus.live).font(.caption.weight(.bold)).foregroundStyle(.red)
+                Text(verbatim: note ?? L10n.MatchStatus.live)
+                    .font(.caption.weight(.bold))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .foregroundStyle(note == nil ? AnyShapeStyle(.red) : AnyShapeStyle(.primary))
             case .paused(let label):
                 Text(verbatim: label).font(.caption.weight(.bold)).foregroundStyle(.secondary)
             case .upcoming, .finished:
@@ -130,7 +136,7 @@ struct DuelCard: View {
         var parts = [name(duel.home), name(duel.away)]
         if duel.showsScore { parts.append("\(duel.home.score) – \(duel.away.score)") }
         switch duel.phase {
-        case .live: parts.append(L10n.MatchStatus.live)
+        case .live: parts += [L10n.MatchStatus.live, note].compactMap { $0 }
         case .paused(let label): parts.append(label)
         case .finished: parts.append(L10n.MatchStatus.completed)
         case .upcoming:
@@ -142,7 +148,7 @@ struct DuelCard: View {
 
 // MARK: - One player's half
 
-private struct DuelHalf: View {
+struct DuelHalf: View {
     let side: DuelSide
     let isHome: Bool
     let isStacked: Bool

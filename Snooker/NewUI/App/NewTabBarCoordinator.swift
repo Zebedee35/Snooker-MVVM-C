@@ -6,8 +6,8 @@
 //  that has not been redesigned yet runs the classic coordinator, so the app
 //  stays complete at every step.
 //
-//  Redesigned so far: Season, Home (the tournament day by day), and the
-//  tournament bracket (Draw).
+//  Redesigned so far: Season, Live, Home (the tournament day by day),
+//  and the tournament bracket (Draw).
 //
 
 import UIKit
@@ -31,7 +31,7 @@ final class NewTabBarCoordinator: TabShellCoordinator {
 
         controller.viewControllers = [
             makeTab(L10n.Tab.season, icon: "circle.grid.2x2.fill") { SeasonHubCoordinator(navigationController: $0) },
-            makeTab(L10n.Tab.live, icon: "dot.radiowaves.left.and.right") { LiveScoreCoordinator(navigationController: $0) },
+            makeTab(L10n.Tab.live, icon: "dot.radiowaves.left.and.right") { LiveStageCoordinator(navigationController: $0) },
             makeTab(L10n.Tab.home, icon: "trophy.fill") { TournamentDaysCoordinator(navigationController: $0) },
             makeTab(L10n.Tab.ranking, icon: "chart.bar.fill") { RankingCoordinator(navigationController: $0) },
             makeTab(L10n.Tab.settings, icon: "gearshape.fill") { SettingsCoordinator(navigationController: $0) }

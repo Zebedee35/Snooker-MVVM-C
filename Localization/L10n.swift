@@ -82,6 +82,24 @@ nonisolated enum L10n {
         static var semiShort: String    { tr("draw.semi_short") }
     }
 
+    // MARK: Live stage (new interface)
+
+    enum LiveStage {
+        static func frame(_ number: Int) -> String   { tr("live_stage.frame", number) }
+        /// Under the score: how many frames win the match.
+        static func firstTo(_ frames: Int) -> String { tr("live_stage.first_to", frames) }
+        /// One player needs one more frame.
+        static var matchPoint: String { tr("live_stage.match_point") }
+        /// Both players need one more frame.
+        static var decider: String    { tr("live_stage.decider") }
+        static var follow: String     { tr("live_stage.follow") }
+        static var following: String  { tr("live_stage.following") }
+        static var followHint: String { tr("live_stage.follow_hint") }
+        static var otherMatches: String { tr("live_stage.other_matches") }
+        static func lastFinal(_ tournament: String) -> String { tr("live_stage.last_final", tournament) }
+        static func framesLabel(_ home: String, _ away: String) -> String { tr("live_stage.frames_label", home, away) }
+    }
+
     // MARK: Tournament days (new interface)
 
     enum TournamentDays {
