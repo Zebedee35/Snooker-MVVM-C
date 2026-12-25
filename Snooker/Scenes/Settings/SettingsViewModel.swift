@@ -378,6 +378,14 @@ final class SettingsViewModel: SettingsViewModelProtocol {
             ),
              */
             SettingsItem(
+                id: "use_classic_ui",
+                icon: "rectangle.on.rectangle",
+                iconColor: .systemTeal,
+                title: L10n.Settings.useClassicDesign,
+                type: .toggle,
+                isOn: InterfaceStyle.usesClassic
+            ),
+            SettingsItem(
                 id: "dark_mode",
                 icon: "moon.fill",
                 iconColor: .systemIndigo,
@@ -529,6 +537,9 @@ final class SettingsViewModel: SettingsViewModelProtocol {
     
     func handleToggle(item: SettingsItem, isOn: Bool) {
         switch item.id {
+        case "use_classic_ui":
+            InterfaceStyle.usesClassic = isOn
+
         case "dark_mode":
             isDarkMode = isOn
             saveSettings()

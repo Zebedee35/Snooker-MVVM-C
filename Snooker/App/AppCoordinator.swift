@@ -36,6 +36,12 @@ final class AppCoordinator: Coordinator {
       name: .appLanguageChanged,
       object: nil
     )
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(handleInterfaceStyleChanged),
+      name: .interfaceStyleChanged,
+      object: nil
+    )
   }
 
   deinit {
@@ -48,7 +54,9 @@ final class AppCoordinator: Coordinator {
   }
 
   private func startTabBar(selectedTabIndex: Int = 2) {
-    let mainTabBarCoordinator = MainTabBarCoordinator(navigationController: navigationController)
+    let mainTabBarCoordinator: TabShellCoordinator = InterfaceStyle.usesClassic
+      ? MainTabBarCoordinator(navigationController: navigationController)
+      : NewTabBarCoordinator(navigationController: navigationController)
     mainTabBarCoordinator.initialTabIndex = selectedTabIndex
     childCoordinators[.tabBar] = mainTabBarCoordinator
     mainTabBarCoordinator.start()
@@ -59,7 +67,19 @@ final class AppCoordinator: Coordinator {
   /// trade for not threading a language observer through every controller,
   /// since the change is always made from Settings.
   @objc private func handleLanguageChanged() {
-    let previousTab = (childCoordinators[.tabBar] as? MainTabBarCoordinator)?.selectedTabIndex ?? 2
+    rebuildTabBar()
+  }
+
+  /// Swaps the classic and new interfaces in place, a beat later so the
+  /// switch the user just flipped is seen to finish moving.
+  @objc private func handleInterfaceStyleChanged() {
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+      self?.rebuildTabBar()
+    }
+  }
+
+  private func rebuildTabBar() {
+    let previousTab = (childCoordinators[.tabBar] as? TabShellCoordinator)?.selectedTabIndex ?? 2
 
     UIView.transition(with: window, duration: 0.25, options: .transitionCrossDissolve) { [weak self] in
       self?.startTabBar(selectedTabIndex: previousTab)

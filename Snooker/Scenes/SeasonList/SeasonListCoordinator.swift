@@ -25,6 +25,10 @@ final class SeasonListCoordinator: Coordinator {
   func handle(route: SeasonListRoute) {
     switch route {
     case .seasonDetail(let tournament):
+      if !InterfaceStyle.usesClassic {
+        TournamentDaysCoordinator(navigationController: navigationController).push(tournamentID: tournament.id)
+        return
+      }
       let viewController = HomeBuilder.make(tournamentId: tournament.id)
       viewController.navigationItem.largeTitleDisplayMode = .never
       

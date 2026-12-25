@@ -63,6 +63,52 @@ nonisolated enum L10n {
         static var settings: String { tr("tab.settings") }
     }
 
+    // MARK: Draw ring (new interface)
+
+    enum Draw {
+        static var ringLabel: String { tr("draw.ring_label") }
+        static var replay: String    { tr("draw.replay") }
+        static var fullDraw: String  { tr("draw.full_draw") }
+        static func champion(wins: Int) -> String { tr("draw.champion", wins) }
+        static var runnerUp: String  { tr("draw.runner_up") }
+        static func out(in round: String) -> String { tr("draw.out_in", round) }
+        static var playing: String   { tr("draw.playing") }
+        static func next(_ date: String) -> String { tr("draw.next_match", date) }
+        static var waiting: String   { tr("draw.waiting") }
+        /// Always two or more.
+        static func candidates(_ count: Int) -> String { tr("draw.candidates", count) }
+        /// Column headings, where the full round name doesn't fit.
+        static var quarterShort: String { tr("draw.quarter_short") }
+        static var semiShort: String    { tr("draw.semi_short") }
+    }
+
+    // MARK: Tournament days (new interface)
+
+    enum TournamentDays {
+        /// Under the small ring that opens the bracket. One short word.
+        static var draw: String  { tr("tournament_days.draw") }
+        static var empty: String { tr("tournament_days.empty") }
+    }
+
+    // MARK: Season Hub (new interface)
+
+    enum SeasonHub {
+        static func title(_ season: String) -> String { tr("season_hub.title", season) }
+        static var dayToGo: String   { tr("season_hub.day_to_go") }
+        static var daysToGo: String  { tr("season_hub.days_to_go") }
+        static var next: String      { tr("season_hub.next") }
+        static var upcoming: String  { tr("season_hub.upcoming") }
+        static var playing: String   { tr("season_hub.playing") }
+        static var finished: String  { tr("season_hub.finished") }
+        static var matches: String   { tr("season_hub.matches") }
+        static var allEvents: String { tr("season_hub.all_events") }
+        static var retry: String     { tr("season_hub.retry") }
+        static func position(_ index: Int, of total: Int) -> String { tr("season_hub.position", index, total) }
+        static func finalResult(opponent: String, score: String) -> String { tr("season_hub.final_result", opponent, score) }
+        /// Only used from two titles up, and for past seasons too.
+        static func titles(_ count: Int) -> String { tr("season_hub.titles", count) }
+    }
+
     // MARK: Home
 
     enum Home {
@@ -184,6 +230,7 @@ nonisolated enum L10n {
         static var darkMode: String            { tr("settings.dark_mode") }
         static var hideTBDMatches: String      { tr("settings.hide_tbd_matches") }
         static var changeAppIcon: String       { tr("settings.change_app_icon") }
+        static var useClassicDesign: String    { tr("settings.use_classic_design") }
         static var announcements: String       { tr("settings.announcements") }
         static var rateUs: String              { tr("settings.rate_us") }
         static var shareApp: String            { tr("settings.share_app") }

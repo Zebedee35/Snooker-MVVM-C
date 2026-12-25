@@ -62,3 +62,6 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Generated reviewer page (rebuild with: python3 Tools/l10n/l10n.py export)
+Tools/l10n/review/

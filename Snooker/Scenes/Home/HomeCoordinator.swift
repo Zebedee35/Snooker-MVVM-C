@@ -23,9 +23,27 @@ final class HomeCoordinator: Coordinator {
         navigationController.setViewControllers([viewController], animated: true)
     }
     
-    func showBracket(matches: [MatchDTO], title: String) {
+    func showBracket(matches: [MatchDTO], title: String, from source: UIView? = nil) {
+        if !InterfaceStyle.usesClassic, let ring = makeDrawRing(matches: matches, title: title) {
+            ring.zoom(from: source)
+            navigationController.pushViewController(ring, animated: true)
+            return
+        }
+        showClassicBracket(matches: matches, title: title)
+    }
+
+    private func showClassicBracket(matches: [MatchDTO], title: String) {
         let viewController = BracketViewController(matches: matches, title: title)
         navigationController.pushViewController(viewController, animated: true)
+    }
+
+    /// The new interface's bracket; nil for draws it can't show as a ring.
+    private func makeDrawRing(matches: [MatchDTO], title: String) -> DrawViewController? {
+        guard let ring = DrawViewController(matches: matches, title: title) else { return nil }
+        ring.onPlayer = { [weak self] in self?.handle(route: .playerDetail(presentation: $0)) }
+        ring.onMatch = { [weak self] in self?.handle(route: .matchDetail(presentation: $0)) }
+        ring.onFullDraw = { [weak self] in self?.showClassicBracket(matches: matches, title: title) }
+        return ring
     }
 
     func handle(route: HomeRoute) {
