@@ -90,8 +90,10 @@ struct HomeCellPresentation {
     let round: String
     let roundType: RoundType
     let startDateTime: String?
-    let tournamentName: String?
+    /// Some sources leave it out; whoever knows the tournament fills it in.
+    var tournamentName: String?
     let frames: [LiveMatchFrameDTO]
+    var numberOfFrames: Int? = nil
 
     /// Bu maç için büyük cell kullanılmalı mı?
     var usesBigCell: Bool {
@@ -146,7 +148,8 @@ struct HomeCellPresentation {
             round: round,
             tournamentName: tournamentName,
             startDateTime: startDateTime,
-            frames: frames.map(MatchDetailFrame.init(dto:))
+            frames: frames.map(MatchDetailFrame.init(dto:)),
+            numberOfFrames: numberOfFrames
         )
     }
     
@@ -183,6 +186,7 @@ struct HomeCellPresentation {
         self.startDateTime = match.startDateTime
         self.tournamentName = match.tournamentName
         self.frames = match.frames ?? []
+        self.numberOfFrames = match.numberOfFrames
     }
     
     // MARK: - Player Detail Presentation Helpers

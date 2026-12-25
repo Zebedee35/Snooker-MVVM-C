@@ -33,7 +33,9 @@ final class TournamentDaysCoordinator: Coordinator {
 
     fileprivate func openMatch(_ id: String, in viewModel: TournamentDaysViewModel) {
         guard let match = viewModel.match(id: id) else { return }
-        routes.handle(route: .matchDetail(presentation: HomeCellPresentation(match: match)))
+        var presentation = HomeCellPresentation(match: match)
+        presentation.tournamentName = match.tournamentName ?? viewModel.rawName
+        routes.handle(route: .matchDetail(presentation: presentation))
     }
 
     fileprivate func openPlayer(_ player: StagePlayer, in viewModel: TournamentDaysViewModel) {

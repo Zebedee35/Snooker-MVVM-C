@@ -27,6 +27,15 @@ final class LiveScoreCoordinator: Coordinator {
         switch route {
         case .matchDetail(let presentation):
             let detail = presentation.matchDetailPresentation()
+            if !InterfaceStyle.usesClassic {
+                navigationController.pushViewController(MatchStoryController(
+                    match: detail,
+                    onHome: { [weak self] in self?.openPlayerDetail(presentation.homePlayerDetailPresentation()) },
+                    onAway: { [weak self] in self?.openPlayerDetail(presentation.awayPlayerDetailPresentation()) },
+                    onHeadToHead: { [weak self] in self?.presentHeadToHead(header: detail.headToHeadHeaderPresentation) }
+                ), animated: true)
+                return
+            }
             let viewController = MatchDetailBuilder.make(presentation: detail)
             viewController.onHeadToHeadTapped = { [weak self] in
                 self?.presentHeadToHead(header: detail.headToHeadHeaderPresentation)

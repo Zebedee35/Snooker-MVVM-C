@@ -152,7 +152,9 @@ final class LiveStageModel {
 
     func openMatch(_ id: String) {
         guard let match = match(id) else { return }
-        onRoute?(.matchDetail(presentation: LiveScoreCellPresentation(match: match)))
+        var presentation = LiveScoreCellPresentation(match: match)
+        if presentation.tournamentName == nil, next?.match.id == id { presentation.tournamentName = next?.tournament }
+        onRoute?(.matchDetail(presentation: presentation))
     }
 
     func openPlayer(_ player: StagePlayer) {

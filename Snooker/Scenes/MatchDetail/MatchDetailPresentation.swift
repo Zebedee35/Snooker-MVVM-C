@@ -53,6 +53,8 @@ struct MatchDetailPresentation {
     let tournamentName: String?
     let startDateTime: String?
     let frames: [MatchDetailFrame]
+    /// Longest the match can go ("best of"), when known.
+    var numberOfFrames: Int? = nil
 
     /// Total frames played (the "(4)" in the WST score block).
     var framesPlayed: Int { frames.count }

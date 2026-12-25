@@ -36,9 +36,11 @@ struct LiveScoreCellPresentation {
     
     let matchStatus: String
     let round: String
-    let tournamentName: String?
+    /// Some sources leave it out; whoever knows the tournament fills it in.
+    var tournamentName: String?
     let startDateTime: String?
     let frames: [LiveMatchFrameDTO]
+    var numberOfFrames: Int? = nil
 
     /// Maç planlanmış mı (henüz başlamamış)?
     var isScheduled: Bool {
@@ -175,6 +177,7 @@ struct LiveScoreCellPresentation {
         self.tournamentName = match.tournamentName
         self.startDateTime = match.startDateTime
         self.frames = match.frames ?? []
+        self.numberOfFrames = match.numberOfFrames
     }
     
     /// Manuel oluşturma için (test/preview amaçlı)
@@ -255,7 +258,8 @@ struct LiveScoreCellPresentation {
             round: round,
             tournamentName: tournamentName,
             startDateTime: startDateTime,
-            frames: frames.map(MatchDetailFrame.init(dto:))
+            frames: frames.map(MatchDetailFrame.init(dto:)),
+            numberOfFrames: numberOfFrames
         )
     }
 

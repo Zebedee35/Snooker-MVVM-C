@@ -100,6 +100,58 @@ nonisolated enum L10n {
         static func framesLabel(_ home: String, _ away: String) -> String { tr("live_stage.frames_label", home, away) }
     }
 
+    // MARK: Match story (new interface)
+
+    /// One sentence per frame. Players are family names; scores read "5–3".
+    enum MatchStory {
+        static func won(_ player: String, _ score: String) -> String { tr("match_story.won", player, score) }
+        static func wonWithoutLoss(_ player: String) -> String { tr("match_story.won_without_loss", player) }
+        static func wonFromBehind(_ player: String, _ score: String) -> String { tr("match_story.won_from_behind", player, score) }
+        static func wonDecider(_ player: String) -> String { tr("match_story.won_decider", player) }
+        static var endedLevel: String { tr("match_story.ended_level") }
+        static func maximum(_ player: String) -> String { tr("match_story.maximum", player) }
+        static func opened(_ player: String) -> String { tr("match_story.opened", player) }
+        static func openedWithCentury(_ player: String, _ points: Int) -> String { tr("match_story.opened_with_century", player, points) }
+        static var allSquare: String { tr("match_story.all_square") }
+        static func stayedIn(_ player: String) -> String { tr("match_story.stayed_in", player) }
+        static func oneAway(_ player: String) -> String { tr("match_story.one_away", player) }
+        static func levelled(_ player: String, _ score: String) -> String { tr("match_story.levelled", player, score) }
+        static func century(_ player: String, _ points: Int) -> String { tr("match_story.century", player, points) }
+        static func endedRun(_ player: String, _ frames: Int) -> String { tr("match_story.ended_run", player, frames) }
+        static func run(_ player: String, _ frames: Int) -> String { tr("match_story.run", player, frames) }
+        static func shutOut(_ player: String) -> String { tr("match_story.shut_out", player) }
+        static func close(_ player: String, _ points: Int) -> String { tr("match_story.close", player, points) }
+        static func firstLead(_ player: String) -> String { tr("match_story.first_lead", player) }
+        static func aheadAgain(_ player: String) -> String { tr("match_story.ahead_again", player) }
+        static func pulledBack(_ player: String, _ score: String) -> String { tr("match_story.pulled_back", player, score) }
+        static func ahead(_ player: String, _ score: String) -> String { tr("match_story.ahead", player, score) }
+        static func inPlay(_ number: Int) -> String { tr("match_story.in_play", number) }
+        static func rivalryLevel(_ score: String) -> String { tr("match_story.rivalry_level", score) }
+        static var noMeetings: String { tr("match_story.no_meetings") }
+        static var opponentUnknown: String { tr("match_story.opponent_unknown") }
+        static var play: String { tr("match_story.play") }
+        static var pause: String { tr("match_story.pause") }
+    }
+
+    // MARK: Ranking (new interface)
+
+    enum RankingStage {
+        static var subtitle: String { tr("ranking_stage.subtitle") }
+        static var leader: String { tr("ranking_stage.leader") }
+        static var noMatch: String { tr("ranking_stage.no_match") }
+        static func behind(_ amount: String, _ player: String) -> String { tr("ranking_stage.behind", amount, player) }
+    }
+
+    // MARK: Player page (new interface)
+
+    enum PlayerStage {
+        static func age(_ years: Int) -> String { tr("player_stage.age", years) }
+        static func proSince(_ year: String) -> String { tr("player_stage.pro_since", year) }
+        static func form(_ wins: Int, _ matches: Int) -> String { tr("player_stage.form", wins, matches) }
+        static func yearsTitle(_ percent: Int) -> String { tr("player_stage.years_title", percent) }
+        static var yearsNote: String { tr("player_stage.years_note") }
+    }
+
     // MARK: Tournament days (new interface)
 
     enum TournamentDays {

@@ -1993,6 +1993,654 @@
         }
       }
     },
+    "match_story.ahead": {
+      "comment": "Player leads by the score.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ leads %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ önde"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@以 %2$@ 领先"
+          }
+        }
+      }
+    },
+    "match_story.ahead_again": {
+      "comment": "Player leads again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is back in front"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yeniden önde"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@再度领先"
+          }
+        }
+      }
+    },
+    "match_story.all_square": {
+      "comment": "Score is level and only the deciding frame is left.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All square, one frame to play"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skor eşit, her şey son frame'e kaldı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "战平，胜负留待决胜局"
+          }
+        }
+      }
+    },
+    "match_story.century": {
+      "comment": "Frame won with a break of 100 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ made a break of %2$d"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$d sayılık break yaptı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@打出单杆 %2$d 分"
+          }
+        }
+      }
+    },
+    "match_story.close": {
+      "comment": "Frame won by very few points.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ edged it by %2$d"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ frame'i %2$d sayı farkla aldı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@以 %2$d 分险胜"
+          }
+        }
+      }
+    },
+    "match_story.ended_level": {
+      "comment": "A match that can end in a draw did.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The match ended level"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maç berabere bitti"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比赛战平"
+          }
+        }
+      }
+    },
+    "match_story.ended_run": {
+      "comment": "Player won after the opponent had won several frames in a row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ended a run of %2$d frames"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$d frame'lik seriyi bitirdi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@终结了对手的 %2$d 连胜"
+          }
+        }
+      }
+    },
+    "match_story.first_lead": {
+      "comment": "Player leads for the first time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ leads for the first time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ilk kez öne geçti"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@首次领先"
+          }
+        }
+      }
+    },
+    "match_story.in_play": {
+      "comment": "The frame being played now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame %d is being played"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d. frame oynanıyor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 局进行中"
+          }
+        }
+      }
+    },
+    "match_story.levelled": {
+      "comment": "Player made the score equal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ levelled at %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ durumu %2$@ yaptı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@将比分扳成 %2$@"
+          }
+        }
+      }
+    },
+    "match_story.maximum": {
+      "comment": "The highest possible break, 147.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ made a maximum 147"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 147 ile kusursuz break yaptı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@打出满分 147"
+          }
+        }
+      }
+    },
+    "match_story.no_meetings": {
+      "comment": "Before a match: we have no earlier match between them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No earlier meetings on record"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarda önceki maçları yok"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无交锋记录"
+          }
+        }
+      }
+    },
+    "match_story.one_away": {
+      "comment": "Player now needs one more frame.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is one frame away"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ galibiyete bir frame uzakta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@距胜利仅差一局"
+          }
+        }
+      }
+    },
+    "match_story.opened": {
+      "comment": "First frame of the match.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ took the first frame"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ilk frame'i aldı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@拿下首局"
+          }
+        }
+      }
+    },
+    "match_story.opened_with_century": {
+      "comment": "First frame, with a break of 100 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ opened with a break of %2$d"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$d sayılık breakle başladı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@以单杆 %2$d 分开局"
+          }
+        }
+      }
+    },
+    "match_story.opponent_unknown": {
+      "comment": "Before a match: one player is not decided.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opponent still to be decided"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rakip henüz belli değil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对手尚未确定"
+          }
+        }
+      }
+    },
+    "match_story.pause": {
+      "comment": "The same button while playing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停"
+          }
+        }
+      }
+    },
+    "match_story.play": {
+      "comment": "Button that plays the match frame by frame.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play the story"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hikâyeyi oynat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放比赛历程"
+          }
+        }
+      }
+    },
+    "match_story.pulled_back": {
+      "comment": "Player won a frame but still trails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pulled back to %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ farkı azalttı: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@追至 %2$@"
+          }
+        }
+      }
+    },
+    "match_story.rivalry_level": {
+      "comment": "Before a match: both won as many against each other.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Their meetings stand at %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralarındaki maçlar %@ eşit"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交锋战绩 %@ 持平"
+          }
+        }
+      }
+    },
+    "match_story.run": {
+      "comment": "Several frames won in a row, 3 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ won %2$d frames in a row"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ üst üste %2$d frame kazandı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@连赢 %2$d 局"
+          }
+        }
+      }
+    },
+    "match_story.shut_out": {
+      "comment": "The player who lost the frame scored nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ didn’t score a point"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tek sayı bulamadı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@一分未得"
+          }
+        }
+      }
+    },
+    "match_story.stayed_in": {
+      "comment": "Opponent needed one frame, this player won it instead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ stayed in the match"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ maçta kaldı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@保住希望"
+          }
+        }
+      }
+    },
+    "match_story.won": {
+      "comment": "A finished match. Player, then the score seen from that player.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ won the match %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ maçı %2$@ kazandı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@以 %2$@ 赢下比赛"
+          }
+        }
+      }
+    },
+    "match_story.won_decider": {
+      "comment": "Match won in the last possible frame.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ won the deciding frame"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karar frame'ini alıp kazandı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@赢下决胜局"
+          }
+        }
+      }
+    },
+    "match_story.won_from_behind": {
+      "comment": "Match won after trailing by the given score, larger number first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ came from %2$@ down to win"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ geriden gelip kazandı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@从 %2$@ 落后完成逆转"
+          }
+        }
+      }
+    },
+    "match_story.won_without_loss": {
+      "comment": "Match won, opponent got no frame.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ won without losing a frame"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hiç frame vermeden kazandı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@一局未失，赢下比赛"
+          }
+        }
+      }
+    },
     "notif.break.body": {
       "comment": "Push notification body for a match on break. %1$@ home player, %2$@ the score like '5 - 3', %3$@ away player, %4$@ the round. Only the order and punctuation are translatable — every placeholder is data. Keep the line break.",
       "extractionState": "manual",
@@ -2425,6 +3073,126 @@
         }
       }
     },
+    "player_stage.age": {
+      "comment": "Age of a player.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d years old"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d yaşında"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 岁"
+          }
+        }
+      }
+    },
+    "player_stage.form": {
+      "comment": "Heading above recent matches: wins, then matches.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Won %1$d of the last %2$d matches"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %2$d maçta %1$d galibiyet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近 %2$d 场赢下 %1$d 场"
+          }
+        }
+      }
+    },
+    "player_stage.pro_since": {
+      "comment": "Year the player turned professional.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro since %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yılından beri profesyonel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 年转为职业"
+          }
+        }
+      }
+    },
+    "player_stage.years_note": {
+      "comment": "Explains a grid of balls.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each ball is a year of age. The filled ones are professional years."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her top bir yaş. Dolu olanlar profesyonel geçen yıllar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每颗球代表一岁，实心球为职业年份。"
+          }
+        }
+      }
+    },
+    "player_stage.years_title": {
+      "comment": "Share of the player’s life spent as a professional.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d%% of a life spent as a professional"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hayatının yüzde %d kadarı profesyonel geçti"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "职业生涯占人生的 %d%%"
+          }
+        }
+      }
+    },
     "ranking.empty": {
       "comment": "Shown when the ranking list could not be loaded or is empty.",
       "extractionState": "manual",
@@ -2493,6 +3261,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "世界排名"
+          }
+        }
+      }
+    },
+    "ranking_stage.behind": {
+      "comment": "Prize money missing to the player one place above. Amount, then that player.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ behind %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ ile fark %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "落后%2$@ %1$@"
+          }
+        }
+      }
+    },
+    "ranking_stage.leader": {
+      "comment": "Beside the player ranked first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leader"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lider"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "榜首"
+          }
+        }
+      }
+    },
+    "ranking_stage.no_match": {
+      "comment": "Player search without a result.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No player by that name"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adda oyuncu yok"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到该球员"
+          }
+        }
+      }
+    },
+    "ranking_stage.subtitle": {
+      "comment": "Under the title of the ranking. The ranking is by prize money.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prize money race"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ödül parası yarışı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奖金排名"
           }
         }
       }

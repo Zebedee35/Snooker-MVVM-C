@@ -28,6 +28,10 @@ final class PlayerDetailCoordinator: PlayerDetailCoordinatorProtocol {
     }
     
     func start(with presentation: PlayerDetailPresentation) {
+        if !InterfaceStyle.usesClassic {
+            PlayerStageCoordinator(navigationController: navigationController).push([presentation])
+            return
+        }
         let viewController = PlayerDetailBuilder.build(
             presentation: presentation,
             navigationDelegate: self

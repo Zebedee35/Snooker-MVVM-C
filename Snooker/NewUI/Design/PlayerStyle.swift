@@ -47,7 +47,7 @@ struct PlayerStyle {
     /// just enough to be seen there.
     func fill(on style: UIUserInterfaceStyle) -> UIColor {
         if style == .dark, luminance < 0.03 { return UIColor(red: 0.36, green: 0.39, blue: 0.46, alpha: 1) }
-        if style != .dark, luminance > 0.6 { return UIColor(red: 0.80, green: 0.74, blue: 0.60, alpha: 1) }
+        if style != .dark, luminance > 0.7 { return UIColor(red: 0.80, green: 0.74, blue: 0.60, alpha: 1) }
         return UIColor(color)
     }
 
@@ -63,7 +63,7 @@ struct PlayerStyle {
         "wu y": 0x15171C, "zhao x": 0xF49AB4, "trump j": 0x1648D6, "robertson n": 0x0B7D4B,
         "selby m": 0x7A4324, "higgins j": 0xFAC81E, "murphy s": 0xF07A1F, "wilson k": 0x0A7F86,
         "williams m": 0x8F1D3F, "hawkins b": 0x86C8F0, "o'sullivan r": 0xC41826, "allen m": 0xC99256,
-        "wakelin c": 0xB7A1EA, "chang b": 0x23407C, "xiao g": 0xC3D63A, "zhou y": 0x59606E,
+        "wakelin c": 0xB7A1EA, "chang b": 0x23407C, "xiao g": 0xC3D63A, "zhou y": 0xF2806B,
         "zhang a": 0x5C3FA9, "carter a": 0xE4DCC8, "jones j": 0x58B878
     ]
 
@@ -81,15 +81,19 @@ struct StagePlayer: Codable, Hashable {
     let photoURL: String?
 
     init?(id: String?, player: PlayerDTO) {
-        let first = player.firstName ?? "", last = player.surname ?? ""
+        self.init(id: id, first: player.firstName ?? "", last: player.surname ?? "", flag: player.flagEmoji, photoURL: player.photoUrl)
+    }
+
+    /// Names in the order the backend has them. Nil without a name.
+    init?(id: String?, first: String, last: String, flag: String?, photoURL: String?) {
         guard !(first.isEmpty && last.isEmpty) else { return nil }
         // The backend stores Chinese names family-first: first_name "Wu", surname "Yize".
-        let familyFirst = PlayerNameHelper.isChinesePlayer(flagEmoji: player.flagEmoji)
+        let familyFirst = PlayerNameHelper.isChinesePlayer(flagEmoji: flag)
         self.id = id ?? "\(first) \(last)"
         familyName = familyFirst || last.isEmpty ? first : last
         givenName = familyFirst ? last : first
         fullName = [first, last].filter { !$0.isEmpty }.joined(separator: " ")
-        photoURL = player.photoUrl
+        self.photoURL = photoURL
     }
 
     var style: PlayerStyle { .style(playerId: id, familyName: familyName, givenName: givenName) }

@@ -41,7 +41,11 @@ final class HomeCoordinator: Coordinator {
     private func makeDrawRing(matches: [MatchDTO], title: String) -> DrawViewController? {
         guard let ring = DrawViewController(matches: matches, title: title) else { return nil }
         ring.onPlayer = { [weak self] in self?.handle(route: .playerDetail(presentation: $0)) }
-        ring.onMatch = { [weak self] in self?.handle(route: .matchDetail(presentation: $0)) }
+        ring.onMatch = { [weak self] in
+            var match = $0
+            match.tournamentName = match.tournamentName ?? title
+            self?.handle(route: .matchDetail(presentation: match))
+        }
         ring.onFullDraw = { [weak self] in self?.showClassicBracket(matches: matches, title: title) }
         return ring
     }
@@ -50,6 +54,15 @@ final class HomeCoordinator: Coordinator {
         switch route {
         case .matchDetail(let presentation):
             let detail = presentation.matchDetailPresentation()
+            if !InterfaceStyle.usesClassic {
+                navigationController.pushViewController(MatchStoryController(
+                    match: detail,
+                    onHome: { [weak self] in self?.openPlayerDetail(presentation.homePlayerDetailPresentation()) },
+                    onAway: { [weak self] in self?.openPlayerDetail(presentation.awayPlayerDetailPresentation()) },
+                    onHeadToHead: { [weak self] in self?.presentHeadToHead(header: detail.headToHeadHeaderPresentation) }
+                ), animated: true)
+                return
+            }
             let viewController = MatchDetailBuilder.make(presentation: detail)
             viewController.onHeadToHeadTapped = { [weak self] in
                 self?.presentHeadToHead(header: detail.headToHeadHeaderPresentation)

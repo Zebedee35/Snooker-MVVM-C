@@ -161,8 +161,13 @@ extension Duel {
 private extension MatchDTO {
     var stageDate: Date? { startDateTime.flatMap { try? Date($0, strategy: .iso8601) } }
 
-    var stagePhase: Duel.Phase {
-        switch status.lowercased() {
+    var stagePhase: Duel.Phase { Duel.Phase(status: status) }
+}
+
+extension Duel.Phase {
+    /// From the status as the backend names it.
+    init(status: String) {
+        self = switch status.lowercased() {
         case "live": .live
         case "break": .paused(L10n.MatchStatus.onBreak)
         case "suspended": .paused(L10n.MatchStatus.suspended)
