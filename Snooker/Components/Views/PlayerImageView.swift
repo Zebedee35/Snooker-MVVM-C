@@ -199,24 +199,20 @@ final class PlayerImageView: UIView {
   private func loadImage(from url: URL, cacheKey: NSString) async {
     activityIndicator.startAnimating()
     
-    do {
-      let (data, _) = try await URLSession.shared.data(from: url)
-      
-      guard let image = UIImage(data: data) else {
-        activityIndicator.stopAnimating()
-        return
-      }
-      
-      // Cache the image
-      Self.imageCache.setObject(image, forKey: cacheKey)
-      
-      // Only set if URL hasn't changed
-      if self.imageURL == url {
-        self.setImage(image)
-      }
-    } catch {
+    // Downloaded once, then read from the device
+    guard let data = await PhotoStore.data(for: url.absoluteString),
+          let image = UIImage(data: data) else {
       // Handle error silently - image will show placeholder
-      activityIndicator.stopAnimating()
+      if self.imageURL == url { activityIndicator.stopAnimating() }
+      return
+    }
+
+    // Cache the image
+    Self.imageCache.setObject(image, forKey: cacheKey)
+
+    // Only set if URL hasn't changed
+    if self.imageURL == url {
+      self.setImage(image)
     }
   }
   

@@ -37,7 +37,7 @@ struct PlayerBall: View {
     }
 }
 
-/// Decoded portraits, kept in memory; URLSession's own cache covers the disk.
+/// Decoded portraits, kept in memory; `PhotoStore` has the files.
 enum PortraitStore {
     private static let cache = NSCache<NSString, UIImage>()
 
@@ -57,8 +57,7 @@ enum PortraitStore {
     }
 
     static func load(_ address: String?) async -> UIImage? {
-        guard let address, let url = URL(string: address),
-              let (data, _) = try? await URLSession.shared.data(from: url),
+        guard let address, let data = await PhotoStore.data(for: address),
               let image = UIImage(data: data) else { return nil }
         let ready = await image.byPreparingForDisplay() ?? image
         cache.setObject(ready, forKey: address as NSString)

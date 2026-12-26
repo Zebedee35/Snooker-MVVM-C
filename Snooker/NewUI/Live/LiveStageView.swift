@@ -99,7 +99,8 @@ struct LiveStageView: View {
                     originX: 0,
                     onOpen: { isOpen ? model.openMatch(match.id) : open(match.id) },
                     onPlayer: model.openPlayer,
-                    note: isOpen ? match.stake : match.current.map { "\($0.home) – \($0.away)" }
+                    note: isOpen ? match.stake : match.current.map { "\($0.home) – \($0.away)" },
+                    isAlone: isRoomy && model.playing.count == 1
                 )
                 if isOpen {
                     FramePanel(match: match, isFollowed: model.followed.contains(match.id),
@@ -155,7 +156,7 @@ struct LiveStageView: View {
         let panel = max(FramePanel.height(isRoomy: isTable), isAlone ? free : 0)
         let layout = isTable ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
         return layout {
-            DuelCard(duel: match.duel, size: stage, originX: 0, onOpen: { model.openMatch(match.id) }, onPlayer: model.openPlayer, note: match.stake)
+            DuelCard(duel: match.duel, size: stage, originX: 0, onOpen: { model.openMatch(match.id) }, onPlayer: model.openPlayer, note: match.stake, isAlone: isAlone)
                 .id(match.id)
                 .transition(.opacity)
             ScrollView {

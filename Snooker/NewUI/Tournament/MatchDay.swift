@@ -9,7 +9,7 @@
 import Foundation
 
 struct DuelSide: Equatable {
-    let player: StagePlayer?
+    fileprivate(set) var player: StagePlayer?
     /// Everyone who can still take this side while `player` is unknown.
     let candidates: [StagePlayer]
     let score: Int
@@ -25,6 +25,17 @@ struct Duel: Identifiable, Equatable {
     let away: DuelSide
     /// Who is ahead, from -1 (away) to 1 (home), as a share of the frames needed to win.
     let lean: Double
+
+    init(id: String, date: Date?, phase: Phase, home: DuelSide, away: DuelSide, lean: Double) {
+        var home = home, away = away
+        (home.player, away.player) = StagePlayer.opponents(home.player, away.player)
+        self.id = id
+        self.date = date
+        self.phase = phase
+        self.home = home
+        self.away = away
+        self.lean = lean
+    }
 
     var isUndecided: Bool { home.player == nil && away.player == nil }
     var showsScore: Bool { phase != .upcoming }
@@ -147,14 +158,12 @@ extension Duel {
             // One candidate left means they are through; the feed just hasn't said so yet.
             return DuelSide(player: known ?? (candidates.count == 1 ? candidates[0] : nil), candidates: candidates, score: score ?? 0)
         }
-        id = match.id
-        date = match.stageDate
-        phase = match.stagePhase
-        home = side(match.homePlayerId, match.homePlayer, match.homePlayerScore, contenders?.home)
-        away = side(match.awayPlayerId, match.awayPlayer, match.awayPlayerScore, contenders?.away)
-
+        let phase = match.stagePhase
+        let home = side(match.homePlayerId, match.homePlayer, match.homePlayerScore, contenders?.home)
+        let away = side(match.awayPlayerId, match.awayPlayer, match.awayPlayerScore, contenders?.away)
         let needed = match.numberOfFrames.map { $0 / 2 + 1 } ?? max(4, home.score, away.score)
-        lean = needed > 0 && phase != .upcoming ? min(1, max(-1, Double(home.score - away.score) / Double(needed))) : 0
+        self.init(id: match.id, date: match.stageDate, phase: phase, home: home, away: away,
+                  lean: needed > 0 && phase != .upcoming ? min(1, max(-1, Double(home.score - away.score) / Double(needed))) : 0)
     }
 }
 

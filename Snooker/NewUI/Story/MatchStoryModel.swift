@@ -62,8 +62,12 @@ final class MatchStoryModel {
         func player(_ id: String, _ first: String, _ last: String, _ flag: String?, _ photo: String?) -> StagePlayer? {
             id.isEmpty ? nil : StagePlayer(id: id, first: first, last: last, flag: flag, photoURL: photo)
         }
-        home = player(match.homePlayerId, match.homePlayerName, match.homePlayerSurname, match.homePlayerFlag, match.homePlayerPhotoUrl)
-        away = player(match.awayPlayerId, match.awayPlayerName, match.awayPlayerSurname, match.awayPlayerFlag, match.awayPlayerPhotoUrl)
+        let pair = StagePlayer.opponents(
+            player(match.homePlayerId, match.homePlayerName, match.homePlayerSurname, match.homePlayerFlag, match.homePlayerPhotoUrl),
+            player(match.awayPlayerId, match.awayPlayerName, match.awayPlayerSurname, match.awayPlayerFlag, match.awayPlayerPhotoUrl)
+        )
+        home = pair.home
+        away = pair.away
         tournament = match.tournamentName.map { TournamentClassifier.isQualifier($0) ? $0 : SeasonHubViewModel.names(for: $0).full } ?? ""
         round = RoundName.localized(match.round)
         date = match.startDateTime.flatMap { try? Date($0, strategy: .iso8601) }

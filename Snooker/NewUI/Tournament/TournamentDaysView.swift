@@ -39,12 +39,13 @@ struct TournamentDaysView: View {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if room.isWide, !viewModel.days.isEmpty {
                 HStack(spacing: 0) {
-                    sidebar.frame(width: room.firstSide(316))
-                    pager
+                    // Whole points for the pager: fractions add up day by day until the next one shows.
+                    sidebar.frame(width: room.size.width - (room.size.width - room.firstSide(316)).rounded(.down))
+                    pager(room)
                 }
             } else if room.isTable, !viewModel.days.isEmpty {
                 // The players stand up; choosing the day and the draw lies below the fold.
-                pager.frame(height: room.stageHeight(0))
+                pager(room).frame(height: room.stageHeight(0))
                 Spacer(minLength: StageFold.margin)
                 header(room, drawSide: 168)
                 Spacer(minLength: 0)
@@ -55,7 +56,7 @@ struct TournamentDaysView: View {
                     ContentUnavailableView { Text(L10n.TournamentDays.empty) }
                 } else {
                     dayStrip
-                    pager
+                    pager(room)
                 }
             }
         }
@@ -176,12 +177,12 @@ struct TournamentDaysView: View {
         withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.9)) { viewModel.selectedDay = day }
     }
 
-    private var pager: some View {
+    private func pager(_ room: StageRoom) -> some View {
         GeometryReader { proxy in
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
                     ForEach(viewModel.days) { day in
-                        DayPage(day: day, size: proxy.size, onMatch: onMatch, onPlayer: onPlayer,
+                        DayPage(day: day, size: proxy.size, isRoomy: room.isRoomy, onMatch: onMatch, onPlayer: onPlayer,
                                 onUndecided: viewModel.showsDraw ? { onDraw(drawSource.view) } : nil,
                                 onRefresh: { await viewModel.reload() })
                             .frame(width: proxy.size.width, height: proxy.size.height)
@@ -250,6 +251,7 @@ struct DuelRows: View {
     let width: CGFloat
     let height: CGFloat
     let columns: Int
+    var isAlone = false
     /// What tapping a match does; nil when there is nothing behind it.
     let onOpen: (Duel) -> (() -> Void)?
     let onPlayer: (StagePlayer) -> Void
@@ -262,7 +264,7 @@ struct DuelRows: View {
             HStack(spacing: Self.spacing) {
                 ForEach(Array(row.enumerated()), id: \.element.id) { index, duel in
                     DuelCard(duel: duel, size: CGSize(width: card, height: height), originX: CGFloat(index) * (card + Self.spacing),
-                             onOpen: onOpen(duel), onPlayer: onPlayer)
+                             onOpen: onOpen(duel), onPlayer: onPlayer, isAlone: isAlone)
                 }
             }
             .padding(.bottom, Self.spacing)
@@ -279,6 +281,8 @@ struct DuelRows: View {
 private struct DayPage: View {
     let day: MatchDay
     let size: CGSize
+    /// Of the whole window; on a half open screen a day has only one side of it.
+    let isRoomy: Bool
     let onMatch: (String) -> Void
     let onPlayer: (StagePlayer) -> Void
     let onUndecided: (() -> Void)?
@@ -289,10 +293,8 @@ private struct DayPage: View {
 
     var body: some View {
         // A quiet day fills the page; a busy one scrolls.
-        let columns = StageRoom(size).isRoomy && day.groups.contains { $0.duels.count > 1 } ? 2 : 1
-        let rows = day.groups.reduce(0) { $0 + ($1.duels.count + columns - 1) / columns }
-        let free = size.height - CGFloat(day.groups.count) * Self.headerHeight - CGFloat(rows) * Self.spacing
-        let height = max(112, (free / CGFloat(max(rows, 1))).rounded(.down))
+        let isAlone = isRoomy && day.groups.reduce(0) { $0 + $1.duels.count } == 1
+        let columns = columns, height = max(112, cardHeight(columns: columns))
 
         ScrollView {
             LazyVStack(spacing: 0) {
@@ -309,12 +311,27 @@ private struct DayPage: View {
                     .padding(.horizontal, 20)
                     .frame(height: Self.headerHeight)
 
-                    DuelRows(duels: group.duels, width: size.width, height: height, columns: columns,
+                    DuelRows(duels: group.duels, width: size.width, height: height, columns: columns, isAlone: isAlone,
                              onOpen: { $0.isUndecided ? onUndecided : { [id = $0.id] in onMatch(id) } }, onPlayer: onPlayer)
                 }
             }
         }
         .refreshable { await onRefresh() }
+    }
+
+    /// One or two matches in a row, whichever gives two players side by side the better shape.
+    private var columns: Int {
+        guard StageRoom(size).isRoomy, day.groups.contains(where: { $0.duels.count > 1 }) else { return 1 }
+        func misfit(_ columns: Int) -> CGFloat {
+            abs(log(size.width / CGFloat(columns) / max(112, cardHeight(columns: columns)) / 1.7))
+        }
+        return misfit(1) <= misfit(2) ? 1 : 2
+    }
+
+    private func cardHeight(columns: Int) -> CGFloat {
+        let rows = day.groups.reduce(0) { $0 + ($1.duels.count + columns - 1) / columns }
+        let free = size.height - CGFloat(day.groups.count) * Self.headerHeight - CGFloat(rows) * Self.spacing
+        return (free / CGFloat(max(rows, 1))).rounded(.down)
     }
 }
 

@@ -23,13 +23,18 @@ struct MatchStoryView: View {
             // Long matches need the room more than the faces do.
             let room = proxy.stageRoom(adding: EdgeInsets(top: top, leading: 0, bottom: 0, trailing: 0))
             let stageWidth = room.isWide ? room.firstSide(proxy.size.width * 0.5) : proxy.size.width
-            let ball = room.isWide ? min(stageWidth / 2 - 40, height * 0.42)
+            let full = height + proxy.safeAreaInsets.bottom
+            // Beside the frames the stage is narrow and high: one player above the other.
+            let isStacked = room.isWide && full > stageWidth * 0.95
+            let ball = isStacked ? min((full - top) * 0.31, stageWidth * 0.42)
+                : room.isWide ? min(stageWidth / 2 - 40, height * 0.42)
                 : room.isTable ? min(proxy.size.width * 0.36, room.stageHeight(0) - top - 82)
                 : min(proxy.size.width * 0.41, height * (model.rows.count > 13 ? 0.16 : room.pick(0.2, roomy: 0.24)))
             // Beside each other on a wide window; one layout type, so a turn moves the same views.
             let layout = room.isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             layout {
-                stage(width: stageWidth, height: room.isWide ? height + proxy.safeAreaInsets.bottom : room.stageHeight(top + 40 + ball + 12), top: top, ball: ball, room: room)
+                stage(size: CGSize(width: stageWidth, height: room.isWide ? full : room.stageHeight(top + 40 + ball + 12)),
+                      insets: EdgeInsets(top: top, leading: 0, bottom: proxy.safeAreaInsets.bottom, trailing: 0), ball: ball, room: room, isStacked: isStacked)
                 VStack(spacing: 0) {
                     sentence(isRoomy: room.isRoomy)
                         .padding(.top, room.isWide ? top + 12 : room.isTable ? StageFold.margin + 4 : 40)
@@ -44,7 +49,7 @@ struct MatchStoryView: View {
                         .padding(.bottom, room.isWide ? proxy.safeAreaInsets.bottom : 0)
                 }
             }
-            .frame(width: proxy.size.width, height: room.isWide ? height + proxy.safeAreaInsets.bottom : height)
+            .frame(width: proxy.size.width, height: room.isWide ? full : height)
             .ignoresSafeArea(edges: room.isWide ? .vertical : .top)
         }
         .background(Color(.systemBackground))
@@ -55,17 +60,21 @@ struct MatchStoryView: View {
 
     // MARK: Faces and score
 
-    private func stage(width: CGFloat, height: CGFloat, top: CGFloat, ball: CGFloat, room: StageRoom) -> some View {
+    private func stage(size: CGSize, insets: EdgeInsets, ball: CGFloat, room: StageRoom, isStacked: Bool) -> some View {
         let lean = reduceMotion ? 0 : CGFloat(model.momentum)
-        return HStack(spacing: 3) {
-            StoryHalf(player: model.home, isHome: true, ball: ball, scale: 0.86 + lean * 0.14, top: top, room: room, onTap: onHome)
-            StoryHalf(player: model.away, isHome: false, ball: ball, scale: 0.86 - lean * 0.14, top: top, room: room, onTap: onAway)
+        let layout = isStacked ? AnyLayout(VStackLayout(spacing: 3)) : AnyLayout(HStackLayout(spacing: 3))
+        // Stacked, both have the same height below the bar at the top.
+        let first = isStacked ? insets.top + (size.height - insets.top - 3) / 2 : nil
+        return layout {
+            StoryHalf(player: model.home, isHome: true, ball: ball, scale: 0.86 + lean * 0.14, insets: insets, room: room, isStacked: isStacked, onTap: onHome)
+                .frame(height: first)
+            StoryHalf(player: model.away, isHome: false, ball: ball, scale: 0.86 - lean * 0.14, insets: insets, room: room, isStacked: isStacked, onTap: onAway)
         }
-        .frame(width: width, height: height)
+        .frame(width: size.width, height: size.height)
         .animation(.spring(response: 0.45, dampingFraction: 0.6), value: model.reached)
         .overlay(alignment: room.isWide ? .center : .bottom) {
-            // Below the faces when they have the whole height, on the edge otherwise. Never across a fold.
-            plate.scaleEffect(room.pick(1, roomy: 1.35)).offset(y: room.isWide ? ball / 2 + 72 : room.isTable ? -StageFold.margin - 8 : 32).allowsHitTesting(false)
+            // Between two players above each other, below two faces with the whole height, on the edge otherwise. Never across a fold.
+            plate.scaleEffect(room.pick(1, roomy: 1.35)).offset(y: isStacked ? insets.top / 2 : room.isWide ? ball / 2 + 72 : room.isTable ? -StageFold.margin - 8 : 32).allowsHitTesting(false)
         }
         .zIndex(1)
     }
@@ -202,8 +211,10 @@ private struct StoryHalf: View {
     let isHome: Bool
     let ball: CGFloat
     let scale: CGFloat
-    let top: CGFloat
+    let insets: EdgeInsets
     let room: StageRoom
+    /// One above the other: name and face in opposite corners, mirrored for the second player.
+    let isStacked: Bool
     let onTap: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -212,20 +223,23 @@ private struct StoryHalf: View {
         let style = player?.style ?? .table
         Button(action: onTap) {
             Color.clear
-                .overlay(alignment: room.isWide ? .center : .bottom) {
+                .overlay(alignment: isStacked ? (isHome ? .trailing : .leading) : room.isWide ? .center : .bottom) {
                     face(style)
                         .frame(width: ball, height: ball)
-                        .scaleEffect(scale, anchor: .bottom)
+                        .scaleEffect(scale, anchor: isStacked ? (isHome ? .trailing : .leading) : .bottom)
                         .padding(.bottom, room.isWide ? 0 : room.isTable ? 24 : 12)
+                        .padding(.horizontal, isStacked ? 24 : 0)
+                        .padding(.top, isStacked && isHome ? insets.top : 0)
                 }
-                .overlay(alignment: isHome ? .topLeading : .topTrailing) {
-                    Text(verbatim: player?.familyName ?? L10n.Common.tbd)
-                        .font(.stage(room.pick(22, roomy: 32)))
-                        .tracking(-0.4)
+                .overlay(alignment: isStacked && !isHome ? .bottomTrailing : isHome ? .topLeading : .topTrailing) {
+                    name
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .padding(.horizontal, 20)
-                        .padding(.top, top + room.pick(2, roomy: 10))
+                        .minimumScaleFactor(0.5)
+                        .padding(.horizontal, isStacked ? 24 : 20)
+                        // Never under the face beside it.
+                        .padding(isHome ? .trailing : .leading, isStacked ? ball + 12 : 0)
+                        .padding(.top, insets.top + room.pick(2, roomy: isStacked ? 16 : 10))
+                        .padding(.bottom, isStacked ? max(24, insets.bottom + 8) : 0)
                 }
                 .foregroundStyle(style.ink)
                 .clipped()
@@ -236,6 +250,17 @@ private struct StoryHalf: View {
         .buttonStyle(PressStyle(scale: 0.99))
         .disabled(player == nil)
         .accessibilityLabel(Text(verbatim: player?.fullName ?? L10n.Common.tbd))
+    }
+
+    private var name: some View {
+        VStack(alignment: isHome ? .leading : .trailing, spacing: 0) {
+            if isStacked, let given = player?.givenName, !given.isEmpty {
+                Text(verbatim: given).font(.title2.weight(.semibold))
+            }
+            Text(verbatim: player?.familyName ?? L10n.Common.tbd)
+                .font(.stage(isStacked ? 40 : room.pick(22, roomy: 32)))
+                .tracking(-0.4)
+        }
     }
 
     @ViewBuilder private func face(_ style: PlayerStyle) -> some View {

@@ -25,8 +25,10 @@ struct ActivityDuel {
             guard let person else { return StagePlayer(name: name) }
             return StagePlayer(id: person.id, first: person.first, last: person.last, flag: flag, photoURL: nil)
         }
-        home = player(attributes.home, attributes.homeName, attributes.homeFlag)
-        away = player(attributes.away, attributes.awayName, attributes.awayFlag)
+        let pair = StagePlayer.opponents(player(attributes.home, attributes.homeName, attributes.homeFlag),
+                                         player(attributes.away, attributes.awayName, attributes.awayFlag))
+        home = pair.home
+        away = pair.away
         homeScore = state.homeScore
         awayScore = state.awayScore
         round = RoundName.localized(state.round)

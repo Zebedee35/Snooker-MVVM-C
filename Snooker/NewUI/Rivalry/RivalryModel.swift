@@ -89,8 +89,9 @@ final class RivalryModel {
               let away = StagePlayer(id: header.player2Id, first: header.player2Name, last: header.player2Surname,
                                      flag: header.player2Flag, photoURL: header.player2PhotoUrl) else { return nil }
         self.header = header
-        self.home = home
-        self.away = away
+        let pair = StagePlayer.opponents(home, away)
+        self.home = pair.home ?? home
+        self.away = pair.away ?? away
         self.service = service
     }
 

@@ -4,7 +4,7 @@
 //
 //  A match as two colours pushing against each other: every frame won moves
 //  the border. Side by side, or one above the other when a single match has
-//  the whole page.
+//  a large screen to itself.
 //
 
 import SwiftUI
@@ -21,12 +21,16 @@ struct DuelCard: View {
     var note: String?
     /// Off where a card can rest anywhere on the page, not just in one place.
     var rolls = true
+    /// The only match on a large screen: one player above the other, if the card is high enough.
+    var isAlone = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var hasSettled = false
 
-    private var isStacked: Bool { size.height > size.width * 0.95 }
+    private var isStacked: Bool { isAlone && size.height > size.width * 0.95 }
     private var isCompact: Bool { !isStacked && size.height < 170 }
+    /// High enough for the score to stand between the names and the balls.
+    private var isTall: Bool { size.height > size.width * 0.86 }
     /// Type grows with cards larger than any iPhone has.
     private var scale: CGFloat { isCompact ? 1 : Self.scale(width: size.width, height: isStacked ? size.height / 2 : size.height) }
     private var lean: CGFloat { hasSettled || reduceMotion ? CGFloat(duel.lean) : 0 }
@@ -67,45 +71,42 @@ struct DuelCard: View {
             if isStacked {
                 let first = (size.height - gap) / 2 + lean * size.height * 0.12
                 VStack(spacing: gap) {
-                    half(duel.home, isHome: true).frame(width: size.width, height: first)
-                    half(duel.away, isHome: false).frame(width: size.width, height: size.height - gap - first)
+                    half(duel.home, isHome: true, in: CGSize(width: size.width, height: first))
+                    half(duel.away, isHome: false, in: CGSize(width: size.width, height: size.height - gap - first))
                 }
             } else {
                 let first = (size.width - gap) / 2 + lean * size.width * 0.13
                 HStack(spacing: gap) {
-                    half(duel.home, isHome: true).frame(width: first, height: size.height)
-                    half(duel.away, isHome: false).frame(width: size.width - gap - first, height: size.height)
+                    half(duel.home, isHome: true, in: CGSize(width: first, height: size.height))
+                    half(duel.away, isHome: false, in: CGSize(width: size.width - gap - first, height: size.height))
                 }
             }
         }
         .contentShape(Rectangle())
     }
 
-    private func half(_ side: DuelSide, isHome: Bool) -> some View {
+    private func half(_ side: DuelSide, isHome: Bool, in area: CGSize) -> some View {
         DuelHalf(
             side: side, isHome: isHome, isStacked: isStacked, isCompact: isCompact,
-            ballSide: ballSide * (1 + (isHome ? lean : -lean) * 0.18), ballShift: ballShift,
+            ballSide: min(ballSide * (1 + (isHome ? lean : -lean) * 0.18), isTall && !isStacked ? area.width - 36 * scale : .infinity),
             hasLost: duel.hasLost(side), edges: originX...(originX + size.width), scale: scale, canRoll: rolls, onPlayer: onPlayer
         )
-    }
-
-    /// Stacked, a long name and the ball no longer fit beside each other here.
-    private var isNarrow: Bool { isStacked && size.width < 360 }
-
-    /// So the ball moves away from the name, as far as the score allows.
-    private var ballShift: CGFloat {
-        isNarrow ? max(0, (size.height / 2 - ballSide) / 2 - 26 * scale) : 0
+        .frame(width: area.width, height: area.height)
     }
 
     private var ballSide: CGFloat {
-        isStacked ? min(size.height * 0.31, size.width * (isNarrow ? 0.44 : 0.48)) : min(size.height * 0.52, size.width * 0.36)
+        if isStacked { return min(size.height * 0.31, size.width * 0.48) }
+        return isTall ? min(size.height * 0.42, size.width / 2 - 36 * scale) : min(size.height * 0.52, size.width * 0.36)
     }
 
     // MARK: Score
 
     private var plateCenter: CGPoint {
         if isStacked { return CGPoint(x: size.width / 2, y: size.height / 2 + lean * size.height * 0.12) }
-        return CGPoint(x: size.width / 2 + lean * size.width * 0.13, y: isCompact ? size.height * 0.64 : min(size.height * 0.6, 116 * scale))
+        // Halfway from the names down to the balls.
+        let between = (size.height - ballSide + 44 * scale) / 2
+        return CGPoint(x: size.width / 2 + lean * size.width * 0.13,
+                       y: isCompact ? size.height * 0.64 : isTall ? between : min(size.height * 0.6, 116 * scale))
     }
 
     private var plate: some View {
@@ -165,11 +166,9 @@ struct DuelCard: View {
 struct DuelHalf: View {
     let side: DuelSide
     let isHome: Bool
-    let isStacked: Bool
+    var isStacked = false
     let isCompact: Bool
     let ballSide: CGFloat
-    /// Towards the other half.
-    var ballShift: CGFloat = 0
     let hasLost: Bool
     /// Left and right edge of the card on the page.
     let edges: ClosedRange<CGFloat>
@@ -194,7 +193,6 @@ struct DuelHalf: View {
                 ball
                     .padding(.horizontal, inset)
                     .padding(.vertical, isCompact ? 8 : inset)
-                    .offset(y: isHome ? ballShift : -ballShift)
             }
             .overlay(alignment: nameAlignment) {
                 name
