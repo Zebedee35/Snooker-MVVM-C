@@ -17,6 +17,7 @@ struct SettingsStageView: View {
     var body: some View {
         GeometryReader { proxy in
             let room = StageRoom(proxy.size)
+            let margin = max(16, (proxy.size.width - 720) / 2)
             List {
                 Section {
                     EmptyView()
@@ -41,7 +42,9 @@ struct SettingsStageView: View {
             }
             .listStyle(.insetGrouped)
             // A row's two ends stay close enough to be read as one.
-            .contentMargins(.horizontal, max(16, (proxy.size.width - 720) / 2), for: .scrollContent)
+            .contentMargins(.leading, proxy.safeAreaInsets.leading + margin, for: .scrollContent)
+            // The list itself reaches under a bar at the side; its rows must not.
+            .contentMargins(.trailing, proxy.safeAreaInsets.trailing + margin, for: .scrollContent)
         }
         .background(Color(.systemGroupedBackground))
     }

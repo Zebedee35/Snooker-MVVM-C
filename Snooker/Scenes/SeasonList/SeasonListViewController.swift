@@ -10,7 +10,7 @@ import UIKit
 final class SeasonListViewController: UIViewController {
 
   private let collectionView: UICollectionView = {
-    let layout = UICollectionViewFlowLayout()
+    let layout = ResizingFlowLayout()
     layout.scrollDirection = .vertical
     layout.minimumLineSpacing = 0
     layout.minimumInteritemSpacing = 0
@@ -87,8 +87,8 @@ final class SeasonListViewController: UIViewController {
   private func setupConstraints() {
     NSLayoutConstraint.activate([
       collectionView.topAnchor.constraint(equalTo: view.topAnchor),
-      collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-      collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+      collectionView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+      collectionView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
       collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
       activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),

@@ -9,12 +9,12 @@ import SwiftUI
 
 struct LiveQuietView: View {
     let model: LiveStageModel
-    let size: CGSize
+    let room: StageRoom
     let onTournament: (String) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
 
-    private var room: StageRoom { StageRoom(size) }
+    private var size: CGSize { room.size }
     private var finalHeight: CGFloat { room.pick(188, roomy: 250) }
     /// On a wide window the last final stands beside the next match.
     private var isSplit: Bool { room.isWide && model.next != nil && model.lastFinal != nil }
@@ -26,7 +26,7 @@ struct LiveQuietView: View {
                 nextMatch(next, width: isSplit ? size.width - sideWidth - 3 : size.width)
             }
             if let last = model.lastFinal {
-                if isSplit { standingFinal(last) } else { lastFinal(last) }
+                if isSplit { standingFinal(last) } else { lastFinal(last).padding(.top, room.isTable ? StageFold.margin : 0) }
             }
             if model.next == nil, model.lastFinal == nil {
                 ProgressView().controlSize(.large).frame(width: size.width, height: size.height)
@@ -34,12 +34,12 @@ struct LiveQuietView: View {
         }
     }
 
-    private var sideWidth: CGFloat { min(400, size.width * 0.32) }
+    private var sideWidth: CGFloat { size.width - room.firstSide(size.width - min(400, size.width * 0.32)) }
 
     // MARK: Next match
 
     private func nextMatch(_ next: LiveStageModel.NextMatch, width full: CGFloat) -> some View {
-        let height = max(300, size.height - (model.lastFinal == nil || isSplit ? 0 : finalHeight))
+        let height = room.stageHeight(max(300, size.height - (model.lastFinal == nil || isSplit ? 0 : finalHeight)))
         let width = (full - 3) / 2
         let ball = min(width - 36, height * room.pick(0.42, roomy: 0.5))
         let scale = room.isRoomy ? DuelCard.scale(width: full, height: height) : 1

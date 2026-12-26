@@ -116,23 +116,25 @@ final class DrawViewController: UIViewController {
         super.viewDidLayoutSubviews()
         let safe = view.bounds.inset(by: view.safeAreaInsets)
         let titleHeight = titleLabel.sizeThatFits(safe.size).height
-        // Side by side on a wide iPad window, stacked everywhere else.
-        let isWide = view.bounds.width > view.bounds.height * 1.1
+        // Side by side on a wide window or along a fold, stacked everywhere else.
+        let room = view.stageRoom
+        let isWide = room.isWide
         titleLabel.frame = CGRect(x: safe.minX + 20, y: safe.minY + 4, width: safe.width - 40, height: titleHeight)
 
         var area = CGRect(x: safe.minX, y: titleLabel.frame.maxY + 4, width: safe.width, height: 0)
         if isWide {
-            let width = max(360, view.bounds.width * 0.4)
+            let width = view.bounds.width - room.firstSide(view.bounds.width - max(360, view.bounds.width * 0.4))
             path.frame = CGRect(x: view.bounds.width - width, y: 0, width: width, height: view.bounds.height)
             path.topInset = safe.minY
             path.isTall = true
             area.size = CGSize(width: path.frame.minX - safe.minX, height: safe.maxY - area.minY)
         } else {
             path.topInset = 0
-            path.isTall = false
-            let height = path.fittingHeight(width: view.bounds.width) + view.safeAreaInsets.bottom
+            path.isTall = room.isTable
+            let height = room.isTable ? view.bounds.height - room.stageHeight(0)
+                : path.fittingHeight(width: view.bounds.width) + view.safeAreaInsets.bottom
             path.frame = CGRect(x: 0, y: view.bounds.height - height, width: view.bounds.width, height: height)
-            area.size.height = path.frame.minY - area.minY - 4
+            area.size.height = path.frame.minY - area.minY - (room.isTable ? StageFold.margin : 4)
         }
         let side = max(0, min(area.width, area.height, 720))
         ring.frame = CGRect(x: area.midX - side / 2, y: area.midY - side / 2, width: side, height: side)

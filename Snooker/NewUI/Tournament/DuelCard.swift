@@ -84,13 +84,21 @@ struct DuelCard: View {
     private func half(_ side: DuelSide, isHome: Bool) -> some View {
         DuelHalf(
             side: side, isHome: isHome, isStacked: isStacked, isCompact: isCompact,
-            ballSide: ballSide * (1 + (isHome ? lean : -lean) * 0.18),
+            ballSide: ballSide * (1 + (isHome ? lean : -lean) * 0.18), ballShift: ballShift,
             hasLost: duel.hasLost(side), edges: originX...(originX + size.width), scale: scale, canRoll: rolls, onPlayer: onPlayer
         )
     }
 
+    /// Stacked, a long name and the ball no longer fit beside each other here.
+    private var isNarrow: Bool { isStacked && size.width < 360 }
+
+    /// So the ball moves away from the name, as far as the score allows.
+    private var ballShift: CGFloat {
+        isNarrow ? max(0, (size.height / 2 - ballSide) / 2 - 26 * scale) : 0
+    }
+
     private var ballSide: CGFloat {
-        isStacked ? min(size.height * 0.31, size.width * 0.48) : min(size.height * 0.52, size.width * 0.36)
+        isStacked ? min(size.height * 0.31, size.width * (isNarrow ? 0.44 : 0.48)) : min(size.height * 0.52, size.width * 0.36)
     }
 
     // MARK: Score
@@ -160,6 +168,8 @@ struct DuelHalf: View {
     let isStacked: Bool
     let isCompact: Bool
     let ballSide: CGFloat
+    /// Towards the other half.
+    var ballShift: CGFloat = 0
     let hasLost: Bool
     /// Left and right edge of the card on the page.
     let edges: ClosedRange<CGFloat>
@@ -184,6 +194,7 @@ struct DuelHalf: View {
                 ball
                     .padding(.horizontal, inset)
                     .padding(.vertical, isCompact ? 8 : inset)
+                    .offset(y: isHome ? ballShift : -ballShift)
             }
             .overlay(alignment: nameAlignment) {
                 name

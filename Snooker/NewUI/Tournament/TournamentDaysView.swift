@@ -19,7 +19,7 @@ struct TournamentDaysView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            page(StageRoom(proxy.size))
+            page(proxy.stageRoom())
                 .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .background(Color(.systemBackground))
@@ -39,11 +39,18 @@ struct TournamentDaysView: View {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if room.isWide, !viewModel.days.isEmpty {
                 HStack(spacing: 0) {
-                    sidebar.frame(width: Self.sidebarWidth)
+                    sidebar.frame(width: room.firstSide(316))
                     pager
                 }
+            } else if room.isTable, !viewModel.days.isEmpty {
+                // The players stand up; choosing the day and the draw lies below the fold.
+                pager.frame(height: room.stageHeight(0))
+                Spacer(minLength: StageFold.margin)
+                header(room, drawSide: 168)
+                Spacer(minLength: 0)
+                dayStrip.padding(.bottom, 16)
             } else {
-                header(room)
+                header(room, drawSide: room.pick(60, roomy: 104))
                 if viewModel.days.isEmpty {
                     ContentUnavailableView { Text(L10n.TournamentDays.empty) }
                 } else {
@@ -55,8 +62,6 @@ struct TournamentDaysView: View {
     }
 
     // MARK: Beside the matches
-
-    private static let sidebarWidth: CGFloat = 316
 
     /// On a wide window the tournament stands beside its matches, and the draw is large enough to read.
     private var sidebar: some View {
@@ -101,11 +106,11 @@ struct TournamentDaysView: View {
         }
     }
 
-    private func header(_ room: StageRoom) -> some View {
+    private func header(_ room: StageRoom, drawSide: CGFloat) -> some View {
         HStack(alignment: .top, spacing: 12) {
             titles(size: room.pick(30, roomy: 44))
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if viewModel.showsDraw { drawButton(side: room.pick(60, roomy: 104)) }
+            if viewModel.showsDraw { drawButton(side: drawSide) }
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
@@ -146,7 +151,7 @@ struct TournamentDaysView: View {
                         ForEach(viewModel.days) { day in
                             DayBall(day: day, isSelected: day.id == viewModel.selectedDay, namespace: strip) { select(day.id) }
                                 .id(day.id)
-                                .frame(width: min(width, proxy.size.width >= 700 ? 104 : 72))
+                                .frame(width: min(width, StageRoom(proxy.size).pick(72, roomy: 104)))
                         }
                     }
                     .padding(.horizontal, 12)
@@ -187,6 +192,8 @@ struct TournamentDaysView: View {
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: $viewModel.selectedDay)
             .scrollIndicators(.hidden)
+            // A day waiting beside this one must not show under a bar at the side.
+            .clipped()
         }
     }
 }
@@ -282,7 +289,7 @@ private struct DayPage: View {
 
     var body: some View {
         // A quiet day fills the page; a busy one scrolls.
-        let columns = size.width >= 700 && day.groups.contains { $0.duels.count > 1 } ? 2 : 1
+        let columns = StageRoom(size).isRoomy && day.groups.contains { $0.duels.count > 1 } ? 2 : 1
         let rows = day.groups.reduce(0) { $0 + ($1.duels.count + columns - 1) / columns }
         let free = size.height - CGFloat(day.groups.count) * Self.headerHeight - CGFloat(rows) * Self.spacing
         let height = max(112, (free / CGFloat(max(rows, 1))).rounded(.down))

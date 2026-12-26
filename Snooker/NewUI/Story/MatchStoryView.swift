@@ -21,17 +21,18 @@ struct MatchStoryView: View {
             let top = proxy.safeAreaInsets.top
             let height = proxy.size.height + top
             // Long matches need the room more than the faces do.
-            let room = StageRoom(CGSize(width: proxy.size.width, height: height))
-            let stageWidth = room.isWide ? proxy.size.width * 0.5 : proxy.size.width
+            let room = proxy.stageRoom(adding: EdgeInsets(top: top, leading: 0, bottom: 0, trailing: 0))
+            let stageWidth = room.isWide ? room.firstSide(proxy.size.width * 0.5) : proxy.size.width
             let ball = room.isWide ? min(stageWidth / 2 - 40, height * 0.42)
+                : room.isTable ? min(proxy.size.width * 0.36, room.stageHeight(0) - top - 82)
                 : min(proxy.size.width * 0.41, height * (model.rows.count > 13 ? 0.16 : room.pick(0.2, roomy: 0.24)))
             // Beside each other on a wide window; one layout type, so a turn moves the same views.
             let layout = room.isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             layout {
-                stage(width: stageWidth, height: room.isWide ? height + proxy.safeAreaInsets.bottom : top + 40 + ball + 12, top: top, ball: ball, room: room)
+                stage(width: stageWidth, height: room.isWide ? height + proxy.safeAreaInsets.bottom : room.stageHeight(top + 40 + ball + 12), top: top, ball: ball, room: room)
                 VStack(spacing: 0) {
                     sentence(isRoomy: room.isRoomy)
-                        .padding(.top, room.isWide ? top + 12 : 40)
+                        .padding(.top, room.isWide ? top + 12 : room.isTable ? StageFold.margin + 4 : 40)
                         .padding(.horizontal, 20)
                     content(isRoomy: room.isRoomy)
                         .frame(maxWidth: room.pick(640, roomy: 760), maxHeight: .infinity)
@@ -63,8 +64,8 @@ struct MatchStoryView: View {
         .frame(width: width, height: height)
         .animation(.spring(response: 0.45, dampingFraction: 0.6), value: model.reached)
         .overlay(alignment: room.isWide ? .center : .bottom) {
-            // Below the faces when they have the whole height, on the edge otherwise.
-            plate.scaleEffect(room.pick(1, roomy: 1.35)).offset(y: room.isWide ? ball / 2 + 72 : 32).allowsHitTesting(false)
+            // Below the faces when they have the whole height, on the edge otherwise. Never across a fold.
+            plate.scaleEffect(room.pick(1, roomy: 1.35)).offset(y: room.isWide ? ball / 2 + 72 : room.isTable ? -StageFold.margin - 8 : 32).allowsHitTesting(false)
         }
         .zIndex(1)
     }
@@ -210,13 +211,12 @@ private struct StoryHalf: View {
     var body: some View {
         let style = player?.style ?? .table
         Button(action: onTap) {
-            Rectangle()
-                .fill(Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor))
+            Color.clear
                 .overlay(alignment: room.isWide ? .center : .bottom) {
                     face(style)
                         .frame(width: ball, height: ball)
                         .scaleEffect(scale, anchor: .bottom)
-                        .padding(.bottom, room.isWide ? 0 : 12)
+                        .padding(.bottom, room.isWide ? 0 : room.isTable ? 24 : 12)
                 }
                 .overlay(alignment: isHome ? .topLeading : .topTrailing) {
                     Text(verbatim: player?.familyName ?? L10n.Common.tbd)
@@ -229,6 +229,8 @@ private struct StoryHalf: View {
                 }
                 .foregroundStyle(style.ink)
                 .clipped()
+                // The colour runs on under a bar at the side, the player doesn't.
+                .background(Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor).ignoresSafeArea(edges: .horizontal))
                 .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle(scale: 0.99))

@@ -33,11 +33,9 @@ final class NewTabBarCoordinator: TabShellCoordinator {
             makeTab(L10n.Tab.settings, icon: "gearshape.fill") { SettingsStageCoordinator(navigationController: $0) }
         ]
         controller.selectedIndex = initialTabIndex
-        if UIDevice.current.userInterfaceIdiom == .pad {
-            // The bar at the top of an iPad takes its colour from the view, not from the tab bar.
-            controller.view.tintColor = .label
-            controller.viewControllers?.forEach { $0.view.tintColor = UIColor(named: "AccentColor") ?? .systemBlue }
-        }
+        // A bar at the top or at the side takes its colour from the view, not from the tab bar.
+        controller.view.tintColor = .label
+        controller.viewControllers?.forEach { $0.view.tintColor = UIColor(named: "AccentColor") ?? .systemBlue }
         tabBarController = controller
 
         navigationController.setViewControllers([controller], animated: false)

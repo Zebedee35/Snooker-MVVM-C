@@ -89,7 +89,7 @@ struct SeasonEventsView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let room = StageRoom(proxy.size)
+            let room = proxy.stageRoom()
             if model.hasFailed {
                 ContentUnavailableView {
                     Text(L10n.Common.genericError)
@@ -131,6 +131,7 @@ struct SeasonEventsView: View {
                 .frame(maxWidth: 1040)
                 .padding(.horizontal, room.pick(20, roomy: 32))
                 .padding(.bottom, 32)
+                .padding(.leading, room.columnsInset)
                 .frame(maxWidth: .infinity)
             }
             .onAppear { reader.scrollTo(model.focusID, anchor: .center) }

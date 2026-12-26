@@ -52,6 +52,26 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AA10CA1E2FE1000000000011 /* Exceptions for "Snooker" folder in "SnookerWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Helpers/CountryFlagHelper.swift,
+				Helpers/PlayerNameHelper.swift,
+				NewUI/Design/EventName.swift,
+				NewUI/Design/PlayerStyle.swift,
+				NewUI/Draw/Draw.swift,
+				NewUI/Tournament/MatchDay.swift,
+			);
+			target = AA74DA4F2FD3329700C71C6C /* SnookerWidgetExtension */;
+		};
+		AA10CA1E2FE1000000000012 /* Exceptions for "Models" folder in "SnookerWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				MatchDTO.swift,
+				PlayerDTO.swift,
+			);
+			target = AA74DA4F2FD3329700C71C6C /* SnookerWidgetExtension */;
+		};
 		AA74DA652FD3329A00C71C6C /* Exceptions for "SnookerWidget" folder in "SnookerWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -73,26 +93,6 @@
 				Info.plist,
 			);
 			target = AAC264A32E93031A0062804E /* Snooker */;
-		};
-		AA10CA1E2FE1000000000011 /* Exceptions for "Snooker" folder in "SnookerWidgetExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Helpers/CountryFlagHelper.swift,
-				Helpers/PlayerNameHelper.swift,
-				NewUI/Design/EventName.swift,
-				NewUI/Design/PlayerStyle.swift,
-				NewUI/Draw/Draw.swift,
-				NewUI/Tournament/MatchDay.swift,
-			);
-			target = AA74DA4F2FD3329700C71C6C /* SnookerWidgetExtension */;
-		};
-		AA10CA1E2FE1000000000012 /* Exceptions for "Models" folder in "SnookerWidgetExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				MatchDTO.swift,
-				PlayerDTO.swift,
-			);
-			target = AA74DA4F2FD3329700C71C6C /* SnookerWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -271,7 +271,7 @@
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				zh-Hans,
+				"zh-Hans",
 				tr,
 				en,
 				Base,

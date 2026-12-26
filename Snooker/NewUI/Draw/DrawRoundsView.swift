@@ -31,9 +31,12 @@ struct DrawRoundsView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let room = StageRoom(proxy.size)
+            let room = proxy.stageRoom()
             let visible = room.isRoomy ? min(max(1, rounds.count), max(2, Int(proxy.size.width / 350))) : 1
-            let width = (proxy.size.width - 20 * CGFloat(visible + 1)) / CGFloat(visible)
+            // Half open like a book, two columns keep clear of the fold.
+            let start = 20 + (visible == 2 ? room.columnsInset : 0)
+            let spacing: CGFloat = start > 20 ? 2 * StageFold.margin : 20
+            let width = (proxy.size.width - start - 20 - spacing * CGFloat(visible - 1)) / CGFloat(visible)
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: title)
                     .font(.stage(room.pick(26, roomy: 36)))
@@ -48,7 +51,7 @@ struct DrawRoundsView: View {
                 } else {
                     if rounds.count > visible { names(visible: visible) }
                     ScrollView(.horizontal) {
-                        LazyHStack(alignment: .top, spacing: 20) {
+                        LazyHStack(alignment: .top, spacing: spacing) {
                             ForEach(rounds) { round in
                                 column(round, width: width, height: proxy.size.height, bottom: proxy.safeAreaInsets.bottom)
                                     .frame(width: width)
@@ -56,12 +59,14 @@ struct DrawRoundsView: View {
                         }
                         .scrollTargetLayout()
                     }
-                    .contentMargins(.horizontal, 20, for: .scrollContent)
+                    .contentMargins(.leading, start, for: .scrollContent)
+                    .contentMargins(.trailing, 20, for: .scrollContent)
                     .scrollTargetBehavior(.viewAligned)
                     .scrollPosition(id: $shown, anchor: .leading)
                     .scrollIndicators(.hidden)
                     .padding(.top, 8)
                     .ignoresSafeArea(edges: .bottom)
+                    .clipShape(SideClip())
                 }
             }
         }
@@ -184,4 +189,9 @@ final class DrawRoundsController: UIHostingController<DrawRoundsView> {
             .sorted { ($0.order, $0.group.id) < ($1.order, $1.group.id) }
             .map(\.group)
     }
+}
+
+/// Cuts at the sides only, so nothing shows under a bar there while rows still run to the bottom.
+nonisolated private struct SideClip: Shape {
+    func path(in rect: CGRect) -> Path { Path(rect.insetBy(dx: 0, dy: -200)) }
 }

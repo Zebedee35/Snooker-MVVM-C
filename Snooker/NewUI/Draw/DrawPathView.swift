@@ -54,15 +54,15 @@ final class DrawPathView: UIView {
         fillsHeight = stack.heightAnchor.constraint(equalTo: frame.heightAnchor)
         NSLayoutConstraint.activate([
             top,
-            nameButton.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
-            nameButton.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -20),
+            nameButton.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 20),
+            nameButton.trailingAnchor.constraint(lessThanOrEqualTo: safeAreaLayoutGuide.trailingAnchor, constant: -20),
             nameButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
             outcomeLabel.topAnchor.constraint(equalTo: nameButton.bottomAnchor),
-            outcomeLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
-            outcomeLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20),
+            outcomeLabel.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 20),
+            outcomeLabel.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -20),
             scrollView.topAnchor.constraint(equalTo: outcomeLabel.bottomAnchor, constant: 16),
-            scrollView.leadingAnchor.constraint(equalTo: leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -12),
             stack.topAnchor.constraint(equalTo: content.topAnchor),
             stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
@@ -162,15 +162,17 @@ final class DrawPathView: UIView {
     private lazy var rowsHeight = stack.heightAnchor.constraint(equalToConstant: 0)
     private var columnCount = 1
     private lazy var widthConstraint = stack.widthAnchor.constraint(equalToConstant: 0)
+    /// What a bar at the side leaves.
+    private var clearWidth: CGFloat { bounds.width - safeAreaInsets.left - safeAreaInsets.right }
     private var columnWidth: CGFloat {
-        let available = bounds.width - 28 - stack.spacing * CGFloat(columnCount - 1)
+        let available = clearWidth - 28 - stack.spacing * CGFloat(columnCount - 1)
         return max(68, available / CGFloat(columnCount))
     }
 
     override func layoutSubviews() {
-        let width = isTall ? bounds.width - 28 : columnWidth * CGFloat(columnCount) + stack.spacing * CGFloat(columnCount - 1)
+        let width = isTall ? clearWidth - 28 : columnWidth * CGFloat(columnCount) + stack.spacing * CGFloat(columnCount - 1)
         if isTall {
-            let row = min(116, max(76, (bounds.height - scrollView.frame.minY - 24) / CGFloat(columnCount)))
+            let row = min(116, max(76, (bounds.height - safeAreaInsets.bottom - scrollView.frame.minY - 24) / CGFloat(columnCount)))
             rowsHeight.constant = row * CGFloat(columnCount)
         }
         rowsHeight.isActive = isTall

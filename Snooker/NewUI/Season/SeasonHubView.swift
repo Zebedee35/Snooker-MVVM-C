@@ -14,18 +14,21 @@ struct SeasonHubView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let room = StageRoom(proxy.size)
+            let room = proxy.stageRoom()
             let panel = room.isWide
-                ? CGSize(width: proxy.size.width * 0.42, height: proxy.size.height)
-                : CGSize(width: proxy.size.width, height: min(max(proxy.size.height * 0.40, 270), room.pick(350, roomy: 480)))
+                ? CGSize(width: room.firstSide(proxy.size.width * 0.42), height: proxy.size.height)
+                : CGSize(width: proxy.size.width, height: room.stageHeight(min(max(proxy.size.height * 0.40, 270), room.pick(350, roomy: 480))))
+            // A bar at the side leaves no edge for the ball to roll over.
+            let isBarred = !room.isWide && proxy.safeAreaInsets.trailing > 0
             // One layout type for both, so turning an iPad moves the same views.
             let layout = room.isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             layout {
-                hero(panel, room: room)
+                hero(panel, room: room, isBarred: isBarred)
                     .frame(width: panel.width, height: panel.height)
-                    .background(viewModel.selectedStyle.color.ignoresSafeArea(edges: room.isWide ? [.top, .leading, .bottom] : .top))
+                    .background(viewModel.selectedStyle.color.ignoresSafeArea(edges: room.isWide ? [.top, .leading, .bottom] : [.top, .horizontal]))
                     .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: viewModel.selectedID)
                 rack(room)
+                    .padding(.top, room.isTable ? StageFold.margin : 0)
             }
         }
         .background(Color(.systemBackground))
@@ -35,9 +38,10 @@ struct SeasonHubView: View {
 
     // MARK: Header
 
-    private func hero(_ panel: CGSize, room: StageRoom) -> some View {
+    private func hero(_ panel: CGSize, room: StageRoom, isBarred: Bool) -> some View {
         let ink = viewModel.selectedStyle.ink
-        let ball = room.isWide ? min(panel.width * 0.78, panel.height * 0.5) : room.pick(184, roomy: panel.height * 0.66)
+        // Stacked, the ball ends above the button in the corner below it.
+        let ball = room.isWide ? min(panel.width * 0.78, panel.height * 0.5) : room.pick(isBarred ? 160 : 184, roomy: min(300, panel.height * 0.66, panel.height - 136))
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
                 seasonMenu
@@ -68,7 +72,7 @@ struct SeasonHubView: View {
         .padding(.bottom, room.pick(18, roomy: 24))
         .foregroundStyle(ink)
         .background(alignment: room.isWide ? .trailing : .topTrailing) {
-            heroBall(ball).offset(x: ball * 0.163, y: room.isWide ? 20 : room.pick(40, roomy: 56))
+            heroBall(ball, isWhole: isBarred).offset(x: isBarred ? -14 : ball * 0.163, y: room.isWide ? 20 : room.pick(40, roomy: 56))
         }
         .clipped()
     }
@@ -99,7 +103,7 @@ struct SeasonHubView: View {
     }
 
     /// Rolls in from the right whenever another event is chosen.
-    @ViewBuilder private func heroBall(_ side: CGFloat) -> some View {
+    @ViewBuilder private func heroBall(_ side: CGFloat, isWhole: Bool) -> some View {
         if let event = viewModel.selected {
             Group {
                 if let champion = event.final?.champion {
@@ -112,7 +116,7 @@ struct SeasonHubView: View {
                                 Text(event.daysToGo == 1 ? L10n.SeasonHub.dayToGo : L10n.SeasonHub.daysToGo)
                                     .font(side > 200 ? .title2.weight(.bold) : .callout.weight(.bold))
                             }
-                            .padding(.trailing, side * 0.13)
+                            .padding(.trailing, isWhole ? 0 : side * 0.13)
                             .minimumScaleFactor(0.6)
                             .foregroundStyle(Color(.sRGB, red: 0.06, green: 0.07, blue: 0.09))
                         }
@@ -242,7 +246,7 @@ private struct SeasonHeroDetails: View {
 
             HStack(alignment: .bottom, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(headline).font(isRoomy ? .largeTitle.weight(.heavy) : .title2.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(headline).font(isRoomy ? .largeTitle.weight(.heavy) : .title2.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.6)
                     Text(detail).font(isRoomy ? .title3.weight(.medium) : .callout.weight(.medium)).lineLimit(2).minimumScaleFactor(0.8)
                 }
                 Spacer(minLength: 0)
@@ -314,6 +318,7 @@ private struct SeasonBallCell: View {
                     .font((side > 54 ? Font.callout : .footnote).weight(isSelected ? .bold : .medium))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
+                    .padding(.horizontal, 2)
                     .foregroundStyle(.primary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

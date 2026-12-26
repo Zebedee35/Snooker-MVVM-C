@@ -33,6 +33,9 @@ final class RankingStageViewController: UIViewController {
     /// Everything but the player page; ends where that page begins.
     private let stage = UILayoutGuide()
     private var stageEnd: NSLayoutConstraint?
+    private var stageFull: NSLayoutConstraint?
+    private var titlesTop: NSLayoutConstraint?
+    private var pagePlace: [NSLayoutConstraint] = []
     private var playerPage: PlayerStageController?
     private var settling: Task<Void, Never>?
     private let ticker = UISelectionFeedbackGenerator()
@@ -127,10 +130,14 @@ final class RankingStageViewController: UIViewController {
         let end = stage.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         stageEnd = end
         let safe = view.safeAreaLayoutGuide
+        let full = stage.trailingAnchor.constraint(equalTo: safe.trailingAnchor)
+        stageFull = full
+        let top = titles.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8)
+        titlesTop = top
         NSLayoutConstraint.activate([
-            stage.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            end,
-            titles.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
+            stage.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+            full,
+            top,
             titles.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 20),
             titles.trailingAnchor.constraint(lessThanOrEqualTo: searchButton.leadingAnchor, constant: -8),
             searchButton.trailingAnchor.constraint(equalTo: stage.trailingAnchor, constant: -8),
@@ -141,11 +148,11 @@ final class RankingStageViewController: UIViewController {
             searchBar.trailingAnchor.constraint(equalTo: stage.trailingAnchor, constant: -8),
             searchBar.centerYAnchor.constraint(equalTo: titles.centerYAnchor),
             list.topAnchor.constraint(equalTo: titles.bottomAnchor, constant: 12),
-            list.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            list.leadingAnchor.constraint(equalTo: stage.leadingAnchor),
             list.trailingAnchor.constraint(equalTo: stage.trailingAnchor),
             list.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             messageView.topAnchor.constraint(equalTo: list.topAnchor),
-            messageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            messageView.leadingAnchor.constraint(equalTo: stage.leadingAnchor),
             messageView.trailingAnchor.constraint(equalTo: stage.trailingAnchor),
             messageView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor)
         ])
@@ -177,12 +184,18 @@ final class RankingStageViewController: UIViewController {
     private var rowScale: CGFloat { textScale * room.pick(1, roomy: 1.25) }
 
     private func updateRoom() {
-        let new = StageRoom(view.bounds.size)
+        let new = view.stageRoom
+        // Only these two depend on the bars as well, which can change on their own.
+        if new.isWide { stageEnd?.constant = new.firstSide(((new.size.width - view.safeAreaInsets.right) * 0.56).rounded()) - new.size.width }
+        if new.isTable { titlesTop?.constant = new.stageHeight(0) - view.safeAreaInsets.top + StageFold.margin }
         guard new != room else { return }
         let focused = shown.indices.contains(lastTick) ? shown[lastTick].id : nil
         let wasRoomy = room.isRoomy
         room = new
-        stageEnd?.constant = new.isWide ? -(new.size.width * 0.44).rounded() : 0
+        // Both at once would contradict each other.
+        (new.isWide ? stageFull : stageEnd)?.isActive = false
+        (new.isWide ? stageEnd : stageFull)?.isActive = true
+        if !new.isTable { titlesTop?.constant = 8 }
         if wasRoomy != new.isRoomy {
             titleLabel.font = .stage(new.pick(30, roomy: 44), relativeTo: .largeTitle)
             applyTextSize()
@@ -193,28 +206,22 @@ final class RankingStageViewController: UIViewController {
         if let focused { focus(playerID: focused) }
     }
 
-    /// The player in focus, beside the list. Only on a wide window.
+    /// The player in focus: beside the list on a wide window, standing above it on a half open screen.
     private func updatePlayerPage() {
-        guard room.isWide, !all.isEmpty else {
+        guard room.isWide || room.isTable, !all.isEmpty else {
             playerPage?.willMove(toParent: nil)
             playerPage?.view.removeFromSuperview()
             playerPage?.removeFromParent()
             playerPage = nil
             return
         }
-        guard playerPage == nil else { return }
+        guard playerPage == nil else { return placePlayerPage() }
         let players = all.compactMap { details[$0.id] }
         let focused = shown.indices.contains(lastTick) ? shown[lastTick].id : all[0].id
         guard let page = makePlayerPage?(players, players.firstIndex { $0.playerId == focused } ?? 0) else { return }
         addChild(page)
         page.view.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(page.view)
-        NSLayoutConstraint.activate([
-            page.view.topAnchor.constraint(equalTo: view.topAnchor),
-            page.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            page.view.leadingAnchor.constraint(equalTo: stage.trailingAnchor),
-            page.view.trailingAnchor.constraint(equalTo: view.trailingAnchor)
-        ])
         page.didMove(toParent: self)
         page.onChange { [weak self] id in
             // A swipe on the page moves the list; while the list moves, it leads.
@@ -223,6 +230,19 @@ final class RankingStageViewController: UIViewController {
             focus(playerID: id)
         }
         playerPage = page
+        placePlayerPage()
+    }
+
+    private func placePlayerPage() {
+        guard let page = playerPage?.view else { return }
+        NSLayoutConstraint.deactivate(pagePlace)
+        pagePlace = [
+            page.topAnchor.constraint(equalTo: view.topAnchor),
+            page.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            room.isTable ? page.leadingAnchor.constraint(equalTo: view.leadingAnchor) : page.leadingAnchor.constraint(equalTo: stage.trailingAnchor),
+            room.isTable ? page.heightAnchor.constraint(equalToConstant: room.stageHeight(0)) : page.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ]
+        NSLayoutConstraint.activate(pagePlace)
     }
 
     /// Whom the list last put on the page.

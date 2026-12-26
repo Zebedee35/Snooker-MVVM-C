@@ -16,12 +16,13 @@ struct PlayerStageView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let size = CGSize(width: proxy.size.width, height: proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom)
+            // The whole screen: a page keeps its own content clear of the bars.
+            let room = proxy.stageRoom(adding: proxy.safeAreaInsets)
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
                     ForEach(model.pages) { page in
-                        PlayerPage(page: page, model: model, size: size, insets: proxy.safeAreaInsets, onStep: step, onMatch: onMatch)
-                            .frame(width: size.width, height: size.height)
+                        PlayerPage(page: page, model: model, room: room, insets: proxy.safeAreaInsets, onStep: step, onMatch: onMatch)
+                            .frame(width: room.size.width, height: room.size.height)
                     }
                 }
                 .scrollTargetLayout()
@@ -47,7 +48,7 @@ struct PlayerStageView: View {
 private struct PlayerPage: View {
     let page: PlayerStageModel.Page
     let model: PlayerStageModel
-    let size: CGSize
+    let room: StageRoom
     let insets: EdgeInsets
     let onStep: (String) -> Void
     let onMatch: (PlayerMatchDTO) -> Void
@@ -57,17 +58,21 @@ private struct PlayerPage: View {
 
     private var style: PlayerStyle { page.player.style }
     private var background: Color { Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor) }
-    private var room: StageRoom { StageRoom(size) }
+    private var size: CGSize { room.size }
+    private var clear: CGFloat { size.width - insets.leading - insets.trailing }
+    /// How wide the player stands beside their results.
+    private var stage: CGFloat { room.firstSide(size.width - insets.trailing - min(640, clear * 0.52) - 24) }
     /// How wide the text runs.
-    private var column: CGFloat { room.isWide ? min(640, size.width * 0.52) : min(size.width, room.pick(640, roomy: 720)) }
+    private var column: CGFloat { room.isWide ? size.width - insets.trailing - stage - 24 : min(clear, room.pick(640, roomy: 720)) }
 
     var body: some View {
         Group {
             if room.isWide {
                 // The player stays on stage while their results scroll beside them.
                 HStack(spacing: 0) {
-                    hero(in: CGSize(width: size.width - column - 24, height: size.height))
-                        .frame(width: size.width - column - 24, height: size.height)
+                    hero(in: CGSize(width: stage - insets.leading, height: size.height))
+                        .padding(.leading, insets.leading)
+                        .frame(width: stage, height: size.height)
                     ScrollView(.vertical) {
                         LazyVStack(alignment: .leading, spacing: 44) {
                             form
@@ -78,17 +83,38 @@ private struct PlayerPage: View {
                         .padding(.bottom, insets.bottom + 32)
                     }
                     .frame(width: column + 24, alignment: .leading)
+                    .padding(.trailing, insets.trailing)
                 }
+            } else if room.isTable {
+                VStack(spacing: 0) {
+                    let half = CGSize(width: clear, height: room.stageHeight(size.height))
+                    hero(in: half).frame(width: half.width, height: half.height)
+                    ScrollView(.vertical) {
+                        LazyVStack(alignment: .leading, spacing: 36) {
+                            form
+                            years
+                        }
+                        .frame(maxWidth: column, alignment: .leading)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, StageFold.margin + 4)
+                        .padding(.bottom, insets.bottom + 32)
+                    }
+                    .clipped()
+                }
+                .padding(.leading, insets.leading)
+                .padding(.trailing, insets.trailing)
             } else {
                 ScrollView(.vertical) {
                     // Lazy, so that swiping to a player only has to build what is on screen.
                     LazyVStack(alignment: .leading, spacing: 36) {
-                        hero(in: size)
+                        hero(in: CGSize(width: clear, height: size.height))
                         form
                         years
                     }
                     .frame(maxWidth: column, alignment: .leading)
                     .frame(maxWidth: .infinity)
+                    .padding(.leading, insets.leading)
+                    .padding(.trailing, insets.trailing)
                     .padding(.bottom, insets.bottom + 32)
                 }
             }
@@ -102,8 +128,13 @@ private struct PlayerPage: View {
     // MARK: Hero
 
     private func hero(in size: CGSize) -> some View {
-        let ball = min(size.width * 0.76, size.height * (room.isWide ? 0.42 : 0.36), room.pick(420, roomy: 480))
-        return VStack(alignment: .leading, spacing: 0) {
+        // Standing on a table there is width but little height: the name goes beside the face.
+        let isBeside = room.isTable
+        let ball = isBeside ? min(size.width * 0.38, size.height - insets.top - StageFold.margin - 72)
+            : min(size.width * 0.76, size.height * (room.isWide ? 0.42 : 0.36), room.pick(420, roomy: 480))
+        let rest = insets.leading + (isBeside ? size.width * 0.25 : size.width / 2)
+        let layout = isBeside ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+        return layout {
             ZStack {
                 if let rank = page.details.rank {
                     Text(verbatim: "\(rank)")
@@ -112,43 +143,47 @@ private struct PlayerPage: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.4)
                         .opacity(0.16)
-                        .offset(y: -ball * 0.3)
+                        .offset(y: -ball * (isBeside ? 0.46 : 0.3))
                 }
                 PlayerBall(player: page.player)
                     .overlay { Circle().strokeBorder(style.ink.opacity(0.3), lineWidth: 2.5) }
                     .frame(width: ball, height: ball)
-                    .visualEffect { [reduceMotion, rest = room.isWide ? size.width / 2 : nil] content, proxy in
+                    .visualEffect { [reduceMotion] content, proxy in
                         // Rolls exactly as far as it travels across the screen.
                         let middle = proxy.frame(in: .scrollView(axis: .horizontal)).midX
                         let room = proxy.bounds(of: .scrollView(axis: .horizontal))?.width ?? 0
-                        let travelled = room > 0 && !reduceMotion ? middle - (rest ?? room / 2) : 0
+                        let travelled = room > 0 && !reduceMotion ? middle - rest : 0
                         return content.rotationEffect(.radians(travelled * 2 / max(1, proxy.size.width)))
                     }
-                    .padding(.top, ball * 0.3)
+                    .padding(.top, isBeside ? 40 : ball * 0.3)
             }
-            .frame(maxWidth: .infinity)
+            .frame(width: isBeside ? size.width * 0.5 : size.width)
             .padding(.top, insets.top + 4)
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: page.player.givenName).font(room.pick(Font.title2, roomy: .title).weight(.medium))
-                Text(verbatim: page.player.familyName)
-                    .font(.stage(room.pick(62, roomy: 84), weight: .black))
-                    .tracking(-2)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.4)
-                Text(verbatim: facts)
-                    .font(room.pick(Font.callout, roomy: .title3).weight(.semibold))
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 8)
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: spoken))
-            .accessibilityAddTraits(.isHeader)
-            .padding(.horizontal, 22)
-            .padding(.top, 18)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: page.player.givenName).font(room.pick(Font.title2, roomy: .title).weight(.medium))
+                    Text(verbatim: page.player.familyName)
+                        .font(.stage(room.pick(62, roomy: 84), weight: .black))
+                        .tracking(-2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.4)
+                    Text(verbatim: facts)
+                        .font(room.pick(Font.callout, roomy: .title3).weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 8)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: spoken))
+                .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, 22)
+                .padding(.top, 18)
 
-            if model.pages.count > 1 { neighbours }
+                // Above the ranking there is no height for these, and its list does the same.
+                if model.pages.count > 1, size.height >= 440 || isBeside { neighbours }
+            }
+            .padding(.top, isBeside ? insets.top : 0)
         }
     }
 

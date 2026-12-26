@@ -19,14 +19,23 @@ struct RivalryView: View {
         GeometryReader { proxy in
             let insets = proxy.safeAreaInsets
             let full = CGSize(width: proxy.size.width, height: proxy.size.height + insets.top + insets.bottom)
-            let room = StageRoom(full)
+            let room = proxy.stageRoom(adding: EdgeInsets(top: insets.top, leading: 0, bottom: insets.bottom, trailing: 0))
             Group {
                 if room.isWide {
                     HStack(spacing: 0) {
-                        halves(CGSize(width: full.width * 0.5, height: full.height), top: insets.top, room: room)
+                        halves(CGSize(width: room.firstSide(full.width * 0.5), height: full.height), top: insets.top, room: room)
                         ScrollView {
                             details(room)
                                 .padding(.top, insets.top + 16)
+                                .padding(.bottom, insets.bottom + 32)
+                        }
+                    }
+                } else if room.isTable {
+                    VStack(spacing: 0) {
+                        halves(CGSize(width: full.width, height: room.stageHeight(0)), top: insets.top, room: room)
+                        ScrollView {
+                            details(room)
+                                .padding(.top, StageFold.margin + 4)
                                 .padding(.bottom, insets.bottom + 32)
                         }
                     }
@@ -39,7 +48,7 @@ struct RivalryView: View {
                     }
                 }
             }
-            .ignoresSafeArea()
+            .ignoresSafeArea(edges: .vertical)
             .plainTopEdge()
         }
         .background(Color(.systemBackground))
@@ -54,7 +63,7 @@ struct RivalryView: View {
         let gap: CGFloat = 3
         let first = (size.width - gap) / 2 + CGFloat(model.lean) * size.width * 0.13
         // Both the same size, whatever the border leaves the one behind.
-        let ball = min(min(first, size.width - gap - first) - 2 * room.pick(18, roomy: 28), (size.height - top) * 0.42)
+        let ball = min(min(first, size.width - gap - first) - 2 * room.pick(18, roomy: 28), (size.height - top) * (room.isTable ? 0.36 : 0.42))
         return HStack(spacing: gap) {
             RivalryHalf(player: model.home, wins: model.rivalry?.wins.home, isHome: true, ball: ball, top: top, room: room) { onPlayer(.home) }
                 .frame(width: first)
@@ -156,14 +165,13 @@ private struct RivalryHalf: View {
     var body: some View {
         let style = player.style
         Button(action: onTap) {
-            Rectangle()
-                .fill(Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor))
+            Color.clear
                 .overlay(alignment: isHome ? .topLeading : .topTrailing) {
                     VStack(alignment: isHome ? .leading : .trailing, spacing: 0) {
                         Text(verbatim: player.givenName).font(room.pick(Font.callout, roomy: .title2).weight(.semibold))
                         Text(verbatim: player.familyName).font(.stage(room.pick(27, roomy: 42))).tracking(-0.4)
                         Text(verbatim: wins.map { "\($0)" } ?? " ")
-                            .font(.stage(room.pick(76, roomy: 130), weight: .black))
+                            .font(.stage(room.pick(76, roomy: room.isTable ? 112 : 130), weight: .black))
                             .tracking(-3)
                             .monospacedDigit()
                             .contentTransition(.numericText(value: Double(wins ?? 0)))
@@ -181,6 +189,7 @@ private struct RivalryHalf: View {
                 }
                 .foregroundStyle(style.ink)
                 .clipped()
+                .background(Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor).ignoresSafeArea(edges: .horizontal))
                 .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle(scale: 0.99))

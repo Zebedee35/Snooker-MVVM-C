@@ -160,7 +160,7 @@ final class HeadToHeadViewController: UIViewController {
     }()
     
     private lazy var matchesCollectionView: UICollectionView = {
-        let layout = UICollectionViewFlowLayout()
+        let layout = ResizingFlowLayout()
         layout.scrollDirection = .vertical
         layout.minimumLineSpacing = 12
         
@@ -269,14 +269,14 @@ final class HeadToHeadViewController: UIViewController {
         NSLayoutConstraint.activate([
             // Close button
             closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            closeButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            closeButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
             closeButton.widthAnchor.constraint(equalToConstant: 30),
             closeButton.heightAnchor.constraint(equalToConstant: 30),
             
             // ScrollView
             scrollView.topAnchor.constraint(equalTo: closeButton.bottomAnchor, constant: 8),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             
             contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
