@@ -149,6 +149,10 @@ struct LiveStageView: View {
         let size = room.size, isTable = room.isTable
         let stage = isTable ? CGSize(width: size.width, height: room.stageHeight(size.height)) : CGSize(width: room.firstSide(size.width), height: size.height)
         let rest = isTable ? size.width : size.width - stage.width
+        // The only match there is, a final say, has its half to itself.
+        let isAlone = model.playing.count + model.others.count == 1
+        let free = (isTable ? size.height - stage.height : size.height) - StageFold.margin
+        let panel = max(FramePanel.height(isRoomy: isTable), isAlone ? free : 0)
         let layout = isTable ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
         return layout {
             DuelCard(duel: match.duel, size: stage, originX: 0, onOpen: { model.openMatch(match.id) }, onPlayer: model.openPlayer, note: match.stake)
@@ -158,7 +162,7 @@ struct LiveStageView: View {
                 VStack(spacing: Self.spacing) {
                     FramePanel(match: match, isFollowed: model.followed.contains(match.id),
                                onFollow: model.canFollow(match) ? { model.toggleFollow(match.id) } : nil, isRoomy: isTable)
-                        .frame(height: FramePanel.height(isRoomy: isTable))
+                        .frame(height: panel)
                         .padding(.top, StageFold.margin)
                     ForEach(model.playing.filter { $0.id != match.id }) { other in
                         DuelCard(duel: other.duel, size: CGSize(width: rest, height: 120), originX: 0, onOpen: { open(other.id) },

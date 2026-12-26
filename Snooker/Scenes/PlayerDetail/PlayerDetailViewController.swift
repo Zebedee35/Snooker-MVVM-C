@@ -198,6 +198,7 @@ final class PlayerDetailViewController: UIViewController {
     
     // MARK: - Properties
     
+    private let contentGuide = SheetContentGuide()
     private let viewModel: PlayerDetailViewModelProtocol
     private var matchSections: [PlayerMatchSection] = []
     private var matchesCollectionViewHeightConstraint: NSLayoutConstraint?
@@ -265,6 +266,7 @@ final class PlayerDetailViewController: UIViewController {
     }
     
     private func setupConstraints() {
+        contentGuide.install(in: self)
         // Height constraint for collection view (will be updated based on content)
         matchesCollectionViewHeightConstraint = matchesCollectionView.heightAnchor.constraint(equalToConstant: 0)
         matchesCollectionViewHeightConstraint?.isActive = true
@@ -272,14 +274,14 @@ final class PlayerDetailViewController: UIViewController {
         NSLayoutConstraint.activate([
             // Close Button
             closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            closeButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+            closeButton.trailingAnchor.constraint(equalTo: contentGuide.trailingAnchor, constant: -16),
             closeButton.widthAnchor.constraint(equalToConstant: 32),
             closeButton.heightAnchor.constraint(equalToConstant: 32),
             
             // ScrollView
             scrollView.topAnchor.constraint(equalTo: closeButton.bottomAnchor, constant: 8),
-            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: contentGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: contentGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             
             // ContentView

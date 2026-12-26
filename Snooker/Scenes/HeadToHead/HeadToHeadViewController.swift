@@ -199,6 +199,7 @@ final class HeadToHeadViewController: UIViewController {
     
     // MARK: - Properties
     
+    private let contentGuide = SheetContentGuide()
     private var viewModel: HeadToHeadViewModelProtocol
     private var matchPresentations: [HeadToHeadMatchPresentation] = []
     private var matchesCollectionViewHeightConstraint: NSLayoutConstraint?
@@ -263,20 +264,21 @@ final class HeadToHeadViewController: UIViewController {
     }
     
     private func setupConstraints() {
+        contentGuide.install(in: self)
         let heightConstraint = matchesCollectionView.heightAnchor.constraint(equalToConstant: 0)
         matchesCollectionViewHeightConstraint = heightConstraint
         
         NSLayoutConstraint.activate([
             // Close button
             closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            closeButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+            closeButton.trailingAnchor.constraint(equalTo: contentGuide.trailingAnchor, constant: -16),
             closeButton.widthAnchor.constraint(equalToConstant: 30),
             closeButton.heightAnchor.constraint(equalToConstant: 30),
             
             // ScrollView
             scrollView.topAnchor.constraint(equalTo: closeButton.bottomAnchor, constant: 8),
-            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: contentGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: contentGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             
             contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
