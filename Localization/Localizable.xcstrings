@@ -265,6 +265,30 @@
         }
       }
     },
+    "announcements.dismissed": {
+      "comment": "Section header above the announcements closed earlier.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismissed announcements"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapatılmış duyurular"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭的公告"
+          }
+        }
+      }
+    },
     "announcements.empty": {
       "comment": "Shown when the user has not dismissed any announcements.",
       "extractionState": "manual",
@@ -3361,6 +3385,54 @@
         }
       }
     },
+    "rivalry.deciders": {
+      "comment": "Head-to-head: matches won in the last possible frame.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deciding frames"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karar frame'leri"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "决胜局"
+          }
+        }
+      }
+    },
+    "rivalry.finals": {
+      "comment": "Head-to-head: finals won against each other.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finals"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finaller"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "决赛"
+          }
+        }
+      }
+    },
     "round.final": {
       "comment": "The last match of a tournament, deciding the winner.",
       "extractionState": "manual",
@@ -4609,6 +4681,30 @@
         }
       }
     },
+    "settings.share_message": {
+      "comment": "Message sent along with the App Store link.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check out Snooker Live Scores app! 🎱"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snooker Live Scores uygulamasına göz at! 🎱"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推荐你试试 Snooker Live Scores！🎱"
+          }
+        }
+      }
+    },
     "settings.sign_in_with_apple": {
       "comment": "Apple requires this exact wording. Please use Apple's own official translation for your language rather than translating it yourself.",
       "extractionState": "manual",
@@ -5541,6 +5637,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "支持这款应用"
+          }
+        }
+      }
+    },
+    "tip_jar.verification_failed": {
+      "comment": "Shown when StoreKit cannot verify a purchase.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't verify your purchase with the App Store."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alma işleminiz App Store'da doğrulanamadı."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法通过 App Store 验证你的购买。"
           }
         }
       }

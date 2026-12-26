@@ -106,7 +106,7 @@ final class TournamentDaysViewModel {
     }
 
     /// These draw lots again after each round, so nobody can be named in advance.
-    private static func redrawsEveryRound(_ name: String) -> Bool {
+    static func redrawsEveryRound(_ name: String) -> Bool {
         let lower = name.lowercased()
         return lower.contains("british open") || lower.contains("shoot out")
     }

@@ -21,7 +21,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     guard let windowScene = (scene as? UIWindowScene) else { return }
     
     // Configure global navigation bar appearance with custom font
-    configureNavigationBarAppearance()
+    Self.configureNavigationBarAppearance()
     
     let window = UIWindow(windowScene: windowScene)
     
@@ -49,7 +49,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     window.overrideUserInterfaceStyle = isDarkMode ? .dark : .unspecified
   }
   
-  private func configureNavigationBarAppearance() {
+  /// Called again when the interface changes: each has its own typeface.
+  static func configureNavigationBarAppearance() {
     // Standard appearance (scrolled state)
     let standardAppearance = UINavigationBarAppearance()
     standardAppearance.configureWithDefaultBackground()

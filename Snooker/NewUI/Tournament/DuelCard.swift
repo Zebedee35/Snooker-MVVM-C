@@ -19,13 +19,19 @@ struct DuelCard: View {
     let onPlayer: (StagePlayer) -> Void
     /// Under the score of a match in play, in place of "Live".
     var note: String?
+    /// Off where a card can rest anywhere on the page, not just in one place.
+    var rolls = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var hasSettled = false
 
     private var isStacked: Bool { size.height > size.width * 0.95 }
     private var isCompact: Bool { !isStacked && size.height < 170 }
+    /// Type grows with cards larger than any iPhone has.
+    private var scale: CGFloat { isCompact ? 1 : Self.scale(width: size.width, height: isStacked ? size.height / 2 : size.height) }
     private var lean: CGFloat { hasSettled || reduceMotion ? CGFloat(duel.lean) : 0 }
+
+    static func scale(width: CGFloat, height: CGFloat) -> CGFloat { min(1.7, max(1, min(width / 440, height / 270))) }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -79,7 +85,7 @@ struct DuelCard: View {
         DuelHalf(
             side: side, isHome: isHome, isStacked: isStacked, isCompact: isCompact,
             ballSide: ballSide * (1 + (isHome ? lean : -lean) * 0.18),
-            hasLost: duel.hasLost(side), edges: originX...(originX + size.width), onPlayer: onPlayer
+            hasLost: duel.hasLost(side), edges: originX...(originX + size.width), scale: scale, canRoll: rolls, onPlayer: onPlayer
         )
     }
 
@@ -91,7 +97,7 @@ struct DuelCard: View {
 
     private var plateCenter: CGPoint {
         if isStacked { return CGPoint(x: size.width / 2, y: size.height / 2 + lean * size.height * 0.12) }
-        return CGPoint(x: size.width / 2 + lean * size.width * 0.13, y: isCompact ? size.height * 0.64 : min(size.height * 0.6, 116))
+        return CGPoint(x: size.width / 2 + lean * size.width * 0.13, y: isCompact ? size.height * 0.64 : min(size.height * 0.6, 116 * scale))
     }
 
     private var plate: some View {
@@ -102,21 +108,21 @@ struct DuelCard: View {
                     Text(verbatim: "–").opacity(0.45)
                     Text(verbatim: "\(duel.away.score)").contentTransition(.numericText(value: Double(duel.away.score)))
                 }
-                .font(.stage(isCompact ? 19 : 30))
+                .font(.stage(isCompact ? 19 : 30 * scale))
                 .monospacedDigit()
             } else {
                 Text(verbatim: duel.date.map { AppDateFormatter.display(AppDateFormatter.Template.time).string(from: $0) } ?? L10n.Common.tbd)
-                    .font(.stage(isCompact ? 14 : 19))
+                    .font(.stage(isCompact ? 14 : 19 * scale))
             }
             switch duel.phase {
             case .live:
                 Text(verbatim: note ?? L10n.MatchStatus.live)
-                    .font(.caption.weight(.bold))
+                    .font((scale > 1.2 ? Font.callout : .caption).weight(.bold))
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .foregroundStyle(note == nil ? AnyShapeStyle(.red) : AnyShapeStyle(.primary))
             case .paused(let label):
-                Text(verbatim: label).font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                Text(verbatim: label).font((scale > 1.2 ? Font.callout : .caption).weight(.bold)).foregroundStyle(.secondary)
             case .upcoming, .finished:
                 EmptyView()
             }
@@ -157,12 +163,14 @@ struct DuelHalf: View {
     let hasLost: Bool
     /// Left and right edge of the card on the page.
     let edges: ClosedRange<CGFloat>
+    var scale: CGFloat = 1
+    var canRoll = true
     let onPlayer: (StagePlayer) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var inset: CGFloat { isCompact ? 14 : 18 }
+    private var inset: CGFloat { isCompact ? 14 : 18 * scale }
     private var style: PlayerStyle { side.player?.style ?? .table }
 
     var body: some View {
@@ -191,7 +199,7 @@ struct DuelHalf: View {
             // The edge the ball rests against; however far it is from there, it has rolled.
             let isTrailing = isStacked == isHome
             let rest = isTrailing ? edges.upperBound - inset : edges.lowerBound + inset
-            let rolls = !reduceMotion
+            let rolls = canRoll && !reduceMotion
             PlayerBall(player: player)
                 .saturation(hasLost ? 0.15 : 1)
                 // Without a photo the ball has the colour of the half it lies on.
@@ -216,16 +224,16 @@ struct DuelHalf: View {
         VStack(alignment: isHome ? .leading : .trailing, spacing: 0) {
             if let player = side.player {
                 if !isCompact, !player.givenName.isEmpty {
-                    Text(verbatim: player.givenName).font(.callout.weight(.semibold))
+                    Text(verbatim: player.givenName).font((scale > 1.2 ? Font.title2 : .callout).weight(.semibold))
                 }
-                Text(verbatim: player.familyName).font(.stage(isCompact ? 17 : isStacked ? 40 : 27)).tracking(-0.4)
+                Text(verbatim: player.familyName).font(.stage(isCompact ? 17 : (isStacked ? 40 : 27) * scale)).tracking(-0.4)
             } else if side.candidates.count == 2, !isCompact {
-                ForEach(side.candidates, id: \.id) { Text(verbatim: $0.familyName).font(.stage(18)) }
+                ForEach(side.candidates, id: \.id) { Text(verbatim: $0.familyName).font(.stage(18 * scale)) }
             } else {
                 Text(verbatim: side.candidates.isEmpty ? L10n.Common.tbd
                     : side.candidates.count == 2 ? side.candidates.map(\.familyName).joined(separator: " / ")
                     : L10n.Draw.candidates(side.candidates.count))
-                    .font(.stage(isCompact ? 15 : 22))
+                    .font(.stage(isCompact ? 15 : 22 * scale))
             }
         }
         .lineLimit(1)
@@ -257,11 +265,13 @@ private struct CandidateBalls: View {
             } else {
                 Canvas { context, size in
                     let hub = CGPoint(x: size.width / 2, y: size.height / 2), slice = 2 * Double.pi / Double(players.count)
+                    // Two names read left to right, so their halves do too.
+                    let start = players.count == 2 ? Double.pi / 2 : -.pi / 2
                     for (index, player) in players.enumerated() {
                         var path = Path()
                         path.move(to: hub)
-                        path.addArc(center: hub, radius: size.width / 2, startAngle: .radians(Double(index) * slice - .pi / 2),
-                                    endAngle: .radians(Double(index + 1) * slice - .pi / 2), clockwise: false)
+                        path.addArc(center: hub, radius: size.width / 2, startAngle: .radians(Double(index) * slice + start),
+                                    endAngle: .radians(Double(index + 1) * slice + start), clockwise: false)
                         context.fill(path, with: .color(player.style.color))
                     }
                 }

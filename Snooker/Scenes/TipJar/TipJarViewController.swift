@@ -93,6 +93,11 @@ final class TipJarViewController: UIViewController {
         let frameGuide = scrollView.frameLayoutGuide
         let contentGuide = scrollView.contentLayoutGuide
 
+        // As wide as the screen allows, but no wider than reads well on an iPad.
+        let width = contentStack.widthAnchor.constraint(equalTo: frameGuide.widthAnchor, constant: -40)
+        // Only the cap may win over this, never the length of a text.
+        width.priority = .required - 1
+
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -100,10 +105,11 @@ final class TipJarViewController: UIViewController {
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
             contentStack.topAnchor.constraint(equalTo: contentGuide.topAnchor, constant: 24),
-            contentStack.leadingAnchor.constraint(equalTo: contentGuide.leadingAnchor, constant: 20),
-            contentStack.trailingAnchor.constraint(equalTo: contentGuide.trailingAnchor, constant: -20),
+            contentStack.centerXAnchor.constraint(equalTo: contentGuide.centerXAnchor),
+            contentGuide.widthAnchor.constraint(equalTo: frameGuide.widthAnchor),
             contentStack.bottomAnchor.constraint(equalTo: contentGuide.bottomAnchor, constant: -32),
-            contentStack.widthAnchor.constraint(equalTo: frameGuide.widthAnchor, constant: -40)
+            contentStack.widthAnchor.constraint(lessThanOrEqualToConstant: 600),
+            width
         ])
     }
 
@@ -350,6 +356,7 @@ final class TipJarViewController: UIViewController {
         separator.text = "·"
         separator.font = AppFont.regular(size: 13)
         separator.textColor = .secondaryLabel
+        separator.setContentHuggingPriority(.required, for: .horizontal)
 
         let row = UIStackView(arrangedSubviews: [
             linkButton(L10n.TipJar.termsLink, url: Links.terms),

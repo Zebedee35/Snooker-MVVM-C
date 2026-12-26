@@ -10,6 +10,7 @@ final class MatchStoryController: UIHostingController<MatchStoryView> {
 
     private let model: MatchStoryModel
     private let onHeadToHead: () -> Void
+    private var hasAppeared = false
 
     init(match: MatchDetailPresentation, onHome: @escaping () -> Void, onAway: @escaping () -> Void, onHeadToHead: @escaping () -> Void) {
         let model = MatchStoryModel(match: match)
@@ -36,6 +37,12 @@ final class MatchStoryController: UIHostingController<MatchStoryView> {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(false, animated: animated)
         model.startFollowing()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if !hasAppeared { redrawBarButtonsOnPad() }
+        hasAppeared = true
     }
 
     override func viewWillDisappear(_ animated: Bool) {

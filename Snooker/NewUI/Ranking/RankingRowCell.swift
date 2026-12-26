@@ -27,6 +27,9 @@ final class RankingRowCell: UICollectionViewCell {
     var heights: ClosedRange<CGFloat> = 38...100
     var textScale: CGFloat = 1 { didSet { if textScale != oldValue { applyFonts() } } }
 
+    /// Larger faces in the taller rows of a wide window.
+    var faceScale: CGFloat = 1 { didSet { if faceScale != oldValue { setNeedsLayout() } } }
+
     private let bar = UIView()
     private let rankOnBar = UILabel()
     private let rank = UILabel()
@@ -151,7 +154,7 @@ final class RankingRowCell: UICollectionViewCell {
 
         // The name goes inside the bar when the resting row has room for it there.
         let natural = name.sizeThatFits(CGSize(width: CGFloat.greatestFiniteMagnitude, height: size.height))
-        let restingScale: CGFloat = 0.62, restingFace: CGFloat = 30
+        let restingScale: CGFloat = 0.62, restingFace = 30 * faceScale
         let isInside = share * (size.width - 16) >= nameStart + natural.width * restingScale + restingFace + 18
         var scale = restingScale + (1 - restingScale) * focus
         let side: CGFloat, faceX: CGFloat, nameX: CGFloat, ink: UIColor
@@ -159,14 +162,14 @@ final class RankingRowCell: UICollectionViewCell {
             let free = share * (size.width - 16) - nameStart - 16
             // Text and face share the bar; the face gives way first, down to a size
             // that still clears the line below it.
-            let open = min(82, max(44, free - max(natural.width, gap.intrinsicContentSize.width)))
+            let open = min(82 * faceScale, max(44, free - max(natural.width, gap.intrinsicContentSize.width)))
             side = restingFace + (open - restingFace) * focus
             scale = min(scale, max(0.4, (free - side) / natural.width))
             faceX = width - side - 4 - 4 * focus
             nameX = nameStart
             ink = style.uiInk
         } else {
-            side = restingFace + 34 * focus
+            side = restingFace + 34 * faceScale * focus
             faceX = max(nameStart - 2, width - side - 3)
             nameX = faceX + side + 10
             scale = min(scale, max(0.4, (size.width - nameX - 12) / natural.width))

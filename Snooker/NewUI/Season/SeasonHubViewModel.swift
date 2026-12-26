@@ -162,7 +162,7 @@ final class SeasonHubViewModel {
             && !lower.contains("q school") && !lower.contains("q-school")
     }
 
-    private static func makeEvent(_ tournament: TournamentDTO) -> SeasonEvent? {
+    static func makeEvent(_ tournament: TournamentDTO) -> SeasonEvent? {
         let parser = AppDateFormatter.parser("yyyy-MM-dd")
         guard let start = parser.date(from: tournament.startDate),
               let end = parser.date(from: tournament.endDate), start <= end else { return nil }
@@ -174,7 +174,8 @@ final class SeasonHubViewModel {
             final != nil || calendar.startOfDay(for: end) < today ? .finished
             : calendar.startOfDay(for: start) <= today ? .playing : .upcoming
 
-        let names = names(for: tournament.name)
+        // A qualifying week must not pass for the event itself.
+        let names = !TournamentClassifier.isQualifier(tournament.name) ? names(for: tournament.name) : (full: tournament.name, short: tournament.name)
         let short = AppDateFormatter.display(AppDateFormatter.Template.dayShortMonth)
         return SeasonEvent(
             id: tournament.id,

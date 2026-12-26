@@ -103,6 +103,7 @@ final class AppCoordinator: Coordinator {
   /// switch the user just flipped is seen to finish moving.
   @objc private func handleInterfaceStyleChanged() {
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+      SceneDelegate.configureNavigationBarAppearance()
       self?.rebuildTabBar()
     }
   }

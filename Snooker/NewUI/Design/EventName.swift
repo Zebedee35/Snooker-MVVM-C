@@ -12,6 +12,11 @@ enum EventName {
     static func names(for name: String) -> (full: String, short: String) {
         let lower = name.lowercased()
         if let known = knownEvents.first(where: { lower.contains($0.full.lowercased()) }) { return known }
+        // Played in many groups, each an event of its own.
+        if lower.contains("championship league") {
+            let group = name.firstMatch(of: /\(([^)]+)\)/).map { " · \($0.1)" } ?? ""
+            return ("Championship League\(group)", "Championship League\(group)")
+        }
         let plain = name.replacing(/\s+20\d\d$/, with: "")
         return (plain, plain)
     }

@@ -8,7 +8,6 @@ import UIKit
 
 final class SeasonHubCoordinator: Coordinator {
     private weak var navigationController: UINavigationController?
-    private var pushed: Coordinator?
 
     init(navigationController: UINavigationController) {
         self.navigationController = navigationController
@@ -19,7 +18,7 @@ final class SeasonHubCoordinator: Coordinator {
         let view = SeasonHubView(
             viewModel: viewModel,
             onOpenEvent: { [weak self] in self?.openTournament(id: $0) },
-            onOpenAll: { [weak self] in self?.openAllEvents() }
+            onOpenAll: { [weak self] in self?.openAllEvents(of: viewModel.season) }
         )
         navigationController?.setViewControllers([SeasonHubController(rootView: view, viewModel: viewModel)], animated: false)
     }
@@ -29,16 +28,8 @@ final class SeasonHubCoordinator: Coordinator {
         TournamentDaysCoordinator(navigationController: navigationController).push(tournamentID: id)
     }
 
-    // The full list is still the classic screen.
-    private func openAllEvents() {
-        guard let navigationController else { return }
-        let viewController = SeasonListBuilder.make()
-        viewController.navigationItem.largeTitleDisplayMode = .never
-        let coordinator = SeasonListCoordinator(navigationController: navigationController)
-        coordinator.mainViewController = viewController
-        viewController.coordinator = coordinator
-        pushed = coordinator
-        navigationController.pushViewController(viewController, animated: true)
+    private func openAllEvents(of season: SeasonsDTO?) {
+        navigationController?.pushViewController(SeasonEventsController(season: season) { [weak self] in self?.openTournament(id: $0) }, animated: true)
     }
 }
 

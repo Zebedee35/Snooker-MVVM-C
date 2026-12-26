@@ -20,6 +20,7 @@ final class DrawPathView: UIView {
     private var steps: [DrawStepView] = []
     /// Rounds before the ring starts; the replay leaves these visible.
     private var leading = 0
+    private var showAgain: (() -> Void)?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -50,6 +51,7 @@ final class DrawPathView: UIView {
 
         top = nameButton.topAnchor.constraint(equalTo: topAnchor, constant: 14)
         let content = scrollView.contentLayoutGuide, frame = scrollView.frameLayoutGuide
+        fillsHeight = stack.heightAnchor.constraint(equalTo: frame.heightAnchor)
         NSLayoutConstraint.activate([
             top,
             nameButton.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
@@ -66,7 +68,7 @@ final class DrawPathView: UIView {
             stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
             stack.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 14),
             stack.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -14),
-            stack.heightAnchor.constraint(equalTo: frame.heightAnchor)
+            fillsHeight
         ])
     }
 
@@ -74,6 +76,9 @@ final class DrawPathView: UIView {
 
     func show(_ player: StagePlayer, outcome: String, steps newSteps: [Draw.Step], leading: Int, columns: Int, animated: Bool) {
         self.leading = leading
+        showAgain = { [weak self] in
+            self?.show(player, outcome: outcome, steps: newSteps, leading: leading, columns: columns, animated: false)
+        }
         let ink = player.style.uiInk
 
         var configuration = UIButton.Configuration.plain()
@@ -96,7 +101,7 @@ final class DrawPathView: UIView {
         // Short paths keep the column width of a full one, so nothing jumps.
         let visible = max(newSteps.count, columns)
         while steps.count < visible {
-            let view = DrawStepView()
+            let view = DrawStepView(isRow: isTall)
             view.onTap = { [weak self] in self?.onMatch?($0) }
             steps.append(view)
             stack.addArrangedSubview(view)
@@ -113,6 +118,7 @@ final class DrawPathView: UIView {
             self.backgroundColor = player.style.uiColor
         }
         layoutIfNeeded()
+        guard !isTall else { return scrollView.contentOffset = .zero }
         let end = max(0, scrollView.contentSize.width - scrollView.bounds.width)
         scrollView.contentOffset.x = min(end, CGFloat(max(0, newSteps.count - columns)) * (columnWidth + stack.spacing))
     }
@@ -136,7 +142,24 @@ final class DrawPathView: UIView {
         return 14 + max(44, text) + outcomeLabel.intrinsicContentSize.height + 16 + row + 12
     }
 
+    /// With a tall panel the rounds stand below each other, one large row each.
+    var isTall = false {
+        didSet {
+            guard isTall != oldValue else { return }
+            stack.axis = isTall ? .vertical : .horizontal
+            stack.alignment = isTall ? .fill : .top
+            fillsHeight.isActive = !isTall
+            scrollView.contentOffset = .zero
+            // Columns and rows are built differently, so the rounds are made anew.
+            steps.forEach { $0.removeFromSuperview() }
+            steps = []
+            showAgain?()
+        }
+    }
+
     private var top: NSLayoutConstraint!
+    private var fillsHeight: NSLayoutConstraint!
+    private lazy var rowsHeight = stack.heightAnchor.constraint(equalToConstant: 0)
     private var columnCount = 1
     private lazy var widthConstraint = stack.widthAnchor.constraint(equalToConstant: 0)
     private var columnWidth: CGFloat {
@@ -145,7 +168,12 @@ final class DrawPathView: UIView {
     }
 
     override func layoutSubviews() {
-        let width = columnWidth * CGFloat(columnCount) + stack.spacing * CGFloat(columnCount - 1)
+        let width = isTall ? bounds.width - 28 : columnWidth * CGFloat(columnCount) + stack.spacing * CGFloat(columnCount - 1)
+        if isTall {
+            let row = min(116, max(76, (bounds.height - scrollView.frame.minY - 24) / CGFloat(columnCount)))
+            rowsHeight.constant = row * CGFloat(columnCount)
+        }
+        rowsHeight.isActive = isTall
         if widthConstraint.constant != width { widthConstraint.constant = width }
         widthConstraint.isActive = bounds.width > 0
         super.layoutSubviews()
@@ -162,37 +190,48 @@ private final class DrawStepView: UIControl {
     private let ball = DrawBallView()
     private let resultLabel = UILabel()
     private let nameLabel = UILabel()
+    private let stack = UIStackView()
     private var match: MatchDTO?
 
-    init() {
+    /// A narrow column, or side by side in a wide row of its own.
+    init(isRow: Bool) {
         super.init(frame: .zero)
-        let caption = UIFontMetrics(forTextStyle: .caption1).scaledFont(for: .systemFont(ofSize: 13, weight: .semibold))
-        for label in [roundLabel, nameLabel] {
-            label.font = caption
-            label.numberOfLines = 2
-        }
-        roundLabel.numberOfLines = 1
-        resultLabel.font = .stage(19, relativeTo: .callout)
+        let caption = UIFontMetrics(forTextStyle: .caption1).scaledFont(for: .systemFont(ofSize: isRow ? 15 : 13, weight: .semibold))
+        roundLabel.font = caption
+        nameLabel.font = isRow ? .stage(22, relativeTo: .title3) : caption
+        nameLabel.numberOfLines = isRow ? 1 : 2
+        resultLabel.font = isRow ? .stage(30, relativeTo: .title1) : .stage(19, relativeTo: .callout)
         for label in [roundLabel, resultLabel, nameLabel] {
-            label.textAlignment = .center
+            label.textAlignment = isRow ? .natural : .center
             label.adjustsFontForContentSizeCategory = true
             label.adjustsFontSizeToFitWidth = true
             label.minimumScaleFactor = 0.6
         }
-        let stack = UIStackView(arrangedSubviews: [roundLabel, ball, resultLabel, nameLabel])
-        stack.axis = .vertical
+        if isRow {
+            let words = UIStackView(arrangedSubviews: [roundLabel, nameLabel])
+            words.axis = .vertical
+            words.spacing = 2
+            [ball, words, resultLabel].forEach(stack.addArrangedSubview)
+            stack.spacing = 16
+            resultLabel.setContentHuggingPriority(.required, for: .horizontal)
+            resultLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+        } else {
+            [roundLabel, ball, resultLabel, nameLabel].forEach(stack.addArrangedSubview)
+            stack.axis = .vertical
+            stack.spacing = 6
+        }
         stack.alignment = .center
-        stack.spacing = 6
         stack.isUserInteractionEnabled = false
         stack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(stack)
+        let side: CGFloat = isRow ? 68 : 48
         NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: topAnchor),
-            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 1),
-            stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -1),
+            isRow ? stack.centerYAnchor.constraint(equalTo: centerYAnchor) : stack.topAnchor.constraint(equalTo: topAnchor),
+            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: isRow ? 6 : 1),
+            stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: isRow ? -10 : -1),
             stack.bottomAnchor.constraint(lessThanOrEqualTo: bottomAnchor),
-            ball.widthAnchor.constraint(equalToConstant: 48),
-            ball.heightAnchor.constraint(equalToConstant: 48),
+            ball.widthAnchor.constraint(equalToConstant: side),
+            ball.heightAnchor.constraint(equalToConstant: side),
             roundLabel.widthAnchor.constraint(lessThanOrEqualTo: stack.widthAnchor),
             resultLabel.widthAnchor.constraint(lessThanOrEqualTo: stack.widthAnchor),
             nameLabel.widthAnchor.constraint(lessThanOrEqualTo: stack.widthAnchor)
@@ -261,7 +300,6 @@ private final class DrawBallView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         clipsToBounds = true
-        layer.cornerRadius = 24
         isOpaque = false
         contentMode = .redraw
         backgroundColor = .clear
@@ -272,6 +310,11 @@ private final class DrawBallView: UIView {
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        layer.cornerRadius = bounds.width / 2
+    }
 
     private func update() {
         task?.cancel()

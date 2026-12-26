@@ -126,7 +126,7 @@ enum TipStoreError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .failedVerification:
-            return "We couldn't verify your purchase with the App Store."
+            return L10n.TipJar.verificationFailed
         }
     }
 }

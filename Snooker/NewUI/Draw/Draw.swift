@@ -119,13 +119,36 @@ extension Draw {
     func contenders(for matchID: String) -> (home: [StagePlayer], away: [StagePlayer])? {
         for (level, round) in rounds.enumerated() {
             guard let index = round.nodes.firstIndex(where: { $0.match?.id == matchID }) else { continue }
-            let half = 1 << level, start = index * half * 2
-            func alive(_ range: Range<Int>) -> [StagePlayer] {
-                range.filter { isAlive($0, before: level) }.compactMap { seats[$0] }
-            }
-            return (alive(start..<start + half), alive(start + half..<start + half * 2))
+            return contenders(level: level, index: index)
         }
         return nil
+    }
+
+    private func contenders(level: Int, index: Int) -> (home: [StagePlayer], away: [StagePlayer]) {
+        let half = 1 << level, start = index * half * 2
+        func alive(_ range: Range<Int>) -> [StagePlayer] {
+            range.filter { isAlive($0, before: level) }.compactMap { seats[$0] }
+        }
+        return (alive(start..<start + half), alive(start + half..<start + half * 2))
+    }
+
+    /// Every round with its matches in draw order, those before the ring included.
+    /// `namesContenders` is off for events that draw lots after each round.
+    func allRounds(namesContenders: Bool) -> [DuelGroup] {
+        let played = earlier.map { round in
+            DuelGroup(id: round.name, bestOf: round.matches.lazy.compactMap(\.numberOfFrames).first, duels: round.matches.map { Duel(match: $0) })
+        }
+        return played + rounds.enumerated().map { level, round in
+            let duels = round.nodes.enumerated().map { index, node in
+                if let match = node.match { return Duel(match: match, draw: namesContenders ? self : nil) }
+                let open = namesContenders ? contenders(level: level, index: index) : (home: [], away: [])
+                func side(_ players: [StagePlayer]) -> DuelSide {
+                    DuelSide(player: players.count == 1 ? players[0] : nil, candidates: players, score: 0)
+                }
+                return Duel(id: "\(round.name)-\(index)", date: nil, phase: .upcoming, home: side(open.home), away: side(open.away), lean: 0)
+            }
+            return DuelGroup(id: round.name, bestOf: round.nodes.lazy.compactMap { $0.match?.numberOfFrames }.first, duels: duels)
+        }
     }
 
     private static func step(_ match: MatchDTO, for player: String, round: String) -> Step {

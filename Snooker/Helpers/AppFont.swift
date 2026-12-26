@@ -27,31 +27,38 @@ enum AppFont {
     // MARK: - Font Methods
     
     static func thin(size: CGFloat) -> UIFont {
-        UIFont(name: FontName.thin.rawValue, size: size) ?? .systemFont(ofSize: size, weight: .thin)
+        font(.thin, size: size, weight: .thin)
     }
     
     static func ultraLight(size: CGFloat) -> UIFont {
-        UIFont(name: FontName.ultraLight.rawValue, size: size) ?? .systemFont(ofSize: size, weight: .ultraLight)
+        font(.ultraLight, size: size, weight: .ultraLight)
     }
     
     static func light(size: CGFloat) -> UIFont {
-        UIFont(name: FontName.light.rawValue, size: size) ?? .systemFont(ofSize: size, weight: .light)
+        font(.light, size: size, weight: .light)
     }
     
     static func regular(size: CGFloat) -> UIFont {
-        UIFont(name: FontName.regular.rawValue, size: size) ?? .systemFont(ofSize: size, weight: .regular)
+        font(.regular, size: size, weight: .regular)
     }
     
     static func medium(size: CGFloat) -> UIFont {
-        UIFont(name: FontName.medium.rawValue, size: size) ?? .systemFont(ofSize: size, weight: .medium)
+        font(.medium, size: size, weight: .medium)
     }
     
     static func semiBold(size: CGFloat) -> UIFont {
-        UIFont(name: FontName.semiBold.rawValue, size: size) ?? .systemFont(ofSize: size, weight: .semibold)
+        font(.semiBold, size: size, weight: .semibold)
     }
     
     static func bold(size: CGFloat) -> UIFont {
-        UIFont(name: FontName.bold.rawValue, size: size) ?? .systemFont(ofSize: size, weight: .bold)
+        font(.bold, size: size, weight: .bold)
+    }
+
+    /// The new interface is set in the system's typeface, also on the screens
+    /// it shares with the classic one.
+    private static func font(_ name: FontName, size: CGFloat, weight: UIFont.Weight) -> UIFont {
+        let classic = InterfaceStyle.usesClassic ? UIFont(name: name.rawValue, size: size) : nil
+        return classic ?? .systemFont(ofSize: size, weight: weight)
     }
     
     // MARK: - Debug Helper

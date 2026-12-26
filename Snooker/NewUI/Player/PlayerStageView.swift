@@ -57,18 +57,41 @@ private struct PlayerPage: View {
 
     private var style: PlayerStyle { page.player.style }
     private var background: Color { Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor) }
+    private var room: StageRoom { StageRoom(size) }
+    /// How wide the text runs.
+    private var column: CGFloat { room.isWide ? min(640, size.width * 0.52) : min(size.width, room.pick(640, roomy: 720)) }
 
     var body: some View {
-        ScrollView(.vertical) {
-            // Lazy, so that swiping to a player only has to build what is on screen.
-            LazyVStack(alignment: .leading, spacing: 36) {
-                hero
-                form
-                years
+        Group {
+            if room.isWide {
+                // The player stays on stage while their results scroll beside them.
+                HStack(spacing: 0) {
+                    hero(in: CGSize(width: size.width - column - 24, height: size.height))
+                        .frame(width: size.width - column - 24, height: size.height)
+                    ScrollView(.vertical) {
+                        LazyVStack(alignment: .leading, spacing: 44) {
+                            form
+                            years
+                        }
+                        .frame(width: column, alignment: .leading)
+                        .padding(.top, insets.top + 24)
+                        .padding(.bottom, insets.bottom + 32)
+                    }
+                    .frame(width: column + 24, alignment: .leading)
+                }
+            } else {
+                ScrollView(.vertical) {
+                    // Lazy, so that swiping to a player only has to build what is on screen.
+                    LazyVStack(alignment: .leading, spacing: 36) {
+                        hero(in: size)
+                        form
+                        years
+                    }
+                    .frame(maxWidth: column, alignment: .leading)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, insets.bottom + 32)
+                }
             }
-            .frame(maxWidth: 640, alignment: .leading)
-            .frame(maxWidth: .infinity)
-            .padding(.bottom, insets.bottom + 32)
         }
         .scrollIndicators(.hidden)
         .foregroundStyle(style.ink)
@@ -78,8 +101,8 @@ private struct PlayerPage: View {
 
     // MARK: Hero
 
-    private var hero: some View {
-        let ball = min(size.width * 0.76, size.height * 0.36, 420)
+    private func hero(in size: CGSize) -> some View {
+        let ball = min(size.width * 0.76, size.height * (room.isWide ? 0.42 : 0.36), room.pick(420, roomy: 480))
         return VStack(alignment: .leading, spacing: 0) {
             ZStack {
                 if let rank = page.details.rank {
@@ -94,11 +117,11 @@ private struct PlayerPage: View {
                 PlayerBall(player: page.player)
                     .overlay { Circle().strokeBorder(style.ink.opacity(0.3), lineWidth: 2.5) }
                     .frame(width: ball, height: ball)
-                    .visualEffect { [reduceMotion] content, proxy in
+                    .visualEffect { [reduceMotion, rest = room.isWide ? size.width / 2 : nil] content, proxy in
                         // Rolls exactly as far as it travels across the screen.
-                        let left = proxy.frame(in: .scrollView(axis: .horizontal)).midX
+                        let middle = proxy.frame(in: .scrollView(axis: .horizontal)).midX
                         let room = proxy.bounds(of: .scrollView(axis: .horizontal))?.width ?? 0
-                        let travelled = room > 0 && !reduceMotion ? left - room / 2 : 0
+                        let travelled = room > 0 && !reduceMotion ? middle - (rest ?? room / 2) : 0
                         return content.rotationEffect(.radians(travelled * 2 / max(1, proxy.size.width)))
                     }
                     .padding(.top, ball * 0.3)
@@ -108,14 +131,14 @@ private struct PlayerPage: View {
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: page.player.givenName).font(.title2.weight(.medium))
+                Text(verbatim: page.player.givenName).font(room.pick(Font.title2, roomy: .title).weight(.medium))
                 Text(verbatim: page.player.familyName)
-                    .font(.stage(62, weight: .black))
+                    .font(.stage(room.pick(62, roomy: 84), weight: .black))
                     .tracking(-2)
                     .lineLimit(1)
                     .minimumScaleFactor(0.4)
                 Text(verbatim: facts)
-                    .font(.callout.weight(.semibold))
+                    .font(room.pick(Font.callout, roomy: .title3).weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 8)
             }
@@ -168,7 +191,7 @@ private struct PlayerPage: View {
             VStack(alignment: .leading, spacing: 22) {
                 heading(form.played == 0 && form.runs.isEmpty ? L10n.Player.noRecentMatches
                     : form.played < 3 ? L10n.Player.recentMatches : L10n.PlayerStage.form(form.wins, form.played))
-                ForEach(form.runs) { RunRow(run: $0, ink: style.ink, width: min(size.width, 640) - 44, onMatch: onMatch) }
+                ForEach(form.runs) { RunRow(run: $0, ink: style.ink, width: column - 44, largest: room.pick(62, roomy: 84), onMatch: onMatch) }
             }
             .padding(.horizontal, 22)
             .transition(.opacity)
@@ -193,7 +216,7 @@ private struct PlayerPage: View {
 
     private func heading(_ text: String) -> some View {
         Text(verbatim: text)
-            .font(.stage(22))
+            .font(.stage(room.pick(22, roomy: 30)))
             .tracking(-0.4)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
@@ -231,13 +254,15 @@ private struct RunRow: View {
     let run: PlayerRun
     let ink: Color
     let width: CGFloat
+    /// The most room one opponent takes.
+    let largest: CGFloat
     let onMatch: (PlayerMatchDTO) -> Void
 
     var body: some View {
-        let slot = min(62, width / CGFloat(max(1, run.stops.count)))
+        let slot = min(largest, width / CGFloat(max(1, run.stops.count)))
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(verbatim: run.tournament).font(.headline.weight(.bold))
+                Text(verbatim: run.tournament).font((largest > 62 ? Font.title3 : .headline).weight(.bold))
                 Spacer(minLength: 8)
                 Text(verbatim: run.date).font(.footnote.weight(.semibold)).opacity(0.8)
             }
@@ -245,7 +270,7 @@ private struct RunRow: View {
             .minimumScaleFactor(0.8)
             HStack(alignment: .top, spacing: 0) {
                 ForEach(run.stops) { stop in
-                    Button { onMatch(stop.match) } label: { face(stop, side: min(50, slot - 6)).frame(width: slot, alignment: .leading) }
+                    Button { onMatch(stop.match) } label: { face(stop, side: min(largest - 12, slot - 6)).frame(width: slot, alignment: .leading) }
                         .buttonStyle(PressStyle(scale: 0.92))
                         .accessibilityLabel(Text(verbatim: spoken(stop)))
                 }
@@ -270,10 +295,10 @@ private struct RunRow: View {
             }
             if stop.isPlayed {
                 Text(verbatim: "\(stop.own)–\(stop.theirs)")
-                    .font(.footnote.weight(stop.hasWon == true ? .heavy : .medium))
+                    .font((side > 60 ? Font.callout : .footnote).weight(stop.hasWon == true ? .heavy : .medium))
                     .monospacedDigit()
             }
-            Text(verbatim: stop.opponent?.familyName ?? L10n.Common.tbd).font(.caption2.weight(.medium))
+            Text(verbatim: stop.opponent?.familyName ?? L10n.Common.tbd).font((side > 60 ? Font.footnote : .caption2).weight(.medium))
         }
         .lineLimit(1)
         .minimumScaleFactor(0.6)

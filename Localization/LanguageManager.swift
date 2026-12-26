@@ -146,12 +146,14 @@ nonisolated final class LanguageManager: @unchecked Sendable {
             lock.unlock()
             return
         }
+        // First, because `.system` resolves through `Locale.preferredLanguages`,
+        // which answers with our own mirrored choice for as long as it is there.
+        applyToAppleLanguages(newSelection)
         storedSelection = newSelection
         resolvedBundle = Self.resolveBundle(for: Self.resolveCode(for: newSelection))
         lock.unlock()
 
         defaults.set(newSelection.storedValue, forKey: Keys.selection)
-        applyToAppleLanguages(newSelection)
 
         // Observers rebuild UIKit view hierarchies, so deliver on the main
         // queue regardless of where the change was made from (cloud sync

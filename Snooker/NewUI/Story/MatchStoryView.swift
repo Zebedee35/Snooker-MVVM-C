@@ -21,21 +21,30 @@ struct MatchStoryView: View {
             let top = proxy.safeAreaInsets.top
             let height = proxy.size.height + top
             // Long matches need the room more than the faces do.
-            let ball = min(proxy.size.width * 0.41, height * (model.rows.count > 13 ? 0.16 : 0.2))
-            VStack(spacing: 0) {
-                stage(width: proxy.size.width, top: top, ball: ball)
-                sentence
-                    .padding(.top, 40)
-                    .padding(.horizontal, 20)
-                content
-                    .frame(maxWidth: 640, maxHeight: .infinity)
-                    .padding(.horizontal, 12)
-                    .padding(.top, 8)
-                footer
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 8)
+            let room = StageRoom(CGSize(width: proxy.size.width, height: height))
+            let stageWidth = room.isWide ? proxy.size.width * 0.5 : proxy.size.width
+            let ball = room.isWide ? min(stageWidth / 2 - 40, height * 0.42)
+                : min(proxy.size.width * 0.41, height * (model.rows.count > 13 ? 0.16 : room.pick(0.2, roomy: 0.24)))
+            // Beside each other on a wide window; one layout type, so a turn moves the same views.
+            let layout = room.isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+            layout {
+                stage(width: stageWidth, height: room.isWide ? height + proxy.safeAreaInsets.bottom : top + 40 + ball + 12, top: top, ball: ball, room: room)
+                VStack(spacing: 0) {
+                    sentence(isRoomy: room.isRoomy)
+                        .padding(.top, room.isWide ? top + 12 : 40)
+                        .padding(.horizontal, 20)
+                    content(isRoomy: room.isRoomy)
+                        .frame(maxWidth: room.pick(640, roomy: 760), maxHeight: .infinity)
+                        .padding(.horizontal, room.pick(12, roomy: 24))
+                        .padding(.top, room.pick(8, roomy: 16))
+                    footer
+                        .padding(.horizontal, room.pick(20, roomy: 28))
+                        .padding(.vertical, 8)
+                        .padding(.bottom, room.isWide ? proxy.safeAreaInsets.bottom : 0)
+                }
             }
-            .ignoresSafeArea(edges: .top)
+            .frame(width: proxy.size.width, height: room.isWide ? height + proxy.safeAreaInsets.bottom : height)
+            .ignoresSafeArea(edges: room.isWide ? .vertical : .top)
         }
         .background(Color(.systemBackground))
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -45,16 +54,18 @@ struct MatchStoryView: View {
 
     // MARK: Faces and score
 
-    private func stage(width: CGFloat, top: CGFloat, ball: CGFloat) -> some View {
-        let height = top + 40 + ball + 12
+    private func stage(width: CGFloat, height: CGFloat, top: CGFloat, ball: CGFloat, room: StageRoom) -> some View {
         let lean = reduceMotion ? 0 : CGFloat(model.momentum)
         return HStack(spacing: 3) {
-            StoryHalf(player: model.home, isHome: true, ball: ball, scale: 0.86 + lean * 0.14, top: top, onTap: onHome)
-            StoryHalf(player: model.away, isHome: false, ball: ball, scale: 0.86 - lean * 0.14, top: top, onTap: onAway)
+            StoryHalf(player: model.home, isHome: true, ball: ball, scale: 0.86 + lean * 0.14, top: top, room: room, onTap: onHome)
+            StoryHalf(player: model.away, isHome: false, ball: ball, scale: 0.86 - lean * 0.14, top: top, room: room, onTap: onAway)
         }
         .frame(width: width, height: height)
         .animation(.spring(response: 0.45, dampingFraction: 0.6), value: model.reached)
-        .overlay(alignment: .bottom) { plate.offset(y: 32).allowsHitTesting(false) }
+        .overlay(alignment: room.isWide ? .center : .bottom) {
+            // Below the faces when they have the whole height, on the edge otherwise.
+            plate.scaleEffect(room.pick(1, roomy: 1.35)).offset(y: room.isWide ? ball / 2 + 72 : 32).allowsHitTesting(false)
+        }
         .zIndex(1)
     }
 
@@ -106,21 +117,21 @@ struct MatchStoryView: View {
 
     // MARK: Sentence
 
-    private var sentence: some View {
+    private func sentence(isRoomy: Bool) -> some View {
         VStack(spacing: 4) {
             Text(verbatim: model.title)
-                .font(.stage(22))
+                .font(.stage(isRoomy ? 32 : 22))
                 .tracking(-0.4)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
-                .frame(height: 58)
+                .frame(height: isRoomy ? 84 : 58)
                 .id(model.title)
                 .transition(.opacity)
                 .accessibilityAddTraits(.isHeader)
             Text(verbatim: model.detail)
-                .font(.subheadline.weight(.medium))
+                .font((isRoomy ? Font.title3 : .subheadline).weight(.medium))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -134,9 +145,9 @@ struct MatchStoryView: View {
 
     // MARK: Rows
 
-    @ViewBuilder private var content: some View {
+    @ViewBuilder private func content(isRoomy: Bool) -> some View {
         if !model.rows.isEmpty {
-            StoryRows(model: model)
+            StoryRows(model: model, tallest: isRoomy ? 54 : 40)
         } else if model.hasFailed {
             VStack(spacing: 12) {
                 Text(L10n.Common.genericError).foregroundStyle(.secondary)
@@ -191,6 +202,7 @@ private struct StoryHalf: View {
     let ball: CGFloat
     let scale: CGFloat
     let top: CGFloat
+    let room: StageRoom
     let onTap: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -200,20 +212,20 @@ private struct StoryHalf: View {
         Button(action: onTap) {
             Rectangle()
                 .fill(Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor))
-                .overlay(alignment: .bottom) {
+                .overlay(alignment: room.isWide ? .center : .bottom) {
                     face(style)
                         .frame(width: ball, height: ball)
                         .scaleEffect(scale, anchor: .bottom)
-                        .padding(.bottom, 12)
+                        .padding(.bottom, room.isWide ? 0 : 12)
                 }
                 .overlay(alignment: isHome ? .topLeading : .topTrailing) {
                     Text(verbatim: player?.familyName ?? L10n.Common.tbd)
-                        .font(.stage(22))
+                        .font(.stage(room.pick(22, roomy: 32)))
                         .tracking(-0.4)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                         .padding(.horizontal, 20)
-                        .padding(.top, top + 2)
+                        .padding(.top, top + room.pick(2, roomy: 10))
                 }
                 .foregroundStyle(style.ink)
                 .clipped()
@@ -239,15 +251,15 @@ private struct StoryHalf: View {
 /// being read keeps its numbers.
 private struct StoryRows: View {
     let model: MatchStoryModel
+    let tallest: CGFloat
 
     private static let readable: CGFloat = 16.5
-    private static let tallest: CGFloat = 40
     private static let open: CGFloat = 28
 
     var body: some View {
         GeometryReader { proxy in
             let count = model.rows.count
-            let even = min(Self.tallest, proxy.size.height / CGFloat(count))
+            let even = min(tallest, proxy.size.height / CGFloat(count))
             let isDense = even < Self.readable
             let shown = model.shownIndex
             let thin = isDense && shown != nil ? (proxy.size.height - Self.open) / CGFloat(count - 1) : even
@@ -300,7 +312,8 @@ private struct StoryRowView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let size = min(15, proxy.size.height * 0.68)
+            // Rows taller than any on an iPhone take larger numbers.
+            let size = min(proxy.size.height > 40 ? 20 : 15, proxy.size.height * 0.68)
             HStack(spacing: 0) {
                 points(.home, size: size)
                 bar(.home, height: proxy.size.height)
@@ -308,7 +321,7 @@ private struct StoryRowView: View {
                     .font(.system(size: size * 0.86, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .opacity(showsNumbers ? 1 : 0)
-                    .frame(width: 38)
+                    .frame(width: size > 15 ? 52 : 38)
                 bar(.away, height: proxy.size.height)
                 points(.away, size: size)
             }
@@ -325,7 +338,7 @@ private struct StoryRowView: View {
             .font(.system(size: size, weight: row.winner == side ? .heavy : .regular))
             .foregroundStyle(row.winner == side.other ? .secondary : .primary)
             .opacity(showsNumbers ? 1 : 0)
-            .frame(width: 40)
+            .frame(width: size > 15 ? 52 : 40)
     }
 
     private func bar(_ side: StorySide, height: CGFloat) -> some View {
@@ -343,7 +356,7 @@ private struct StoryRowView: View {
             .overlay(alignment: side == .home ? .trailing : .leading) {
                 if best > 0, showsNumbers, thickness >= 11 {
                     Text(verbatim: "\(best)")
-                        .font(.system(size: min(12, thickness * 0.8), weight: .bold))
+                        .font(.system(size: min(thickness > 24 ? 16 : 12, thickness * 0.8), weight: .bold))
                         .foregroundStyle(style.ink)
                         .padding(.horizontal, 5)
                 }

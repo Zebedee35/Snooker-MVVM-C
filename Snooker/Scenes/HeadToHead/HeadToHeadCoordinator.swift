@@ -26,6 +26,11 @@ final class HeadToHeadCoordinator: HeadToHeadCoordinatorProtocol {
     }
     
     func start(with headerPresentation: HeadToHeadHeaderPresentation) {
+        if !InterfaceStyle.usesClassic,
+           let page = RivalryController(header: headerPresentation, navigationController: navigationController) {
+            navigationController.pushViewController(page, animated: true)
+            return
+        }
         let viewController = HeadToHeadBuilder.build(headerPresentation: headerPresentation)
         
         // Modal presentation with sheet

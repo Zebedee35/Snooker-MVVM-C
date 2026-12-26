@@ -18,6 +18,16 @@ struct TournamentDaysView: View {
     @Namespace private var strip
 
     var body: some View {
+        GeometryReader { proxy in
+            page(StageRoom(proxy.size))
+                .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+        .background(Color(.systemBackground))
+        .sensoryFeedback(.selection, trigger: viewModel.selectedDay) { old, _ in old != nil }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    private func page(_ room: StageRoom) -> some View {
         VStack(spacing: 0) {
             if viewModel.hasFailed {
                 ContentUnavailableView {
@@ -27,8 +37,13 @@ struct TournamentDaysView: View {
                 }
             } else if !viewModel.hasLoaded {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if room.isWide, !viewModel.days.isEmpty {
+                HStack(spacing: 0) {
+                    sidebar.frame(width: Self.sidebarWidth)
+                    pager
+                }
             } else {
-                header
+                header(room)
                 if viewModel.days.isEmpty {
                     ContentUnavailableView { Text(L10n.TournamentDays.empty) }
                 } else {
@@ -37,33 +52,60 @@ struct TournamentDaysView: View {
                 }
             }
         }
-        .background(Color(.systemBackground))
-        .sensoryFeedback(.selection, trigger: viewModel.selectedDay) { old, _ in old != nil }
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    // MARK: Beside the matches
+
+    private static let sidebarWidth: CGFloat = 316
+
+    /// On a wide window the tournament stands beside its matches, and the draw is large enough to read.
+    private var sidebar: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            titles(size: 40)
+                .padding(.horizontal, 12)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 5), spacing: 10) {
+                ForEach(viewModel.days) { day in
+                    DayBall(day: day, isSelected: day.id == viewModel.selectedDay, namespace: strip) { select(day.id) }
+                }
+            }
+            .animation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.8), value: viewModel.selectedDay)
+            .padding(.top, 24)
+            Spacer(minLength: 20)
+            if viewModel.showsDraw {
+                drawButton(side: 236).frame(maxWidth: .infinity)
+                Spacer(minLength: 16)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 12)
     }
 
     // MARK: Header
 
-    private var header: some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(verbatim: viewModel.title)
-                    .font(.stage(30))
-                    .tracking(-0.6)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.6)
-                    .accessibilityAddTraits(.isHeader)
-                VStack(alignment: .leading, spacing: 2) {
-                    if !viewModel.place.isEmpty { Text(verbatim: viewModel.place) }
-                    Text(verbatim: [viewModel.dates, countdown].compactMap { $0 }.joined(separator: " · "))
-                }
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+    private func titles(size: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: viewModel.title)
+                .font(.stage(size))
+                .tracking(-0.02 * size)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 2) {
+                if !viewModel.place.isEmpty { Text(verbatim: viewModel.place) }
+                Text(verbatim: [viewModel.dates, countdown].compactMap { $0 }.joined(separator: " · "))
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if viewModel.showsDraw { drawButton }
+            .font(size > 30 ? .body.weight(.medium) : .subheadline.weight(.medium))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+        }
+    }
+
+    private func header(_ room: StageRoom) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            titles(size: room.pick(30, roomy: 44))
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if viewModel.showsDraw { drawButton(side: room.pick(60, roomy: 104)) }
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
@@ -74,9 +116,9 @@ struct TournamentDaysView: View {
         viewModel.daysToGo.map { "\($0) \($0 == 1 ? L10n.SeasonHub.dayToGo : L10n.SeasonHub.daysToGo)" }
     }
 
-    private var drawButton: some View {
+    private func drawButton(side: CGFloat) -> some View {
         Button { onDraw(drawSource.view) } label: {
-            VStack(spacing: 5) {
+            VStack(spacing: side > 60 ? 10 : 5) {
                 Group {
                     if let draw = viewModel.draw {
                         MiniDraw(draw: draw).background { ZoomSource(box: drawSource) }
@@ -84,8 +126,8 @@ struct TournamentDaysView: View {
                         Image(systemName: "list.bullet.indent").font(.title2.weight(.semibold))
                     }
                 }
-                .frame(width: 60, height: 60)
-                Text(L10n.TournamentDays.draw).font(.footnote.weight(.bold))
+                .frame(width: side, height: side)
+                Text(L10n.TournamentDays.draw).font((side > 60 ? Font.callout : .footnote).weight(.bold))
             }
             .contentShape(Rectangle())
         }
@@ -103,7 +145,8 @@ struct TournamentDaysView: View {
                     HStack(spacing: 0) {
                         ForEach(viewModel.days) { day in
                             DayBall(day: day, isSelected: day.id == viewModel.selectedDay, namespace: strip) { select(day.id) }
-                                .frame(width: min(width, 72))
+                                .id(day.id)
+                                .frame(width: min(width, proxy.size.width >= 700 ? 104 : 72))
                         }
                     }
                     .padding(.horizontal, 12)
@@ -112,8 +155,11 @@ struct TournamentDaysView: View {
                 }
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-                .onAppear { reader.scrollTo(viewModel.selectedDay, anchor: .center) }
+                .onAppear {
+                    if let day = viewModel.selectedDay { reader.scrollTo(day, anchor: .center) }
+                }
                 .onChange(of: viewModel.selectedDay) { _, day in
+                    guard let day else { return }
                     withAnimation(reduceMotion ? nil : .default) { reader.scrollTo(day, anchor: .center) }
                 }
             }
@@ -189,6 +235,38 @@ private struct DayBall: View {
     }
 }
 
+// MARK: - Rows of matches
+
+/// Matches next to each other; one left over at the end takes the whole row.
+struct DuelRows: View {
+    let duels: [Duel]
+    let width: CGFloat
+    let height: CGFloat
+    let columns: Int
+    /// What tapping a match does; nil when there is nothing behind it.
+    let onOpen: (Duel) -> (() -> Void)?
+    let onPlayer: (StagePlayer) -> Void
+
+    private static let spacing: CGFloat = 3
+
+    var body: some View {
+        ForEach(rows, id: \.first?.id) { row in
+            let card = (width - CGFloat(row.count - 1) * Self.spacing) / CGFloat(row.count)
+            HStack(spacing: Self.spacing) {
+                ForEach(Array(row.enumerated()), id: \.element.id) { index, duel in
+                    DuelCard(duel: duel, size: CGSize(width: card, height: height), originX: CGFloat(index) * (card + Self.spacing),
+                             onOpen: onOpen(duel), onPlayer: onPlayer)
+                }
+            }
+            .padding(.bottom, Self.spacing)
+        }
+    }
+
+    private var rows: [[Duel]] {
+        stride(from: 0, to: duels.count, by: columns).map { Array(duels[$0..<min(duels.count, $0 + columns)]) }
+    }
+}
+
 // MARK: - One day
 
 private struct DayPage: View {
@@ -204,11 +282,10 @@ private struct DayPage: View {
 
     var body: some View {
         // A quiet day fills the page; a busy one scrolls.
-        let columns = size.width >= 700 && day.duels.count > 1 ? 2 : 1
+        let columns = size.width >= 700 && day.groups.contains { $0.duels.count > 1 } ? 2 : 1
         let rows = day.groups.reduce(0) { $0 + ($1.duels.count + columns - 1) / columns }
         let free = size.height - CGFloat(day.groups.count) * Self.headerHeight - CGFloat(rows) * Self.spacing
         let height = max(112, (free / CGFloat(max(rows, 1))).rounded(.down))
-        let width = (size.width - CGFloat(columns - 1) * Self.spacing) / CGFloat(columns)
 
         ScrollView {
             LazyVStack(spacing: 0) {
@@ -225,17 +302,8 @@ private struct DayPage: View {
                     .padding(.horizontal, 20)
                     .frame(height: Self.headerHeight)
 
-                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(width), spacing: Self.spacing), count: columns), spacing: Self.spacing) {
-                        ForEach(Array(group.duels.enumerated()), id: \.element.id) { index, duel in
-                            DuelCard(
-                                duel: duel, size: CGSize(width: width, height: height),
-                                originX: CGFloat(index % columns) * (width + Self.spacing),
-                                onOpen: duel.isUndecided ? onUndecided : { onMatch(duel.id) },
-                                onPlayer: onPlayer
-                            )
-                        }
-                    }
-                    .padding(.bottom, Self.spacing)
+                    DuelRows(duels: group.duels, width: size.width, height: height, columns: columns,
+                             onOpen: { $0.isUndecided ? onUndecided : { [id = $0.id] in onMatch(id) } }, onPlayer: onPlayer)
                 }
             }
         }

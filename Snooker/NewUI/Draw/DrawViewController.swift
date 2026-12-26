@@ -11,7 +11,7 @@ final class DrawViewController: UIViewController {
 
     var onPlayer: ((PlayerDetailPresentation) -> Void)?
     var onMatch: ((HomeCellPresentation) -> Void)?
-    /// Opens the classic bracket, with every round side by side.
+    /// Opens the list of every round.
     var onFullDraw: (() -> Void)?
 
     private let draw: Draw
@@ -108,6 +108,7 @@ final class DrawViewController: UIViewController {
         super.viewDidAppear(animated)
         // A finished tournament introduces itself once, quickly; any touch stops it.
         if !hasOpened, ring.canReplay, !UIAccessibility.isVoiceOverRunning { ring.replay(pace: 0.34) }
+        if !hasOpened { redrawBarButtonsOnPad() }
         hasOpened = true
     }
 
@@ -124,9 +125,11 @@ final class DrawViewController: UIViewController {
             let width = max(360, view.bounds.width * 0.4)
             path.frame = CGRect(x: view.bounds.width - width, y: 0, width: width, height: view.bounds.height)
             path.topInset = safe.minY
+            path.isTall = true
             area.size = CGSize(width: path.frame.minX - safe.minX, height: safe.maxY - area.minY)
         } else {
             path.topInset = 0
+            path.isTall = false
             let height = path.fittingHeight(width: view.bounds.width) + view.safeAreaInsets.bottom
             path.frame = CGRect(x: 0, y: view.bounds.height - height, width: view.bounds.width, height: height)
             area.size.height = path.frame.minY - area.minY - 4

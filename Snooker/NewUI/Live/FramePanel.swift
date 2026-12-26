@@ -10,12 +10,13 @@
 import SwiftUI
 
 struct FramePanel: View {
-    static let height: CGFloat = 208
+    static func height(isRoomy: Bool) -> CGFloat { isRoomy ? 290 : 208 }
 
     let match: LiveMatch
     let isFollowed: Bool
     /// Nil when the match can't be followed.
     let onFollow: (() -> Void)?
+    var isRoomy = false
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -31,16 +32,16 @@ struct FramePanel: View {
     var body: some View {
         VStack(spacing: 8) {
             HStack(alignment: .center, spacing: 8) {
-                PointsLabel(points: shown?.home ?? 0, frame: shown?.number, best: shown?.homeBreak ?? 0, isHome: true, isLive: isShowingTable)
+                PointsLabel(points: shown?.home ?? 0, frame: shown?.number, best: shown?.homeBreak ?? 0, isHome: true, isLive: isShowingTable, isRoomy: isRoomy)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 middle
-                PointsLabel(points: shown?.away ?? 0, frame: shown?.number, best: shown?.awayBreak ?? 0, isHome: false, isLive: isShowingTable)
+                PointsLabel(points: shown?.away ?? 0, frame: shown?.number, best: shown?.awayBreak ?? 0, isHome: false, isLive: isShowingTable, isRoomy: isRoomy)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .frame(height: 74)
+            .frame(height: isRoomy ? 104 : 74)
             bars
         }
-        .padding(.horizontal, 18)
+        .padding(.horizontal, isRoomy ? 28 : 18)
         .padding(.top, 8)
         .padding(.bottom, 12)
         .background(Color(.systemBackground))
@@ -55,7 +56,7 @@ struct FramePanel: View {
                 Text(shown.map { L10n.LiveStage.frame($0.number) } ?? " ")
                     .contentTransition(.numericText())
             }
-            .font(.subheadline.weight(.bold))
+            .font((isRoomy ? Font.title3 : .subheadline).weight(.bold))
             .monospacedDigit()
             if let onFollow {
                 Button(action: onFollow) {
@@ -152,6 +153,7 @@ private struct PointsLabel: View {
     let best: Int
     let isHome: Bool
     let isLive: Bool
+    let isRoomy: Bool
 
     private struct Reading: Equatable { let points: Int, frame: Int?, isLive: Bool }
 
@@ -161,7 +163,7 @@ private struct PointsLabel: View {
     var body: some View {
         VStack(alignment: isHome ? .leading : .trailing, spacing: 0) {
             Text(verbatim: "\(points)")
-                .font(.stage(44, weight: .black))
+                .font(.stage(isRoomy ? 66 : 44, weight: .black))
                 .monospacedDigit()
                 .tracking(-1)
                 .lineLimit(1)
@@ -178,7 +180,7 @@ private struct PointsLabel: View {
                     Text(best > 0 ? L10n.Live.currentBreak(best) : " ").foregroundStyle(.secondary)
                 }
             }
-            .font(.footnote.weight(.bold))
+            .font((isRoomy ? Font.callout : .footnote).weight(.bold))
             .monospacedDigit()
             .lineLimit(1)
         }
@@ -231,14 +233,14 @@ private struct FrameBar: View {
                     let best = isHome ? frame.homeBreak : frame.awayBreak
                     let showsBreak = best > 0 && proxy.size.width >= 22
                     // 100 points clear, or more, fills the height.
-                    let length = max(showsBreak ? 18 : 5, min(1, CGFloat(abs(frame.home - frame.away)) / 100) * half)
+                    let length = max(showsBreak ? (proxy.size.width >= 40 ? 24 : 18) : 5, min(1, CGFloat(abs(frame.home - frame.away)) / 100) * half)
                     RoundedRectangle(cornerRadius: min(4, proxy.size.width / 3), style: .continuous)
                         .fill(Color(uiColor: style.fill(on: colorScheme == .dark ? .dark : .light)))
                         .opacity(isLive ? 0.55 : 1)
                         .overlay(alignment: isHome ? .top : .bottom) {
                             if showsBreak {
                                 Text(verbatim: "\(best)")
-                                    .font(.system(size: 11, weight: .heavy))
+                                    .font(.system(size: proxy.size.width >= 40 ? 15 : 11, weight: .heavy))
                                     .monospacedDigit()
                                     .minimumScaleFactor(0.7)
                                     .foregroundStyle(style.ink)

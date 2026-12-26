@@ -31,6 +31,7 @@ final class LanguagePickerViewController: UIViewController {
         // row needs to be depends on the language name and the reader's
         // Dynamic Type setting.
         table.rowHeight = UITableView.automaticDimension
+        table.cellLayoutMarginsFollowReadableWidth = true
         table.estimatedRowHeight = Constants.estimatedRowHeight
         table.register(UITableViewCell.self, forCellReuseIdentifier: Constants.cellIdentifier)
         return table
@@ -87,9 +88,11 @@ extension LanguagePickerViewController: UITableViewDataSource {
             content.secondaryText = exonym.caseInsensitiveCompare(language.endonym) == .orderedSame ? nil : exonym
         } else {
             content.text = L10n.Language.system
-            content.secondaryText = L10n.Language.systemResolvesTo(
-                AppLanguage(code: LanguageManager.shared.resolvedCode).endonym
-            )
+            // iOS hides the device language while the app has one of its own,
+            // so what "System" leads to is only known while it is picked.
+            content.secondaryText = isSelected(language)
+                ? L10n.Language.systemResolvesTo(AppLanguage(code: LanguageManager.shared.resolvedCode).endonym)
+                : nil
         }
         content.textProperties.font = AppFont.medium(size: 16)
         content.secondaryTextProperties.font = AppFont.regular(size: 13)

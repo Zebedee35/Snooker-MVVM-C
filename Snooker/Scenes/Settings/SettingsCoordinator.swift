@@ -113,7 +113,7 @@ final class SettingsCoordinator: Coordinator {
     
     private func shareApp() {
         let appStoreURL = "https://apps.apple.com/app/id\(snookerAppId)"
-        let message = "Check out Snooker Live Scores app! 🎱\n\(appStoreURL)"
+        let message = "\(L10n.Settings.shareMessage)\n\(appStoreURL)"
         
         let activityVC = UIActivityViewController(
             activityItems: [message],

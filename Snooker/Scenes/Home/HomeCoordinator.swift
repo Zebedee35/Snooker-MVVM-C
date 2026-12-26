@@ -29,10 +29,19 @@ final class HomeCoordinator: Coordinator {
             navigationController.pushViewController(ring, animated: true)
             return
         }
-        showClassicBracket(matches: matches, title: title)
+        showAllRounds(matches: matches, title: title)
     }
 
-    private func showClassicBracket(matches: [MatchDTO], title: String) {
+    private func showAllRounds(matches: [MatchDTO], title: String) {
+        if !InterfaceStyle.usesClassic {
+            navigationController.pushViewController(DrawRoundsController(
+                matches: matches,
+                title: title,
+                onMatch: { [weak self] in self?.handle(route: .matchDetail(presentation: $0)) },
+                onPlayer: { [weak self] in self?.handle(route: .playerDetail(presentation: $0)) }
+            ), animated: true)
+            return
+        }
         let viewController = BracketViewController(matches: matches, title: title)
         navigationController.pushViewController(viewController, animated: true)
     }
@@ -46,7 +55,7 @@ final class HomeCoordinator: Coordinator {
             match.tournamentName = match.tournamentName ?? title
             self?.handle(route: .matchDetail(presentation: match))
         }
-        ring.onFullDraw = { [weak self] in self?.showClassicBracket(matches: matches, title: title) }
+        ring.onFullDraw = { [weak self] in self?.showAllRounds(matches: matches, title: title) }
         return ring
     }
 

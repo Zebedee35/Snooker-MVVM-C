@@ -2,13 +2,8 @@
 //  NewTabBarCoordinator.swift
 //  Snooker
 //
-//  Tab bar of the new interface. Screens are replaced one at a time: a tab
-//  that has not been redesigned yet runs the classic coordinator, so the app
-//  stays complete at every step.
-//
-//  Redesigned so far: Season, Live, Home (the tournament day by day),
-//  the tournament bracket (Draw), match detail (Story),
-//  Ranking and the player page (Player).
+//  Tab bar of the new interface. The pages behind Settings (profile,
+//  language, tips, announcements) are shared with the classic one.
 //
 
 import UIKit
@@ -27,7 +22,7 @@ final class NewTabBarCoordinator: TabShellCoordinator {
     }
 
     func start() {
-        let controller = UITabBarController()
+        let controller = StageTabBarController()
         controller.tabBar.tintColor = .label
 
         controller.viewControllers = [
@@ -35,9 +30,14 @@ final class NewTabBarCoordinator: TabShellCoordinator {
             makeTab(L10n.Tab.live, icon: "dot.radiowaves.left.and.right") { LiveStageCoordinator(navigationController: $0) },
             makeTab(L10n.Tab.home, icon: "trophy.fill") { TournamentDaysCoordinator(navigationController: $0) },
             makeTab(L10n.Tab.ranking, icon: "chart.bar.fill") { RankingStageCoordinator(navigationController: $0) },
-            makeTab(L10n.Tab.settings, icon: "gearshape.fill") { SettingsCoordinator(navigationController: $0) }
+            makeTab(L10n.Tab.settings, icon: "gearshape.fill") { SettingsStageCoordinator(navigationController: $0) }
         ]
         controller.selectedIndex = initialTabIndex
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // The bar at the top of an iPad takes its colour from the view, not from the tab bar.
+            controller.view.tintColor = .label
+            controller.viewControllers?.forEach { $0.view.tintColor = UIColor(named: "AccentColor") ?? .systemBlue }
+        }
         tabBarController = controller
 
         navigationController.setViewControllers([controller], animated: false)
@@ -54,5 +54,34 @@ final class NewTabBarCoordinator: TabShellCoordinator {
         tabs.append(coordinator)
         tabNavigation.tabBarItem = UITabBarItem(title: title, image: UIImage(systemName: icon), tag: tabs.count - 1)
         return tabNavigation
+    }
+}
+
+/// The pages have their own titles and no navigation bar, so in a narrow iPad
+/// window nothing keeps those titles clear of the window's own buttons.
+private final class StageTabBarController: UITabBarController {
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard #available(iOS 26.0, *), traitCollection.userInterfaceIdiom == .pad else { return }
+        // In a wide window the tab bar is at the top and the titles are below it.
+        let isNarrow = traitCollection.horizontalSizeClass == .compact
+        let clear = view.edgeInsets(for: .safeArea(cornerAdaptation: .vertical)).top - view.safeAreaInsets.top
+        for tab in viewControllers ?? [] {
+            guard let page = (tab as? UINavigationController)?.viewControllers.first else { continue }
+            let top = isNarrow ? max(0, clear) : 0
+            if page.additionalSafeAreaInsets.top != top { page.additionalSafeAreaInsets.top = top }
+        }
+    }
+}
+
+extension UIViewController {
+    /// On iPad the bar leaves out the right-hand buttons of the first page that
+    /// brings any, after a page without a bar. Only showing the bar anew draws
+    /// them; both steps fall in one frame, so nothing flickers.
+    func redrawBarButtonsOnPad() {
+        guard traitCollection.userInterfaceIdiom == .pad, navigationItem.rightBarButtonItems?.isEmpty == false else { return }
+        navigationController?.setNavigationBarHidden(true, animated: false)
+        navigationController?.setNavigationBarHidden(false, animated: false)
     }
 }

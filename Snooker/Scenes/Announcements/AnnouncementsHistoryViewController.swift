@@ -7,13 +7,17 @@ import UIKit
 
 final class AnnouncementsHistoryViewController: UIViewController {
 
+    /// The new interface sets the cards off from the page, like the rest of its settings.
+    private static var background: UIColor { InterfaceStyle.usesClassic ? .systemBackground : .systemGroupedBackground }
+
     // MARK: - UI
 
     private lazy var tableView: UITableView = {
         let tv = UITableView(frame: .zero, style: .insetGrouped)
         tv.translatesAutoresizingMaskIntoConstraints = false
-        tv.backgroundColor = .systemBackground
+        tv.backgroundColor = Self.background
         tv.rowHeight = UITableView.automaticDimension
+        tv.cellLayoutMarginsFollowReadableWidth = true
         tv.estimatedRowHeight = 80
         tv.dataSource = self
         tv.register(AnnouncementHistoryCell.self, forCellReuseIdentifier: AnnouncementHistoryCell.reuseIdentifier)
@@ -41,7 +45,7 @@ final class AnnouncementsHistoryViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = L10n.Announcements.title
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = Self.background
         setupUI()
         loadRecords()
     }
@@ -92,6 +96,6 @@ extension AnnouncementsHistoryViewController: UITableViewDataSource {
     }
 
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        records.isEmpty ? nil : "DISMISSED ANNOUNCEMENTS"
+        records.isEmpty ? nil : L10n.Announcements.dismissed.uppercased(with: LanguageManager.shared.locale)
     }
 }

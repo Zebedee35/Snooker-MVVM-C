@@ -14,13 +14,18 @@ struct SeasonHubView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let heroHeight = min(max(proxy.size.height * 0.40, 270), 350)
-            VStack(spacing: 0) {
-                hero
-                    .frame(height: heroHeight)
-                    .background(viewModel.selectedStyle.color.ignoresSafeArea(edges: .top))
+            let room = StageRoom(proxy.size)
+            let panel = room.isWide
+                ? CGSize(width: proxy.size.width * 0.42, height: proxy.size.height)
+                : CGSize(width: proxy.size.width, height: min(max(proxy.size.height * 0.40, 270), room.pick(350, roomy: 480)))
+            // One layout type for both, so turning an iPad moves the same views.
+            let layout = room.isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+            layout {
+                hero(panel, room: room)
+                    .frame(width: panel.width, height: panel.height)
+                    .background(viewModel.selectedStyle.color.ignoresSafeArea(edges: room.isWide ? [.top, .leading, .bottom] : .top))
                     .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: viewModel.selectedID)
-                rack
+                rack(room)
             }
         }
         .background(Color(.systemBackground))
@@ -30,8 +35,9 @@ struct SeasonHubView: View {
 
     // MARK: Header
 
-    private var hero: some View {
+    private func hero(_ panel: CGSize, room: StageRoom) -> some View {
         let ink = viewModel.selectedStyle.ink
+        let ball = room.isWide ? min(panel.width * 0.78, panel.height * 0.5) : room.pick(184, roomy: panel.height * 0.66)
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
                 seasonMenu
@@ -49,16 +55,21 @@ struct SeasonHubView: View {
                     total: viewModel.events.count,
                     titles: event.final.map { viewModel.titles(of: $0.champion) } ?? 0,
                     style: viewModel.selectedStyle,
+                    isRoomy: room.isRoomy,
+                    // Beside the ball, or above it.
+                    titleWidth: room.isWide ? panel.width - 48 : room.pick(188, roomy: panel.width - ball - 24),
                     onOpen: { onOpenEvent(event.id) }
                 )
             } else {
                 Spacer()
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.bottom, 18)
+        .padding(.horizontal, room.pick(20, roomy: 24))
+        .padding(.bottom, room.pick(18, roomy: 24))
         .foregroundStyle(ink)
-        .background(alignment: .topTrailing) { heroBall }
+        .background(alignment: room.isWide ? .trailing : .topTrailing) {
+            heroBall(ball).offset(x: ball * 0.163, y: room.isWide ? 20 : room.pick(40, roomy: 56))
+        }
         .clipped()
     }
 
@@ -88,7 +99,7 @@ struct SeasonHubView: View {
     }
 
     /// Rolls in from the right whenever another event is chosen.
-    @ViewBuilder private var heroBall: some View {
+    @ViewBuilder private func heroBall(_ side: CGFloat) -> some View {
         if let event = viewModel.selected {
             Group {
                 if let champion = event.final?.champion {
@@ -97,30 +108,29 @@ struct SeasonHubView: View {
                     Circle().fill(.white).overlay {
                         if event.phase == .upcoming {
                             VStack(spacing: 2) {
-                                Text(verbatim: "\(event.daysToGo)").font(.stage(58, weight: .black))
+                                Text(verbatim: "\(event.daysToGo)").font(.stage(side * 0.315, weight: .black))
                                 Text(event.daysToGo == 1 ? L10n.SeasonHub.dayToGo : L10n.SeasonHub.daysToGo)
-                                    .font(.callout.weight(.bold))
+                                    .font(side > 200 ? .title2.weight(.bold) : .callout.weight(.bold))
                             }
-                            .padding(.trailing, 24)
+                            .padding(.trailing, side * 0.13)
                             .minimumScaleFactor(0.6)
                             .foregroundStyle(Color(.sRGB, red: 0.06, green: 0.07, blue: 0.09))
                         }
                     }
                 }
             }
-            .frame(width: 184, height: 184)
+            .frame(width: side, height: side)
             .id("\(event.id)-\(event.final != nil)")
             .transition(reduceMotion ? .opacity : .asymmetric(insertion: .modifier(
-                active: RollIn(progress: 0), identity: RollIn(progress: 1)
+                active: RollIn(progress: 0, side: side), identity: RollIn(progress: 1, side: side)
             ), removal: .opacity))
-            .offset(x: 30, y: 40)
             .allowsHitTesting(false)
         }
     }
 
     // MARK: Rack
 
-    @ViewBuilder private var rack: some View {
+    @ViewBuilder private func rack(_ room: StageRoom) -> some View {
         if viewModel.hasFailed {
             ContentUnavailableView {
                 Text(L10n.Common.genericError)
@@ -134,7 +144,9 @@ struct SeasonHubView: View {
                 let columns = 5
                 let rows = (viewModel.events.count + columns - 1) / columns
                 let available = proxy.size.height - 56
-                let rowHeight = min(max(available / CGFloat(max(rows, 1)), 92), 104)
+                let rowHeight = min(max(available / CGFloat(max(rows, 1)), 92), room.pick(104, roomy: 190))
+                // Larger balls where there is room for them, but never touching.
+                let ball = room.isRoomy ? min(120, max(54, min(rowHeight - 56, (proxy.size.width - 24) / CGFloat(columns) - 28))) : 54
                 let fits = rowHeight * CGFloat(rows) <= available
 
                 ScrollView {
@@ -143,7 +155,8 @@ struct SeasonHubView: View {
                             SeasonBallCell(
                                 event: event,
                                 isSelected: event.id == viewModel.selectedID,
-                                emphasis: emphasis(for: event)
+                                emphasis: emphasis(for: event),
+                                side: ball
                             ) { select(event.id) }
                             .frame(height: rowHeight)
                         }
@@ -206,29 +219,31 @@ private struct SeasonHeroDetails: View {
     let total: Int
     let titles: Int
     let style: PlayerStyle
+    let isRoomy: Bool
+    let titleWidth: CGFloat
     let onOpen: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: event.name)
-                .font(.stage(30))
-                .tracking(-0.6)
+                .font(.stage(isRoomy ? 50 : 30))
+                .tracking(isRoomy ? -1 : -0.6)
                 .lineLimit(3)
                 .minimumScaleFactor(0.6)
-                .frame(width: 188, alignment: .leading)
+                .frame(width: titleWidth, alignment: .leading)
                 .padding(.top, 10)
                 .accessibilityAddTraits(.isHeader)
             Text(verbatim: event.city)
-                .font(.callout.weight(.semibold))
-                .frame(width: 176, alignment: .leading)
+                .font(isRoomy ? .title3.weight(.semibold) : .callout.weight(.semibold))
+                .frame(width: titleWidth - 12, alignment: .leading)
                 .padding(.top, 6)
 
             Spacer(minLength: 8)
 
             HStack(alignment: .bottom, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(headline).font(.title2.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.7)
-                    Text(detail).font(.callout.weight(.medium)).lineLimit(2).minimumScaleFactor(0.8)
+                    Text(headline).font(isRoomy ? .largeTitle.weight(.heavy) : .title2.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(detail).font(isRoomy ? .title3.weight(.medium) : .callout.weight(.medium)).lineLimit(2).minimumScaleFactor(0.8)
                 }
                 Spacer(minLength: 0)
                 Button(action: onOpen) {
@@ -271,6 +286,7 @@ private struct SeasonBallCell: View {
     let event: SeasonEvent
     let isSelected: Bool
     let emphasis: Emphasis
+    let side: CGFloat
     let action: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -285,7 +301,7 @@ private struct SeasonBallCell: View {
         Button(action: action) {
             VStack(spacing: 8) {
                 ball
-                    .frame(width: 54, height: 54)
+                    .frame(width: side, height: side)
                     .compositingGroup()
                     .opacity(emphasis == .dimmed ? 0.35 : 1)
                     .padding(4)
@@ -295,7 +311,7 @@ private struct SeasonBallCell: View {
                     }
                     .scaleEffect(isSelected ? 1.06 : 1)
                 Text(verbatim: event.shortName)
-                    .font(.footnote.weight(isSelected ? .bold : .medium))
+                    .font((side > 54 ? Font.callout : .footnote).weight(isSelected ? .bold : .medium))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .foregroundStyle(.primary)
@@ -316,7 +332,7 @@ private struct SeasonBallCell: View {
                 .strokeBorder(ring, lineWidth: 2.5)
                 .overlay {
                     Text(verbatim: event.startDay)
-                        .font(.stage(17))
+                        .font(.stage(side * 0.315))
                         .foregroundStyle(.primary)
                 }
         }
@@ -326,15 +342,16 @@ private struct SeasonBallCell: View {
 /// A ball rolling to rest: it turns exactly as far as it travels.
 private struct RollIn: ViewModifier, Animatable {
     var progress: CGFloat
+    let side: CGFloat
     var animatableData: CGFloat {
         get { progress }
         set { progress = newValue }
     }
 
     func body(content: Content) -> some View {
-        let distance = (1 - progress) * 240
+        let distance = (1 - progress) * side * 1.3
         content
-            .rotationEffect(.radians(distance / 92))
+            .rotationEffect(.radians(distance * 2 / side))
             .offset(x: distance)
     }
 }

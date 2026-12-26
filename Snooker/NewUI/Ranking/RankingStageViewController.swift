@@ -12,6 +12,8 @@ final class RankingStageViewController: UIViewController {
 
     /// Everyone in the list as it stands, and who was picked.
     var onPlayer: (([PlayerDetailPresentation], Int) -> Void)?
+    /// Builds the page that stands beside the list on a wide window.
+    var makePlayerPage: (([PlayerDetailPresentation], Int) -> PlayerStageController?)?
 
     private let service: RankingServiceProtocol
     private var all: [RankingEntry] = []
@@ -28,6 +30,11 @@ final class RankingStageViewController: UIViewController {
     private let searchBar = UISearchBar()
     private let layout = FocusLayout()
     private lazy var list = UICollectionView(frame: .zero, collectionViewLayout: layout)
+    /// Everything but the player page; ends where that page begins.
+    private let stage = UILayoutGuide()
+    private var stageEnd: NSLayoutConstraint?
+    private var playerPage: PlayerStageController?
+    private var settling: Task<Void, Never>?
     private let ticker = UISelectionFeedbackGenerator()
 
     init(service: RankingServiceProtocol = RankingService()) {
@@ -66,6 +73,11 @@ final class RankingStageViewController: UIViewController {
         navigationController?.setNavigationBarHidden(true, animated: animated)
         // The ranking changes after tournaments, not by the minute.
         if loadedAt.map({ Date().timeIntervalSince($0) > 900 }) ?? true { load() }
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        updateRoom()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -111,25 +123,30 @@ final class RankingStageViewController: UIViewController {
             item.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(item)
         }
+        view.addLayoutGuide(stage)
+        let end = stage.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        stageEnd = end
         let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
+            stage.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            end,
             titles.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
             titles.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 20),
             titles.trailingAnchor.constraint(lessThanOrEqualTo: searchButton.leadingAnchor, constant: -8),
-            searchButton.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -8),
+            searchButton.trailingAnchor.constraint(equalTo: stage.trailingAnchor, constant: -8),
             searchButton.centerYAnchor.constraint(equalTo: titles.centerYAnchor),
             searchButton.widthAnchor.constraint(equalToConstant: 48),
             searchButton.heightAnchor.constraint(equalToConstant: 48),
             searchBar.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 8),
-            searchBar.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -8),
+            searchBar.trailingAnchor.constraint(equalTo: stage.trailingAnchor, constant: -8),
             searchBar.centerYAnchor.constraint(equalTo: titles.centerYAnchor),
             list.topAnchor.constraint(equalTo: titles.bottomAnchor, constant: 12),
             list.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            list.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            list.trailingAnchor.constraint(equalTo: stage.trailingAnchor),
             list.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             messageView.topAnchor.constraint(equalTo: list.topAnchor),
             messageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            messageView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            messageView.trailingAnchor.constraint(equalTo: stage.trailingAnchor),
             messageView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor)
         ])
     }
@@ -148,9 +165,84 @@ final class RankingStageViewController: UIViewController {
     }
 
     private func applyTextSize() {
-        layout.rowHeight = 38 * textScale
-        layout.focusHeight = 100 * textScale
+        layout.rowHeight = 38 * rowScale
+        layout.focusHeight = 100 * rowScale
         list.reloadData()
+    }
+
+    // MARK: Room
+
+    private var room = StageRoom(.zero)
+    /// Taller rows where there is room for them.
+    private var rowScale: CGFloat { textScale * room.pick(1, roomy: 1.25) }
+
+    private func updateRoom() {
+        let new = StageRoom(view.bounds.size)
+        guard new != room else { return }
+        let focused = shown.indices.contains(lastTick) ? shown[lastTick].id : nil
+        let wasRoomy = room.isRoomy
+        room = new
+        stageEnd?.constant = new.isWide ? -(new.size.width * 0.44).rounded() : 0
+        if wasRoomy != new.isRoomy {
+            titleLabel.font = .stage(new.pick(30, roomy: 44), relativeTo: .largeTitle)
+            applyTextSize()
+        }
+        updatePlayerPage()
+        view.layoutIfNeeded()
+        // The same player stays in focus through a turn.
+        if let focused { focus(playerID: focused) }
+    }
+
+    /// The player in focus, beside the list. Only on a wide window.
+    private func updatePlayerPage() {
+        guard room.isWide, !all.isEmpty else {
+            playerPage?.willMove(toParent: nil)
+            playerPage?.view.removeFromSuperview()
+            playerPage?.removeFromParent()
+            playerPage = nil
+            return
+        }
+        guard playerPage == nil else { return }
+        let players = all.compactMap { details[$0.id] }
+        let focused = shown.indices.contains(lastTick) ? shown[lastTick].id : all[0].id
+        guard let page = makePlayerPage?(players, players.firstIndex { $0.playerId == focused } ?? 0) else { return }
+        addChild(page)
+        page.view.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(page.view)
+        NSLayoutConstraint.activate([
+            page.view.topAnchor.constraint(equalTo: view.topAnchor),
+            page.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            page.view.leadingAnchor.constraint(equalTo: stage.trailingAnchor),
+            page.view.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
+        page.didMove(toParent: self)
+        page.onChange { [weak self] id in
+            // A swipe on the page moves the list; while the list moves, it leads.
+            guard let self, !list.isTracking, !list.isDecelerating, settling == nil, id != presented,
+                  shown.indices.contains(lastTick), shown[lastTick].id != id else { return }
+            focus(playerID: id)
+        }
+        playerPage = page
+    }
+
+    /// Whom the list last put on the page.
+    private var presented: String?
+
+    private func present(_ id: String) {
+        presented = id
+        playerPage?.show(playerID: id)
+    }
+
+    /// Once the list rests on somebody, their page comes on.
+    private func settle() {
+        guard playerPage != nil else { return }
+        settling?.cancel()
+        settling = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(180))
+            guard !Task.isCancelled, let self else { return }
+            settling = nil
+            if shown.indices.contains(lastTick) { present(shown[lastTick].id) }
+        }
     }
 
     // MARK: Loading
@@ -199,7 +291,19 @@ final class RankingStageViewController: UIViewController {
             )
         }
         filter()
+        // A new ranking may bring other players.
+        let refreshed = all.map(\.id)
+        if refreshed != paged {
+            paged = refreshed
+            playerPage?.view.removeFromSuperview()
+            playerPage?.removeFromParent()
+            playerPage = nil
+        }
+        updatePlayerPage()
     }
+
+    /// The players the page beside the list was built with.
+    private var paged: [String] = []
 
     /// Prize money is paid in pounds in every language; only the writing differs.
     private static func pounds(_ amount: Double) -> String {
@@ -236,7 +340,11 @@ final class RankingStageViewController: UIViewController {
             message = nil
         }
         list.reloadData()
-        if !words.isEmpty { list.contentOffset.y = -list.adjustedContentInset.top }
+        if !words.isEmpty {
+            list.contentOffset.y = -list.adjustedContentInset.top
+            lastTick = 0
+        }
+        settle()
         growOnce()
     }
 
@@ -269,7 +377,8 @@ extension RankingStageViewController: UICollectionViewDataSource, UICollectionVi
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: RankingRowCell.reuseID, for: indexPath)
         if let row = cell as? RankingRowCell {
             row.heights = layout.rowHeight...layout.focusHeight
-            row.textScale = textScale
+            row.textScale = rowScale
+            row.faceScale = room.pick(1, roomy: 1.25)
             row.configure(shown[indexPath.item])
         }
         return cell
@@ -278,6 +387,11 @@ extension RankingStageViewController: UICollectionViewDataSource, UICollectionVi
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         view.endEditing(true)
         let id = shown[indexPath.item].id
+        if playerPage != nil {
+            list.setContentOffset(CGPoint(x: 0, y: layout.offset(focusing: indexPath.item)), animated: true)
+            present(id)
+            return
+        }
         let players = shown.compactMap { details[$0.id] }
         guard let index = players.firstIndex(where: { $0.playerId == id }) else { return }
         onPlayer?(players, index)
@@ -291,6 +405,7 @@ extension RankingStageViewController: UICollectionViewDataSource, UICollectionVi
         let index = Int(layout.focus.rounded())
         guard index != lastTick else { return }
         lastTick = index
+        settle()
         if scrollView.isTracking || scrollView.isDecelerating { ticker.selectionChanged() }
     }
 }

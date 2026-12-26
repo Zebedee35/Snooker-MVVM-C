@@ -161,6 +161,13 @@ nonisolated enum L10n {
         static var yearsNote: String { tr("player_stage.years_note") }
     }
 
+    // MARK: Head-to-head (new interface)
+
+    enum Rivalry {
+        static var deciders: String { tr("rivalry.deciders") }
+        static var finals: String { tr("rivalry.finals") }
+    }
+
     // MARK: Tournament days (new interface)
 
     enum TournamentDays {
@@ -313,6 +320,7 @@ nonisolated enum L10n {
         static var announcements: String       { tr("settings.announcements") }
         static var rateUs: String              { tr("settings.rate_us") }
         static var shareApp: String            { tr("settings.share_app") }
+        static var shareMessage: String        { tr("settings.share_message") }
         static var giveFeedback: String        { tr("settings.give_feedback") }
         static var sendTestNotification: String { tr("settings.send_test_notification") }
 
@@ -434,6 +442,7 @@ nonisolated enum L10n {
             static var dismiss: String { tr("tip_jar.thanks.dismiss") }
         }
         static var errorTitle: String { tr("tip_jar.error_title") }
+        static var verificationFailed: String { tr("tip_jar.verification_failed") }
 
         /// Billing period shown beside a subscription price ("per month").
         /// Each unit is its own plural-aware key so languages that inflect the
@@ -449,6 +458,7 @@ nonisolated enum L10n {
     enum Announcements {
         static var title: String { tr("announcements.title") }
         static var empty: String { tr("announcements.empty") }
+        static var dismissed: String { tr("announcements.dismissed") }
 
         /// Severity labels on an announcement banner.
         enum Kind {
