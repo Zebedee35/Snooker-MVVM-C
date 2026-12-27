@@ -13,6 +13,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   
   var appCoordinator: AppCoordinator?
 
+  private var openingWindow: UIWindow?
+
 
   func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
     // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
@@ -23,6 +25,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // Configure global navigation bar appearance with custom font
     Self.configureNavigationBarAppearance()
     
+    // Someone who opens the app normally sees the break; from a notification,
+    // a widget or a Live Activity they go straight to what they tapped.
+    if connectionOptions.urlContexts.isEmpty, connectionOptions.notificationResponse == nil {
+      openingWindow = OpeningBreakWindow(windowScene: windowScene) { [weak self] in self?.openingWindow = nil }
+      openingWindow?.isHidden = false
+    }
+
     let window = UIWindow(windowScene: windowScene)
     
     // Apply saved Dark Mode preference

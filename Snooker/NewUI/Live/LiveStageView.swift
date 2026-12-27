@@ -24,6 +24,7 @@ struct LiveStageView: View {
                 .onGeometryChange(for: CGSize.self) { $0.size } action: { isRoomy = StageRoom($0).isRoomy }
             GeometryReader { proxy in
                 let room = proxy.stageRoom()
+                let bottom = proxy.safeAreaInsets.bottom
                 if model.hasFailed {
                     ContentUnavailableView {
                         Text(L10n.Common.genericError)
@@ -40,13 +41,16 @@ struct LiveStageView: View {
                     ScrollView {
                         VStack(spacing: Self.spacing) {
                             if model.playing.isEmpty {
-                                LiveQuietView(model: model, room: room, onTournament: onTournament)
+                                LiveQuietView(model: model, room: room, bleed: model.others.isEmpty ? bottom : 0, onTournament: onTournament)
                             } else {
-                                tables(in: proxy.size)
+                                tables(in: proxy.size, bleed: model.others.isEmpty ? bottom : 0)
                             }
-                            if !model.others.isEmpty { others(width: proxy.size.width) }
+                            if !model.others.isEmpty { others(width: proxy.size.width, bleed: bottom) }
                         }
                     }
+                    // The last colours run on under the bar at the bottom.
+                    .contentMargins(.bottom, bottom, for: .scrollIndicators)
+                    .ignoresSafeArea(edges: .bottom)
                     .refreshable { model.refresh() }
                 }
             }
@@ -85,13 +89,13 @@ struct LiveStageView: View {
 
     // MARK: Tables
 
-    private func tables(in size: CGSize) -> some View {
+    private func tables(in size: CGSize, bleed: CGFloat) -> some View {
         let isRoomy = StageRoom(size).isRoomy
         let band: CGFloat = isRoomy ? 136 : 104, panel = FramePanel.height(isRoomy: isRoomy)
         let closed = CGFloat(model.playing.count - 1) * (band + Self.spacing)
         let stage = max(190, size.height - closed - panel)
         return ForEach(model.playing) { match in
-            let isOpen = match.id == model.selectedID
+            let isOpen = match.id == model.selectedID, isLast = match.id == model.playing.last?.id
             VStack(spacing: 0) {
                 DuelCard(
                     duel: match.duel,
@@ -100,12 +104,14 @@ struct LiveStageView: View {
                     onOpen: { isOpen ? model.openMatch(match.id) : open(match.id) },
                     onPlayer: model.openPlayer,
                     note: isOpen ? match.stake : match.current.map { "\($0.home) – \($0.away)" },
-                    isAlone: isRoomy && model.playing.count == 1
+                    isAlone: isRoomy && model.playing.count == 1,
+                    bleed: isLast && !isOpen ? bleed : 0
                 )
                 if isOpen {
                     FramePanel(match: match, isFollowed: model.followed.contains(match.id),
                                onFollow: model.canFollow(match) ? { model.toggleFollow(match.id) } : nil, isRoomy: isRoomy)
                         .frame(height: panel)
+                        .padding(.bottom, isLast ? bleed : 0)
                         .transition(.opacity)
                 }
             }
@@ -180,7 +186,7 @@ struct LiveStageView: View {
         withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.82)) { model.selectedID = id }
     }
 
-    private func others(width: CGFloat) -> some View {
+    private func others(width: CGFloat, bleed: CGFloat = 0) -> some View {
         VStack(spacing: Self.spacing) {
             Text(L10n.LiveStage.otherMatches)
                 .font(.headline.weight(.heavy))
@@ -188,7 +194,7 @@ struct LiveStageView: View {
                 .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
                 .padding(.horizontal, 20)
             VStack(spacing: 0) {
-                DuelRows(duels: model.others, width: width, height: width >= StageRoom.roomyWidth ? 136 : 112, columns: width >= StageRoom.roomyWidth ? 2 : 1,
+                DuelRows(duels: model.others, width: width, height: width >= StageRoom.roomyWidth ? 136 : 112, columns: width >= StageRoom.roomyWidth ? 2 : 1, bleed: bleed,
                          onOpen: { duel in duel.isUndecided ? nil : { model.openMatch(duel.id) } }, onPlayer: model.openPlayer)
             }
         }

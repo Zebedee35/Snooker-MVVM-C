@@ -44,6 +44,8 @@ Uygulama tamamen ücretsiz, ödeme duvarı yok. Beğendiysen Ayarlar'dan tek sef
 Web: https://www.35coders.com
 E-posta: info@35coders.com
 
+Kullanım Koşulları (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## What's New — 2026.12 (en çok 4000)
 Snooker artık senin dilinde.
 

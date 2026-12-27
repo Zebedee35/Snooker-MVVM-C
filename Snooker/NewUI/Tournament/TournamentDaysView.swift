@@ -19,7 +19,7 @@ struct TournamentDaysView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            page(proxy.stageRoom())
+            page(proxy.stageRoom(), bottom: proxy.safeAreaInsets.bottom)
                 .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .background(Color(.systemBackground))
@@ -27,7 +27,7 @@ struct TournamentDaysView: View {
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
-    private func page(_ room: StageRoom) -> some View {
+    private func page(_ room: StageRoom, bottom: CGFloat) -> some View {
         VStack(spacing: 0) {
             if viewModel.hasFailed {
                 ContentUnavailableView {
@@ -41,11 +41,11 @@ struct TournamentDaysView: View {
                 HStack(spacing: 0) {
                     // Whole points for the pager: fractions add up day by day until the next one shows.
                     sidebar.frame(width: room.size.width - (room.size.width - room.firstSide(316)).rounded(.down))
-                    pager(room)
+                    pager(room, bottom: bottom)
                 }
             } else if room.isTable, !viewModel.days.isEmpty {
                 // The players stand up; choosing the day and the draw lies below the fold.
-                pager(room).frame(height: room.stageHeight(0))
+                pager(room, bottom: 0).frame(height: room.stageHeight(0))
                 Spacer(minLength: StageFold.margin)
                 header(room, drawSide: 168)
                 Spacer(minLength: 0)
@@ -56,7 +56,7 @@ struct TournamentDaysView: View {
                     ContentUnavailableView { Text(L10n.TournamentDays.empty) }
                 } else {
                     dayStrip
-                    pager(room)
+                    pager(room, bottom: bottom)
                 }
             }
         }
@@ -177,12 +177,14 @@ struct TournamentDaysView: View {
         withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.9)) { viewModel.selectedDay = day }
     }
 
-    private func pager(_ room: StageRoom) -> some View {
+    /// Runs on under the bar at the bottom; what there is to read stays above it.
+    private func pager(_ room: StageRoom, bottom: CGFloat) -> some View {
         GeometryReader { proxy in
+            let clear = CGSize(width: proxy.size.width, height: proxy.size.height - bottom)
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
                     ForEach(viewModel.days) { day in
-                        DayPage(day: day, size: proxy.size, isRoomy: room.isRoomy, onMatch: onMatch, onPlayer: onPlayer,
+                        DayPage(day: day, size: clear, bottom: bottom, isRoomy: room.isRoomy, onMatch: onMatch, onPlayer: onPlayer,
                                 onUndecided: viewModel.showsDraw ? { onDraw(drawSource.view) } : nil,
                                 onRefresh: { await viewModel.reload() })
                             .frame(width: proxy.size.width, height: proxy.size.height)
@@ -196,6 +198,7 @@ struct TournamentDaysView: View {
             // A day waiting beside this one must not show under a bar at the side.
             .clipped()
         }
+        .ignoresSafeArea(edges: bottom > 0 ? .bottom : [])
     }
 }
 
@@ -252,6 +255,8 @@ struct DuelRows: View {
     let height: CGFloat
     let columns: Int
     var isAlone = false
+    /// How far the last row runs on below, under a bar.
+    var bleed: CGFloat = 0
     /// What tapping a match does; nil when there is nothing behind it.
     let onOpen: (Duel) -> (() -> Void)?
     let onPlayer: (StagePlayer) -> Void
@@ -261,13 +266,15 @@ struct DuelRows: View {
     var body: some View {
         ForEach(rows, id: \.first?.id) { row in
             let card = (width - CGFloat(row.count - 1) * Self.spacing) / CGFloat(row.count)
+            // The last row runs on through the space below it as well.
+            let runsOn = bleed > 0 && row.last?.id == duels.last?.id
             HStack(spacing: Self.spacing) {
                 ForEach(Array(row.enumerated()), id: \.element.id) { index, duel in
                     DuelCard(duel: duel, size: CGSize(width: card, height: height), originX: CGFloat(index) * (card + Self.spacing),
-                             onOpen: onOpen(duel), onPlayer: onPlayer, isAlone: isAlone)
+                             onOpen: onOpen(duel), onPlayer: onPlayer, isAlone: isAlone, bleed: runsOn ? bleed + Self.spacing : 0)
                 }
             }
-            .padding(.bottom, Self.spacing)
+            .padding(.bottom, runsOn ? 0 : Self.spacing)
         }
     }
 
@@ -280,7 +287,9 @@ struct DuelRows: View {
 
 private struct DayPage: View {
     let day: MatchDay
+    /// Clear of the bar at the bottom, which covers `bottom` more.
     let size: CGSize
+    let bottom: CGFloat
     /// Of the whole window; on a half open screen a day has only one side of it.
     let isRoomy: Bool
     let onMatch: (String) -> Void
@@ -312,10 +321,12 @@ private struct DayPage: View {
                     .frame(height: Self.headerHeight)
 
                     DuelRows(duels: group.duels, width: size.width, height: height, columns: columns, isAlone: isAlone,
+                             bleed: group.id == day.groups.last?.id ? bottom : 0,
                              onOpen: { $0.isUndecided ? onUndecided : { [id = $0.id] in onMatch(id) } }, onPlayer: onPlayer)
                 }
             }
         }
+        .contentMargins(.bottom, bottom, for: .scrollIndicators)
         .refreshable { await onRefresh() }
     }
 

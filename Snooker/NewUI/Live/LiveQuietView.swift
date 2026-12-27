@@ -10,6 +10,8 @@ import SwiftUI
 struct LiveQuietView: View {
     let model: LiveStageModel
     let room: StageRoom
+    /// How far the colours run on below, under a bar.
+    let bleed: CGFloat
     let onTournament: (String) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -20,13 +22,13 @@ struct LiveQuietView: View {
     private var isSplit: Bool { room.isWide && model.next != nil && model.lastFinal != nil }
 
     var body: some View {
-        let layout = isSplit ? AnyLayout(HStackLayout(spacing: 3)) : AnyLayout(VStackLayout(spacing: 0))
+        let layout = isSplit ? AnyLayout(HStackLayout(spacing: 3)) : AnyLayout(VStackLayout(spacing: 3))
         layout {
             if let next = model.next {
-                nextMatch(next, width: isSplit ? size.width - sideWidth - 3 : size.width)
+                nextMatch(next, width: isSplit ? size.width - sideWidth - 3 : size.width, bleed: isSplit || model.lastFinal == nil ? bleed : 0)
             }
             if let last = model.lastFinal {
-                if isSplit { standingFinal(last) } else { lastFinal(last).padding(.top, room.isTable ? StageFold.margin : 0) }
+                if isSplit { standingFinal(last) } else { lastFinal(last) }
             }
             if model.next == nil, model.lastFinal == nil {
                 ProgressView().controlSize(.large).frame(width: size.width, height: size.height)
@@ -38,15 +40,15 @@ struct LiveQuietView: View {
 
     // MARK: Next match
 
-    private func nextMatch(_ next: LiveStageModel.NextMatch, width full: CGFloat) -> some View {
-        let height = room.stageHeight(max(300, size.height - (model.lastFinal == nil || isSplit ? 0 : finalHeight)))
+    private func nextMatch(_ next: LiveStageModel.NextMatch, width full: CGFloat, bleed: CGFloat) -> some View {
+        let height = room.stageHeight(max(300, size.height - (model.lastFinal == nil || isSplit ? 0 : finalHeight + 3)))
         let width = (full - 3) / 2
         let ball = min(width - 36, height * room.pick(0.42, roomy: 0.5))
         let scale = room.isRoomy ? DuelCard.scale(width: full, height: height) : 1
         func half(_ side: DuelSide, isHome: Bool) -> some View {
             DuelHalf(side: side, isHome: isHome, isStacked: false, isCompact: false, ballSide: ball,
-                     hasLost: false, edges: 0...full, scale: scale, onPlayer: model.openPlayer)
-                .frame(width: width, height: height)
+                     hasLost: false, edges: 0...full, scale: scale, bleed: bleed, onPlayer: model.openPlayer)
+                .frame(width: width, height: height + bleed)
         }
         return ZStack {
             Button {
@@ -70,7 +72,7 @@ struct LiveQuietView: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
-        .frame(width: full, height: height)
+        .frame(width: full, height: height + bleed)
     }
 
     private func countdown(_ next: LiveStageModel.NextMatch) -> some View {
@@ -146,6 +148,7 @@ struct LiveQuietView: View {
             .padding(24)
             .foregroundStyle(ink)
             .frame(width: sideWidth, height: max(300, size.height))
+            .padding(.bottom, bleed)
             .background(Color(uiColor: champion.style.fill(on: colorScheme == .dark ? .dark : .light)))
             .contentShape(Rectangle())
         }
@@ -153,16 +156,20 @@ struct LiveQuietView: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// In its champion's colour, which runs on under the bar.
     private func lastFinal(_ last: LiveStageModel.LastFinal) -> some View {
-        Button { onTournament(last.tournamentID) } label: {
+        let style = last.final.champion.style, fold = room.isTable ? StageFold.margin : 0
+        return Button { onTournament(last.tournamentID) } label: {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
                     Text(L10n.LiveStage.lastFinal(last.tournament)).font(.headline.weight(.heavy))
                     Spacer()
-                    Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.bold)).opacity(0.7)
                 }
                 HStack(spacing: 14) {
-                    PlayerBall(player: last.final.champion).frame(width: room.pick(88, roomy: 140), height: room.pick(88, roomy: 140))
+                    PlayerBall(player: last.final.champion)
+                        .overlay { Circle().strokeBorder(style.ink.opacity(0.3), lineWidth: 2) }
+                        .frame(width: room.pick(88, roomy: 140), height: room.pick(88, roomy: 140))
                     VStack(spacing: 4) {
                         Text(verbatim: "\(last.final.championScore) – \(last.final.runnerUpScore)").font(.stage(room.pick(32, roomy: 48), weight: .black))
                         HStack(spacing: 4) {
@@ -170,7 +177,7 @@ struct LiveQuietView: View {
                             Text(verbatim: last.final.champion.fullName)
                         }
                         .font(room.pick(Font.subheadline, roomy: .title3).weight(.bold))
-                        Text(verbatim: last.final.runnerUp.fullName).font(room.pick(Font.subheadline, roomy: .title3).weight(.medium)).foregroundStyle(.secondary)
+                        Text(verbatim: last.final.runnerUp.fullName).font(room.pick(Font.subheadline, roomy: .title3).weight(.medium)).opacity(0.8)
                     }
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -180,6 +187,10 @@ struct LiveQuietView: View {
             }
             .padding(.horizontal, 20)
             .frame(width: size.width, height: finalHeight)
+            .padding(.top, fold)
+            .padding(.bottom, bleed)
+            .foregroundStyle(style.ink)
+            .background(Color(uiColor: style.fill(on: colorScheme == .dark ? .dark : .light)))
             .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle(scale: 0.98))

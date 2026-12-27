@@ -23,6 +23,8 @@ struct DuelCard: View {
     var rolls = true
     /// The only match on a large screen: one player above the other, if the card is high enough.
     var isAlone = false
+    /// How far the colours run on below the card, under a bar.
+    var bleed: CGFloat = 0
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var hasSettled = false
@@ -46,7 +48,7 @@ struct DuelCard: View {
                 .position(plateCenter)
                 .allowsHitTesting(false)
         }
-        .frame(width: size.width, height: size.height)
+        .frame(width: size.width, height: size.height + bleed)
         .onAppear {
             guard !hasSettled else { return }
             withAnimation(.spring(response: 0.7, dampingFraction: 0.68).delay(0.12)) { hasSettled = true }
@@ -86,12 +88,14 @@ struct DuelCard: View {
     }
 
     private func half(_ side: DuelSide, isHome: Bool, in area: CGSize) -> some View {
-        DuelHalf(
+        let runsOn = !isStacked || !isHome
+        return DuelHalf(
             side: side, isHome: isHome, isStacked: isStacked, isCompact: isCompact,
             ballSide: min(ballSide * (1 + (isHome ? lean : -lean) * 0.18), isTall && !isStacked ? area.width - 36 * scale : .infinity),
-            hasLost: duel.hasLost(side), edges: originX...(originX + size.width), scale: scale, canRoll: rolls, onPlayer: onPlayer
+            hasLost: duel.hasLost(side), edges: originX...(originX + size.width), scale: scale, canRoll: rolls,
+            bleed: runsOn ? bleed : 0, onPlayer: onPlayer
         )
-        .frame(width: area.width, height: area.height)
+        .frame(width: area.width, height: area.height + (runsOn ? bleed : 0))
     }
 
     private var ballSide: CGFloat {
@@ -174,6 +178,7 @@ struct DuelHalf: View {
     let edges: ClosedRange<CGFloat>
     var scale: CGFloat = 1
     var canRoll = true
+    var bleed: CGFloat = 0
     let onPlayer: (StagePlayer) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -187,8 +192,10 @@ struct DuelHalf: View {
         let nameAlignment: Alignment = isStacked ? (isHome ? .topLeading : .bottomTrailing) : (isHome ? .topLeading : .topTrailing)
         let ballAlignment: Alignment = isStacked ? (isHome ? .trailing : .leading) : (isHome ? .bottomLeading : .bottomTrailing)
 
+        let color = Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor)
+
         Rectangle()
-            .fill(Color(uiColor: colorScheme == .dark ? style.fill(on: .dark) : style.uiColor))
+            .fill(color)
             .overlay(alignment: ballAlignment) {
                 ball
                     .padding(.horizontal, inset)
@@ -201,6 +208,8 @@ struct DuelHalf: View {
             }
             .foregroundStyle(style.ink)
             .clipped()
+            .padding(.bottom, bleed)
+            .background(color)
     }
 
     @ViewBuilder private var ball: some View {

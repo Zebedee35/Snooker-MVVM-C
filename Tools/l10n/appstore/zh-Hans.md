@@ -13,7 +13,7 @@ World Snooker Online
 实时比分、赛程图与世界排名
 
 ## Promotional text (en çok 170)
-现已支持简体中文！用母语追踪实时比分、赛程图和世界排名。可在"设置 → 语言"中切换。
+现已支持简体中文！用母语追踪实时比分、赛程图和世界排名。可在“设置”的“语言”中切换。
 
 ## Keywords (en çok 100, virgülle, boşluksuz)
 斯诺克,台球,比分,实时比分,赛程,签表,排名,世界排名,赛事,球员,斯诺克比分,斯诺克直播
@@ -44,6 +44,8 @@ World Snooker Online
 
 网站：https://www.35coders.com
 邮箱：info@35coders.com
+
+使用条款 (EULA)：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ## What's New — 2026.12 (en çok 4000)
 斯诺克，现在说你的语言。
